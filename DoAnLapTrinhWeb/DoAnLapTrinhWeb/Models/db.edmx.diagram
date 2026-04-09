@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="634878d73f204120a917581c369b156c" Name="Diagram1">
+        <EntityTypeShape EntityType="Shopthethao_OnlineModel.CHITIETDONHANG" Width="1.5" PointX="11.25" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Shopthethao_OnlineModel.CHITIETPHIEUNHAP" Width="1.5" PointX="8.25" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Shopthethao_OnlineModel.DANHGIA" Width="1.5" PointX="8.25" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Shopthethao_OnlineModel.DANHMUC" Width="1.5" PointX="3.75" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="Shopthethao_OnlineModel.DONHANG" Width="1.5" PointX="9" PointY="17.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Shopthethao_OnlineModel.DONVIVANCHUYEN" Width="1.5" PointX="6.75" PointY="18.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Shopthethao_OnlineModel.KHACHHANG" Width="1.5" PointX="6" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Shopthethao_OnlineModel.NHACUNGCAP" Width="1.5" PointX="0.75" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Shopthethao_OnlineModel.NHANVIEN" Width="1.5" PointX="0.75" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Shopthethao_OnlineModel.PHIEUNHAPKHO" Width="1.5" PointX="3" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="Shopthethao_OnlineModel.QUANLY" Width="1.5" PointX="3" PointY="16.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Shopthethao_OnlineModel.SANPHAM" Width="1.5" PointX="6" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Shopthethao_OnlineModel.TAIKHOAN" Width="1.5" PointX="1.5" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="Shopthethao_OnlineModel.THUONGHIEU" Width="1.5" PointX="3.75" PointY="12.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Shopthethao_OnlineModel.YEUCAUBAOHANH" Width="1.5" PointX="8.25" PointY="12.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Shopthethao_OnlineModel.YEUCAUTHUMUA" Width="1.5" PointX="11.25" PointY="4.625" IsExpanded="true" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__CHITIETDO__MaDon__2C3393D0" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__CHITIETDO__MaSan__2D27B809" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__CHITIETPH__MaPhi__4222D4EF" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__CHITIETPH__MaSan__4316F928" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__DANHGIA__MaKhach__30F848ED" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__DANHGIA__MaSanPh__300424B4" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__DANHMUC__MaDanhM__1B0907CE" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__SANPHAM__HinhAnh__21B6055D" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__DONHANG__MaDonVi__29572725" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__DONHANG__MaKhach__286302EC" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__YEUCAUBAO__MaDon__34C8D9D1" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__KHACHHANG__MaTai__182C9B23" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__YEUCAUBAO__MaKha__35BCFE0A" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__YEUCAUTHU__MaKha__3A81B327" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__PHIEUNHAP__MaNha__3E52440B" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__SANPHAM__MaNhaCu__239E4DCF" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__NHANVIEN__MaTaiK__1273C1CD" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__PHIEUNHAP__MaNha__3F466844" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__QUANLY__MaNhanVi__15502E78" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__YEUCAUBAO__MaNha__36B12243" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__YEUCAUTHU__MaNha__3B75D760" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__SANPHAM__MaThuon__22AA2996" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__YEUCAUBAO__MaSan__33D4B598" ManuallyRouted="false" />
+        <AssociationConnector Association="Shopthethao_OnlineModel.FK__YEUCAUTHU__MaSan__398D8EEE" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

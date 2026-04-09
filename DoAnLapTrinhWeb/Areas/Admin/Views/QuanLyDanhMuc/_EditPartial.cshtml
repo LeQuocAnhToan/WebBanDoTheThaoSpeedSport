@@ -1,0 +1,21 @@
+﻿
+@model DoAnLapTrinhWeb.Models.DanhMuc
+
+@using (Html.BeginForm("Edit", "QuanLyDanhMuc", FormMethod.Post, new { id = "editForm" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.maDM) <div class="modal-header">
+        <h5 class="modal-title">Cập Nhật Danh Mục</h5>
+    </div>
+    <div class="modal-body">
+        <div class="form-group mb-3">
+            <label class="form-label fw-bold">Tên Danh Mục (*)</label>
+            @Html.EditorFor(model => model.tenDM, new { htmlAttributes = new { @class = "form-control", required = "required" } })
+            @Html.ValidationMessageFor(model => model.tenDM, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+        <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+    </div>
+}

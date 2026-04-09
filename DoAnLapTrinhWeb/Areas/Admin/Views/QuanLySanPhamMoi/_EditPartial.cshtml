@@ -1,0 +1,72 @@
+﻿@model DoAnLapTrinhWeb.Models.SanPham
+
+@using (Html.BeginForm("Edit", "QuanLySanPhamMoi", FormMethod.Post, new { id = "editProductForm" }))
+{
+    @Html.AntiForgeryToken()
+
+    @* Giữ lại các thông tin quan trọng không được sửa *@
+    @Html.HiddenFor(model => model.maSP)
+
+    <div class="modal-header">
+        <h5 class="modal-title fw-bold text-primary">
+            <i class="bi bi-pencil-square me-2"></i>Cập Nhật Sản Phẩm
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+
+    <div class="modal-body">
+        <div class="mb-3">
+            <label class="form-label fw-bold">Tên Sản Phẩm (*)</label>
+            @Html.EditorFor(model => model.tenSP, new { htmlAttributes = new { @class = "form-control", required = "required" } })
+            @Html.ValidationMessageFor(model => model.tenSP, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Danh Mục</label>
+                @Html.DropDownList("maDM", null, htmlAttributes: new { @class = "form-select" })
+                @Html.ValidationMessageFor(model => model.maDM, "", new { @class = "text-danger" })
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Thương Hiệu</label>
+                @Html.DropDownList("maTH", null, htmlAttributes: new { @class = "form-select" })
+                @Html.ValidationMessageFor(model => model.maTH, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="bg-light p-3 rounded border mb-3">
+            <div class="mb-2">
+                <h6 class="text-primary fw-bold d-inline-block">Cập Nhật Giá</h6>
+                <small class="text-danger fst-italic ms-2">
+                    <i class="bi bi-exclamation-triangle-fill"></i> Lưu ý: Giá này sẽ áp dụng cho <b>TẤT CẢ</b> các size/màu.
+                </small>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Giá Bán Chung (VNĐ)</label>
+                    <input type="number" name="GiaBanChung" class="form-control"
+                           value="@ViewBag.GiaBanHienTai" min="0" step="1000" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Giá Gốc Chung (VNĐ)</label>
+                    <input type="number" name="GiaGocChung" class="form-control"
+                           value="@ViewBag.GiaGocHienTai" min="0" step="1000" />
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Mô Tả</label>
+            @Html.TextAreaFor(model => model.moTa, new { @class = "form-control", rows = "4" })
+            @Html.ValidationMessageFor(model => model.moTa, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+        <button type="submit" class="btn btn-primary fw-bold">
+            <i class="bi bi-save me-1"></i> Lưu thay đổi
+        </button>
+    </div>
+}

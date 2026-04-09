@@ -1,0 +1,126 @@
+﻿@model DoAnLapTrinhWeb.Models.DonHang
+
+<div class="modal-header">
+    <h5 class="modal-title fw-bold text-primary">Chi Tiết Đơn Hàng #@Model.maDH</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <h6><strong>Thông tin khách hàng:</strong></h6>
+            <p class="mb-1">Họ tên: @Model.KhachHang.hoTen</p>
+            <p class="mb-1">SĐT: @Model.sdtNhanHang</p>
+            <p class="mb-1">Địa chỉ: @Model.diaChiNhanHang</p>
+        </div>
+        <div class="col-md-6 text-end">
+            <h6><strong>Thông tin đơn:</strong></h6>
+            <p class="mb-1">Ngày đặt: @(Model.ngayDat.HasValue ? Model.ngayDat.Value.ToString("dd/MM/yyyy HH:mm") : "N/A")</p>
+            <p class="mb-1">Trạng thái: <span class="fw-bold text-primary">@Model.trangThai</span></p>
+            <p class="mb-1 fw-bold text-danger fs-5">Tổng: @Model.tongTien.ToString("N0")đ</p>
+        </div>
+    </div>
+
+    <hr />
+
+    <h6><strong>Danh sách sản phẩm:</strong></h6>
+    <div class="table-responsive mb-3">
+        <table class="table table-sm table-bordered align-middle">
+            <thead class="table-secondary text-center">
+                <tr>
+                    <th>Hình</th>
+                    <th>Sản Phẩm</th>
+                    <th>Phân Loại</th>
+                    <th>Đơn Giá</th>
+                    <th>SL</th>
+                    <th>Thành Tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.ChiTietDonHangs)
+                {
+                    <tr>
+                        <td class="text-center">
+                            <img src="@Url.Content("~/Images/sanpham/" + (item.ChiTietSanPham.hinhAnhCT ?? "placeholder.jpg"))"
+                                 style="width: 40px; height: 40px; object-fit: cover;" class="border rounded" />
+                        </td>
+                        <td>@item.ChiTietSanPham.SanPham.tenSP</td>
+                        <td class="text-center small text-muted">
+                            @item.ChiTietSanPham.mauSac - @item.ChiTietSanPham.kichCo
+                        </td>
+                        <td class="text-end">@item.donGiaTaiThoiDiemMua.ToString("N0")đ</td>
+                        <td class="text-center">@item.soLuong</td>
+                        <td class="text-end fw-bold">@((item.donGiaTaiThoiDiemMua * item.soLuong).ToString("N0"))đ</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (Model.DanhGias != null && Model.DanhGias.Any())
+    {
+        <div class="card bg-light border-0 rounded-3">
+            <div class="card-body">
+                <h6 class="text-primary fw-bold mb-3">
+                    <i class="fas fa-star me-1"></i> Đánh giá từ Khách hàng
+                </h6>
+
+                <div class="list-group">
+                    @foreach (var dg in Model.DanhGias)
+                    {
+                        <div class="list-group-item border-0 mb-2 rounded shadow-sm">
+                            <div class="d-flex w-100 justify-content-between align-items-center mb-1">
+                                <h6 class="mb-0 fw-bold text-dark small">
+                                    @* Hiển thị tên sản phẩm được đánh giá *@
+                                    @if (dg.SanPham != null)
+                                    {
+                                        <span>@dg.SanPham.tenSP</span>
+                                    }
+                                    else
+                                    {
+                                        <span>Sản phẩm (Đã xóa)</span>
+                                    }
+                                </h6>
+                                <small class="text-muted" style="font-size: 0.75rem;">
+                                    @dg.ngayGui.Value.ToString("dd/MM/yyyy HH:mm")
+                                </small>
+                            </div>
+
+                            <div class="mb-2 text-warning" style="font-size: 0.85rem;">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    if (i <= dg.soSao)
+                                    {
+                                        <i class="fas fa-star"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="far fa-star text-secondary" style="opacity: 0.3"></i>
+                                    }
+                                }
+                                <span class="ms-2 text-dark fw-bold small">(@dg.soSao/5)</span>
+                            </div>
+
+                            <p class="mb-0 fst-italic text-secondary small">
+                                <i class="fas fa-quote-left me-1 opacity-25"></i>
+                                @dg.noiDung
+                                <i class="fas fa-quote-right ms-1 opacity-25"></i>
+                            </p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+    else if (Model.trangThai == "Đã giao" || Model.trangThai == "Thành công")
+    {
+        <div class="alert alert-light text-center text-muted border-0 small">
+            <i class="far fa-comment-dots me-1"></i> Khách hàng chưa gửi đánh giá cho đơn hàng này.
+        </div>
+    }
+
+</div>
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+</div>

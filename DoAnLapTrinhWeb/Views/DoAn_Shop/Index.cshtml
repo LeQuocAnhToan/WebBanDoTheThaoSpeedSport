@@ -1,0 +1,37 @@
+﻿@{
+    ViewBag.Title = "Trang Chủ";
+    Layout = "~/Views/Shared/LayoutDoAn.cshtml";
+}
+
+<section id="main-slider" class="w-100 mb-5">
+    @{ Html.RenderAction("SliderPartial", "DoAn_Shop"); }
+</section>
+
+<div class="container">
+
+    <div class="mb-5">
+        @{ Html.RenderAction("FlashSalePartial", "DoAn_Shop"); }
+    </div>
+
+    <div class="mb-5">
+        @{ Html.RenderAction("DanhMucPartial", "DoAn_Shop"); }
+    </div>
+
+    <div class="mb-5">
+        @{ Html.RenderAction("SanPhamHotPartial", "DoAn_Shop"); }
+    </div>
+
+    <div class="mb-5">
+        @{ Html.RenderAction("DichVuDacBiet", "DoAn_Shop"); }
+    </div> 
+
+    <div class="mb-5">
+        @{ Html.RenderAction("SanPhamCuPartial", "DoAn_Shop"); }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        console.log("Trang chủ đã tải xong toàn bộ thành phần!");
+    </script>
+}

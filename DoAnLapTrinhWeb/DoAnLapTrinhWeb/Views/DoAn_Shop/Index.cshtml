@@ -1,0 +1,16 @@
+﻿@{
+    Layout = "~/Views/Shared/LayoutDoAn.cshtml";
+    ViewBag.Title = "Trang Chủ";
+}
+
+<!-- Khuyến mãi -->
+<section class="container my-5">
+    <div class="p-5 text-white rounded-3 shadow" style="background: linear-gradient(45deg, #28a745, #007bff);">
+        <div class="text-center">
+            <h2 class="fw-bold mb-3">Ưu đãi đặc biệt</h2>
+            <p class="fs-5 mb-4">Giảm giá đến 30% cho tất cả sản phẩm trong tháng này!</p>
+            <a href="@Url.Action("KhuyenMai", "Home")" class="btn btn-light btn-lg px-4">Xem Ngay</a>
+        </div>
+    </div>
+</section>
+

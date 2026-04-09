@@ -1,0 +1,11 @@
+﻿@model DoAnLapTrinhWeb.Models.ThuongHieu
+@using (Html.BeginForm("Create", "QuanLyThuongHieu", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <div class="modal-header bg-primary text-white"><h5 class="modal-title fw-bold">Thêm Thương Hiệu</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+        <div class="mb-3"><label class="fw-bold">Tên Thương Hiệu:</label> @Html.TextBoxFor(m => m.tenTH, new { @class = "form-control", required = "required" })</div>
+        <div class="mb-3"><label class="fw-bold">Xuất Xứ:</label> @Html.TextBoxFor(m => m.xuatXu, new { @class = "form-control", placeholder = "VD: Mỹ, Đức, Việt Nam..." })</div>
+    </div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-primary">Lưu Mới</button></div>
+}

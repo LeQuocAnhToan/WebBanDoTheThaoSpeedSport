@@ -1,0 +1,139 @@
+﻿@model IEnumerable<DoAnLapTrinhWeb.Models.GioHangItem>
+
+@{
+    ViewBag.Title = "Giỏ Hàng Của Bạn";
+    Layout = "~/Views/Shared/LayoutDoAn.cshtml"; 
+}
+
+<div class="container mt-4 mb-5">
+    <h2 class="fw-bold mb-4">🛒 Giỏ Hàng Của Bạn</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            <i class="bi bi-check-circle-fill"></i> @TempData["SuccessMessage"]
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            <i class="bi bi-exclamation-triangle-fill"></i> @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @if (Model.Any()) 
+    {
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="bg-white p-3 p-md-4 rounded shadow-sm">
+                    <table class="table align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col" colspan="2">Sản phẩm</th>
+                                <th scope="col">Đơn giá</th>
+                                <th scope="col">Số lượng</th>
+                                <th scope="col">Thành tiền</th>
+                                <th scope="col"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td style="width: 100px;">
+                                        <img src="@Url.Content("~/Images/sanpham/" + item.HinhAnh)"
+                                             class="img-fluid rounded"
+                                             alt="@item.TenSanPham"
+                                             style="width: 80px; height: 80px; object-fit: cover;">
+                                    </td>
+
+                                    <td>
+                                        <a href="@Url.Action("ChiTietSanPham", "DoAn_Shop", new { id = item.MaSanPham })"
+                                           class="text-dark text-decoration-none fw-semibold">
+                                            @item.TenSanPham
+                                        </a>
+                                        @if (!string.IsNullOrEmpty(item.Size) || !string.IsNullOrEmpty(item.MauSac))
+                                        {
+                                            <small class="d-block text-muted">(@item.MauSac - @item.Size)</small>
+                                        }
+                                    </td>
+
+                                    <td>@item.DonGia.ToString("N0")đ</td>
+
+                                    <td style="width: 120px;">
+                                        @using (Html.BeginForm("CapNhatGioHang", "GioHang", new { iMaChiTietSP = item.MaChiTietSP }, FormMethod.Post))
+                                        {
+                                            <div class="input-group">
+                                                <input type="number" name="iSoLuongMoi" class="form-control form-control-sm text-center" value="@item.SoLuong" min="1">
+                                                <button type="submit" class="btn btn-outline-secondary btn-sm" title="Cập nhật">
+                                                    <i class="bi bi-arrow-repeat"></i>
+                                                </button>
+                                            </div>
+                                        }
+                                    </td>
+
+                                    <td class="fw-semibold">@item.ThanhTien.ToString("N0")đ</td>
+
+                                    <td>
+                                        <a href="@Url.Action("XoaKhoiGio", "GioHang", new { id = item.MaChiTietSP })"
+                                           class="btn btn-outline-danger btn-sm"
+                                           title="Xóa sản phẩm">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card shadow-sm border-0 sticky-top" style="position: sticky; top: 100px; z-index: 1;">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0 fw-bold">Tổng Cộng</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 pb-0">
+                                Tổng số lượng
+                                <span>@ViewBag.TongSoLuong sản phẩm</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center border-0 px-0">
+                                Tiền hàng
+                                <span>@ViewBag.TongThanhTien.ToString("N0")đ</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center border-top px-0 mb-3">
+                                <div>
+                                    <strong class="fs-5">Tổng phải trả</strong>
+                                </div>
+                                <span class="fs-5 fw-bold text-danger">@ViewBag.TongPhaiTra.ToString("N0")đ</span>
+                            </li>
+                        </ul>
+
+                        <div class="d-grid gap-2">
+
+                            <a href="@Url.Action("ThanhToan", "GioHang")" class="btn btn-primary btn-lg">
+                                <i class="bi bi-wallet me-2"></i> Tiến hành Thanh Toán
+                            </a>
+                            <a href="@Url.Action("SanPham", "DoAn_Shop")" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-2"></i> Tiếp tục mua hàng
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else 
+    {
+        <div class="text-center p-5 bg-white rounded shadow-sm">
+            <i class="bi bi-cart-x" style="font-size: 80px; color: #ccc;"></i>
+            <h3 class="mt-4">Giỏ hàng của bạn đang trống</h3>
+            <p class="text-muted">Hãy quay lại trang sản phẩm để lựa chọn món đồ ưng ý nhé!</p>
+            <a href="@Url.Action("SanPham", "DoAn_Shop")" class="btn btn-primary btn-lg mt-3">
+                <i class="bi bi-box-seam me-2"></i> Bắt đầu mua sắm
+            </a>
+        </div>
+    }
+</div>

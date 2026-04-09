@@ -1,0 +1,267 @@
+﻿@using PagedList.Mvc;
+@using PagedList;
+@using DoAnLapTrinhWeb.Models;
+@model DoAnLapTrinhWeb.Models.SanPhamFilterViewModel
+@{
+    ViewBag.Title = ViewBag.TenDanhMuc ?? "Tất Cả Sản Phẩm";
+    Layout = "~/Views/Shared/LayoutDoAn.cshtml";
+
+    var wishlist = Session["YeuThich"] as List<YeuThichViewModel>;
+}
+
+<div class="container mt-4 mb-5">
+    <div class="row">
+
+        <div class="col-lg-3">
+            <h4 class="mb-3">Bộ lọc sản phẩm</h4>
+
+            <form action="@Url.Action("SanPham", "DoAn_Shop")" method="get" id="filterForm">
+                <input type="hidden" name="page" id="pageInput" value="@(ViewBag.Page ?? 1)" />
+                <input type="hidden" name="sortOrder" id="sortOrderInput" value="@Model.CurrentSort" />
+                @if (ViewBag.CurrentCategoryId != null)
+                {
+                    <input type="hidden" name="categoryId" value="@ViewBag.CurrentCategoryId" />
+                }
+
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h6 class="fw-bold text-dark">Thương hiệu</h6>
+                        <div class="mb-3">
+                            @if (Model.TatCaThuongHieus != null)
+                            {
+                                foreach (var th in Model.TatCaThuongHieus)
+                                {
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="brandIds" value="@th.maTH" id="brand-@th.maTH" @(Model.SelectedThuongHieus != null && Model.SelectedThuongHieus.Contains(th.maTH) ? "checked" : "")>
+                                        <label class="form-check-label small" for="brand-@th.maTH">@th.tenTH</label>
+                                    </div>
+                                }
+                            }
+                        </div>
+                        <hr />
+                        <h6 class="fw-bold text-dark mt-3">Mức giá</h6>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="priceRanges" value="under500" id="p1" @(Model.SelectedPriceRanges != null && Model.SelectedPriceRanges.Contains("under500") ? "checked" : "")>
+                                <label class="form-check-label small" for="p1">Dưới 500k</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="priceRanges" value="500to1000" id="p2" @(Model.SelectedPriceRanges != null && Model.SelectedPriceRanges.Contains("500to1000") ? "checked" : "")>
+                                <label class="form-check-label small" for="p2">500k - 1 triệu</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="priceRanges" value="over1000" id="p3" @(Model.SelectedPriceRanges != null && Model.SelectedPriceRanges.Contains("over1000") ? "checked" : "")>
+                                <label class="form-check-label small" for="p3">Trên 1 triệu</label>
+                            </div>
+                        </div>
+                        <hr />
+                        <h6 class="fw-bold text-dark mt-3">Màu sắc</h6>
+                        <div class="mb-3">
+                            @if (Model.TatCaMauSacs != null)
+                            {
+                                foreach (var mau in Model.TatCaMauSacs)
+                                {
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="mauSacIds" value="@mau" id="c-@mau" @(Model.SelectedMauSacs != null && Model.SelectedMauSacs.Contains(mau) ? "checked" : "")>
+                                        <label class="form-check-label small" for="c-@mau">@mau</label>
+                                    </div>
+                                }
+                            }
+                        </div>
+                        <div class="d-grid">
+                            <button type="button" class="btn btn-primary mt-2" onclick="submitFilter(1)">Áp dụng</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-white rounded shadow-sm">
+                <h5 class="mb-0 fw-bold">@ViewBag.TenDanhMuc</h5>
+                <div class="d-flex align-items-center">
+                    <label for="sort-select" class="form-label me-2 mb-0 small text-muted">Sắp xếp:</label>
+                    <select class="form-select form-select-sm" id="sort-select" style="width: auto;">
+                        <option value="newest" @(Model.CurrentSort == "newest" ? "selected" : "")>Mới nhất</option>
+                        <option value="name_asc" @(Model.CurrentSort == "name_asc" ? "selected" : "")>Tên: A-Z</option>
+                        <option value="name_desc" @(Model.CurrentSort == "name_desc" ? "selected" : "")>Tên: Z-A</option>
+                        <option value="price_asc" @(Model.CurrentSort == "price_asc" ? "selected" : "")>Giá: Tăng dần</option>
+                        <option value="price_desc" @(Model.CurrentSort == "price_desc" ? "selected" : "")>Giá: Giảm dần</option>
+                    </select>
+                </div>
+            </div>
+
+            @if (Model.SanPhams != null && Model.SanPhams.Any())
+            {
+                <div class="row row-cols-2 row-cols-md-3 g-4">
+                    @foreach (var sanPham in Model.SanPhams)
+                    {
+                        var firstVariant = sanPham.ChiTietSanPhams.FirstOrDefault();
+                        if (firstVariant == null) { continue; }
+                        var hinhAnh = firstVariant.hinhAnhCT ?? "placeholder.jpg";
+                        var giaBan = firstVariant.giaBan;
+
+                        bool isLiked = wishlist != null && wishlist.Any(x => x.MaSanPham == sanPham.maSP);
+
+                        <div class="col">
+                            <div class="product-card new-style">
+                                <div class="product-image-wrapper">
+
+                                    <a href="javascript:void(0);"
+                                       class="favorite-icon btn-add-wishlist"
+                                       data-id="@sanPham.maSP"
+                                       title="@(isLiked ? "Đã thêm" : "Thêm vào yêu thích")">
+                                        <i class="bi @(isLiked ? "bi-heart-fill text-danger" : "bi-heart")"></i>
+                                    </a>
+
+                                    <div class="product-action-overlay">
+                                        <div class="action-icons">
+                                            <a href="@Url.Action("ChiTietSanPham", "DoAn_Shop", new { id = sanPham.maSP })" class="action-icon" title="Chi tiết">
+                                                <i class="bi bi-cart3"></i>
+                                            </a>
+                                            <a href="#" class="action-icon btn-quick-view"
+                                               data-bs-toggle="modal"
+                                               data-bs-target="#quickViewModal"
+                                               data-id="@sanPham.maSP"
+                                               title="Xem nhanh">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <a href="@Url.Action("ChiTietSanPham", "DoAn_Shop", new { id = sanPham.maSP })">
+                                        <img src="@Url.Content("~/Images/sanpham/" + hinhAnh)" class="product-image" alt="@sanPham.tenSP" />
+                                    </a>
+                                </div>
+                                <div class="card-body-custom">
+                                    @if (sanPham.DanhMuc != null)
+                                    {
+                                        <div class="product-category-new">@sanPham.DanhMuc.tenDM</div>
+                                    }
+                                    <h5 class="product-title-new">
+                                        <a href="@Url.Action("ChiTietSanPham", "DoAn_Shop", new { id = sanPham.maSP })">
+                                            @sanPham.tenSP
+                                        </a>
+                                    </h5>
+                                    <p class="product-price-new">@giaBan.ToString("N0")đ</p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="mt-5 d-flex justify-content-center">
+                    @if (Model.SanPhams.PageCount > 1)
+                    {
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination">
+                                <li class="page-item @(Model.SanPhams.HasPreviousPage ? "" : "disabled")">
+                                    <button class="page-link" onclick="submitFilter(@(Model.SanPhams.PageNumber - 1))">Trước</button>
+                                </li>
+
+                                @for (int i = 1; i <= Model.SanPhams.PageCount; i++)
+                                {
+                                    <li class="page-item @(i == Model.SanPhams.PageNumber ? "active" : "")">
+                                        <button class="page-link" onclick="submitFilter(@i)">@i</button>
+                                    </li>
+                                }
+
+                                <li class="page-item @(Model.SanPhams.HasNextPage ? "" : "disabled")">
+                                    <button class="page-link" onclick="submitFilter(@(Model.SanPhams.PageNumber + 1))">Sau</button>
+                                </li>
+                            </ul>
+                        </nav>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning text-center">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    Không tìm thấy sản phẩm nào phù hợp.
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // 1. Xử lý bộ lọc
+        function submitFilter(pageNumber) {
+            document.getElementById('pageInput').value = pageNumber;
+            var sortVal = document.getElementById('sort-select').value;
+            document.getElementById('sortOrderInput').value = sortVal;
+            document.getElementById('filterForm').submit();
+        }
+
+        var sortSelect = document.getElementById('sort-select');
+        if (sortSelect) {
+            sortSelect.addEventListener('change', function () {
+                submitFilter(1);
+            });
+        }
+        $(document).ready(function () {
+            $(document).on('click', '.btn-add-wishlist', function (e) {
+                e.preventDefault();
+
+                var btn = $(this);
+                var icon = btn.find('i');
+                var idSanPham = btn.data('id');
+
+                if (icon.hasClass('bi-heart-fill')) {
+                    return; 
+                }
+
+                icon.removeClass('bi-heart').addClass('bi-heart-fill text-danger');
+
+                $.ajax({
+                    url: '/YeuThich/ThemYeuThich',
+                    type: 'POST',
+                    data: { maSP: idSanPham },
+                    success: function (res) {
+                        if (res.success) {
+                            updateMenuWishlistCount();
+                        } else {
+                            console.log(res.message);
+                        }
+                    },
+                    error: function () {
+                        icon.removeClass('bi-heart-fill text-danger').addClass('bi-heart');
+                        alert("Lỗi kết nối! Vui lòng thử lại.");
+                    }
+                });
+            });
+        });
+
+        function updateMenuWishlistCount() {
+            var badge = $('a[title="Xem mục yêu thích"] .badge');
+            if (badge.length > 0) {
+                var currentCount = parseInt(badge.text()) || 0;
+                badge.text(currentCount + 1);
+            } else {
+                var iconLink = $('a[title="Xem mục yêu thích"]');
+                if (iconLink.length > 0) {
+                    iconLink.append('<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6em;">1</span>');
+                }
+            }
+        }
+    </script>
+}
+
+<style>
+    .page-link {
+        cursor: pointer;
+        color: #333;
+    }
+
+    .page-item.active .page-link {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+        color: white;
+    }
+
+    .favorite-icon {
+        cursor: pointer;
+    }
+</style>

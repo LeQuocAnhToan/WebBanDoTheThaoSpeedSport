@@ -1,0 +1,309 @@
+﻿@model DoAnLapTrinhWeb.Models.ChiTietDonHangViewModel
+@{
+    ViewBag.Title = "Chi Tiết Đơn Hàng #" + Model.DonHang.maDH;
+    Layout = "~/Views/Shared/LayoutAccount.cshtml";
+}
+
+<style>
+    /* CSS cho số sao */
+    .rating {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: center;
+    }
+
+        .rating input {
+            display: none;
+        }
+
+        .rating label {
+            cursor: pointer;
+            width: 30px;
+            font-size: 30px;
+            color: #ccc;
+        }
+
+            .rating input:checked ~ label,
+            .rating label:hover,
+            .rating label:hover ~ label {
+                color: #ffc107; /* Màu vàng */
+            }
+</style>
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <h4 class="mb-0 fw-bold">Chi Tiết Đơn Hàng: #@Model.DonHang.maDH</h4>
+        <p class="mb-0 text-muted">
+            Đặt ngày: @(Model.DonHang.ngayDat.HasValue ? Model.DonHang.ngayDat.Value.ToString("dd/MM/yyyy") : "N/A")
+        </p>
+    </div>
+
+    <div class="card-body p-4">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <h5 class="fw-semibold">Thông tin giao hàng</h5>
+                <ul class="list-unstyled">
+                    <li><strong>Khách hàng:</strong> @Model.DonHang.KhachHang.hoTen</li>
+                    <li><strong>Điện thoại:</strong> @Model.DonHang.sdtNhanHang</li>
+                    <li><strong>Địa chỉ:</strong> @Model.DonHang.diaChiNhanHang</li>
+                </ul>
+            </div>
+            <div class="col-md-6 mb-4">
+                <h5 class="fw-semibold">Thông tin đơn hàng</h5>
+                <ul class="list-unstyled">
+                    <li>
+                        <strong>Trạng thái:</strong>
+                        @if (Model.DonHang.trangThai == "Đã giao" || Model.DonHang.trangThai == "Thành công")
+                        {
+                            <span class="badge bg-success">@Model.DonHang.trangThai</span>
+                        }
+                        else if (Model.DonHang.trangThai == "Đã hủy")
+                        {
+                            <span class="badge bg-danger">@Model.DonHang.trangThai</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">@Model.DonHang.trangThai</span>
+                        }
+
+                        @if (Model.DonHang.trangThai == "Chờ xác nhận")
+                        {
+                            <button class="btn btn-sm btn-outline-danger ms-2"
+                                    data-bs-toggle="modal" data-bs-target="#cancelOrderModal">
+                                Hủy Đơn
+                            </button>
+                        }
+                    </li>
+                    <li>
+                        <strong>Tổng tiền:</strong>
+                        <span class="fw-bold fs-5 text-danger">@Model.DonHang.tongTien.ToString("N0")đ</span>
+                    </li>
+                    @if (Model.DonHang.ThanhToans.Any())
+                    {
+                        var tt = Model.DonHang.ThanhToans.FirstOrDefault();
+                        <li><strong>Thanh toán:</strong> @tt.phuongThuc</li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+        <hr>
+
+        <h4 class="fw-semibold mt-4 mb-3">Các sản phẩm đã mua</h4>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col" colspan="2">Sản phẩm</th>
+                        <th scope="col">Đơn giá</th>
+                        <th scope="col">Số lượng</th>
+                        <th scope="col" class="text-end">Thành tiền</th>
+                        <th scope="col"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.SanPhamsTrongDon)
+                    {
+                        <tr>
+                            <td style="width: 80px;">
+                                <img src="@Url.Content("~/Images/sanpham/" + item.hinhAnhCT)"
+                                     class="img-fluid rounded"
+                                     style="width: 70px; height: 70px; object-fit: cover;"
+                                     onerror="this.src='https://via.placeholder.com/70'" />
+                            </td>
+                            <td>
+                                <a href="@Url.Action("ChiTietSanPham", "DoAn_Shop", new { id = item.maSP })"
+                                   class="text-dark text-decoration-none fw-semibold">
+                                    @item.tenSP
+                                </a>
+                                <small class="d-block text-muted">
+                                    @item.mauSac - @item.kichCo
+                                </small>
+                            </td>
+                            <td>@item.donGiaTaiThoiDiemMua.ToString("N0")đ</td>
+                            <td>x @item.soLuong</td>
+                            <td class="text-end fw-semibold text-danger">
+                                @((item.donGiaTaiThoiDiemMua * item.soLuong).ToString("N0"))đ
+                            </td>
+                            <td class="text-end">
+                                @* CHỈ HIỆN NÚT ĐÁNH GIÁ KHI ĐƠN HÀNG ĐÃ GIAO HOẶC THÀNH CÔNG *@
+                                @if (Model.DonHang.trangThai == "Đã giao" || Model.DonHang.trangThai == "Thành công")
+                                {
+                                    <button class="btn btn-outline-warning btn-sm btn-danh-gia"
+                                            data-masp="@item.maSP"
+                                            data-tensp="@item.tenSP">
+                                        <i class="bi bi-star-fill"></i> Đánh giá
+                                    </button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-4">
+            <a href="@Url.Action("DonHangCuaToi", "Account")" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-2"></i> Quay lại Lịch sử
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="cancelOrderModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold text-danger">Xác Nhận Hủy Đơn Hàng</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Bạn có chắc chắn muốn hủy đơn hàng <strong>#@Model.DonHang.maDH</strong> không?</p>
+                <p class="small text-muted">Hành động này không thể hoàn tác.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Không</button>
+                @using (Html.BeginForm("HuyDonHang", "Account", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.DonHang.maDH" />
+                    <button type="submit" class="btn btn-danger">Đồng ý Hủy</button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="danhGiaModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Đánh Giá Sản Phẩm</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <h6 id="modalTenSP" class="text-primary mb-3"></h6>
+
+                <form id="formDanhGia">
+                    <input type="hidden" id="dgMaDH" value="@Model.DonHang.maDH" />
+                    <input type="hidden" id="dgMaSP" />
+
+                    <p class="mb-1">Chất lượng sản phẩm thế nào?</p>
+                    <div class="rating mb-3">
+                        <input type="radio" name="rating" value="5" id="star5" checked><label for="star5">☆</label>
+                        <input type="radio" name="rating" value="4" id="star4"><label for="star4">☆</label>
+                        <input type="radio" name="rating" value="3" id="star3"><label for="star3">☆</label>
+                        <input type="radio" name="rating" value="2" id="star2"><label for="star2">☆</label>
+                        <input type="radio" name="rating" value="1" id="star1"><label for="star1">☆</label>
+                    </div>
+
+                    <div class="form-group text-start">
+                        <label class="form-label fw-bold">Nhận xét của bạn:</label>
+                        <textarea class="form-control" id="dgNoiDung" rows="3" placeholder="Hãy chia sẻ cảm nhận về sản phẩm, đóng gói, giao hàng..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-primary" id="btnGuiDanhGia">Gửi Đánh Giá</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // 1. KHỞI TẠO MODAL
+            var modalEl = document.getElementById('danhGiaModal');
+            var myModal = new bootstrap.Modal(modalEl, { keyboard: false });
+
+            // 2. BẮT SỰ KIỆN CLICK NÚT "ĐÁNH GIÁ"
+            var btns = document.querySelectorAll('.btn-danh-gia');
+            btns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var maSP = this.getAttribute('data-masp');
+                    var tenSP = this.getAttribute('data-tensp');
+
+                    document.getElementById('dgMaSP').value = maSP;
+                    document.getElementById('modalTenSP').innerText = tenSP;
+                    document.getElementById('dgNoiDung').value = '';
+
+                    // Reset về 5 sao
+                    var defaultStar = document.getElementById('star5');
+                    if (defaultStar) defaultStar.checked = true;
+
+                    myModal.show();
+                });
+            });
+
+            // 3. XỬ LÝ NÚT GỬI (QUAN TRỌNG)
+            var btnSubmit = document.getElementById('btnGuiDanhGia');
+
+            if (btnSubmit) {
+                btnSubmit.addEventListener('click', function () {
+
+                    // A. Lấy dữ liệu
+                    var maDH = document.getElementById('dgMaDH').value;
+                    var maSP = document.getElementById('dgMaSP').value;
+                    var noiDung = document.getElementById('dgNoiDung').value;
+
+                    // B. Kiểm tra sao
+                    var radioSao = document.querySelector('input[name="rating"]:checked');
+                    if (!radioSao) {
+                        alert("Vui lòng chọn số sao đánh giá!");
+                        return;
+                    }
+                    var soSao = radioSao.value;
+
+                    // C. Kiểm tra nội dung
+                    if (!noiDung || noiDung.trim() === "") {
+                        alert("Vui lòng nhập nội dung nhận xét!");
+                        document.getElementById('dgNoiDung').focus();
+                        return;
+                    }
+
+                    // D. Hiệu ứng Loading
+                    var oldText = btnSubmit.innerText;
+                    btnSubmit.disabled = true;
+                    btnSubmit.innerText = 'Đang gửi...';
+
+                    // E. GỬI AJAX
+                    $.ajax({
+                        url: '/Account/GuiDanhGia',
+                        type: 'POST',
+                        data: {
+                            maDH: maDH,
+                            maSP: maSP,
+                            soSao: soSao,
+                            noiDung: noiDung
+                        },
+                        success: function (res) {
+                            // --- CHỖ QUAN TRỌNG ĐÃ ĐƯỢC SỬA ---
+                            // Lúc này Controller trả về res.msg
+                            if (res.success) {
+                                alert(res.msg); // Đã sửa message -> msg
+                                myModal.hide();
+                                location.reload();
+                            } else {
+                                alert(res.msg); // Đã sửa message -> msg
+                            }
+                            // -----------------------------------
+                            btnSubmit.disabled = false;
+                            btnSubmit.innerText = oldText;
+                        },
+                        error: function (err) {
+                            console.error(err);
+                            alert("Lỗi kết nối Server! Vui lòng thử lại.");
+                            btnSubmit.disabled = false;
+                            btnSubmit.innerText = oldText;
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+}

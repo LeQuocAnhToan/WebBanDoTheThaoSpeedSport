@@ -1,0 +1,174 @@
+﻿@model IPagedList<DoAnLapTrinhWeb.Models.SanPham>
+@using PagedList.Mvc;
+@using PagedList;
+
+
+@{
+    ViewBag.Title = "Quản lý Sản Phẩm Mới";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Danh Sách Sản Phẩm</h1>
+        <button class="btn btn-primary shadow-sm" onclick="openModal('@Url.Action("Create", "QuanLySanPhamMoi")')">
+            <i class="bi bi-plus-lg"></i> <span class="fw-bold">Thêm Sản Phẩm</span>
+        </button>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Dữ liệu sản phẩm</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle" id="dataTable" width="100%" cellspacing="0">
+                    <thead class="table-light text-center">
+                        <tr>
+                            <th style="width: 5%">ID</th>
+                            <th>Tên Sản Phẩm</th>
+                            <th style="width: 20%">Danh Mục</th>
+                            <th style="width: 15%">Thương Hiệu</th>
+                            <th style="width: 20%">Chức năng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-center">@item.maSP</td>
+
+                                <td class="fw-bold text-dark">@item.tenSP</td>
+
+                                <td class="text-center text-secondary">
+                                    @item.DanhMuc.tenDM
+                                </td>
+
+                                <td class="text-center">@item.ThuongHieu.tenTH</td>
+
+                                <td class="text-center" style="white-space: nowrap;">
+                                    <button class="btn btn-sm btn-info text-white me-1"
+                                            onclick="openModal('@Url.Action("Details", "QuanLySanPhamMoi", new { id = item.maSP })')"
+                                            title="Xem chi tiết">
+                                        <i class="bi bi-eye-fill"></i> <span class="d-none d-lg-inline">Chi tiết</span>
+                                    </button>
+
+                                    <button class="btn btn-sm btn-warning text-dark me-1"
+                                            onclick="openModal('@Url.Action("Edit", "QuanLySanPhamMoi", new { id = item.maSP })')"
+                                            title="Sửa">
+                                        <i class="bi bi-pencil-square"></i> <span class="d-none d-lg-inline">Sửa</span>
+                                    </button>
+
+                                    <button class="btn btn-sm btn-danger"
+                                            onclick="deleteItem(@item.maSP)"
+                                            title="Xóa">
+                                        <i class="bi bi-trash-fill"></i> <span class="d-none d-lg-inline">Xóa</span>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-center mt-4">
+                @Html.PagedListPager(Model, page => Url.Action("Index", new { page }),
+                    new PagedListRenderOptions
+                    {
+                        LiElementClasses = new string[] { "page-item" },
+                        LinkToPreviousPageFormat = "Trước",
+                        LinkToNextPageFormat = "Sau",
+                        ClassToApplyToFirstListItemInPager = "page-item",
+                        ClassToApplyToLastListItemInPager = "page-item"
+                    })
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="commonModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // 1. Hàm mở Modal
+        function openModal(url) {
+            $.get(url, function (data) {
+                $('#modalContent').html(data);
+                $('#commonModal').modal('show');
+                bindFormSubmit();
+            });
+        }
+
+        // 2. Hàm xử lý Submit Form (AJAX)
+        function bindFormSubmit() {
+            $('#modalContent form').submit(function (e) {
+                e.preventDefault();
+                var form = $(this);
+                $.post(form.attr('action'), form.serialize(), function (res) {
+                    if (res.success) {
+                        $('#commonModal').modal('hide');
+                        alert(res.message);
+                        location.reload(); // Tải lại trang để thấy thay đổi
+                    } else {
+                        alert(res.message); // Hiện lỗi nếu có
+                    }
+                });
+            });
+        }
+
+        // 3. Hàm Xóa
+        function deleteItem(id) {
+            if (confirm('Bạn có chắc muốn xóa sản phẩm này không? (Hành động này không thể hoàn tác)')) {
+                $.post('@Url.Action("Delete", "QuanLySanPhamMoi")', { id: id }, function (res) {
+                    if (res.success) {
+                        alert(res.message);
+                        location.reload();
+                    } else {
+                        alert(res.message);
+                    }
+                });
+            }
+        }
+    </script>
+}
+
+<style>
+    /* CSS cho phân trang */
+    .pagination {
+        display: flex;
+        padding-left: 0;
+        list-style: none;
+    }
+
+    .page-item .page-link, .page-item a {
+        position: relative;
+        display: block;
+        color: #0d6efd;
+        text-decoration: none;
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        padding: 0.375rem 0.75rem;
+        transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+    }
+
+    .page-item.active .page-link, .page-item.active a {
+        z-index: 3;
+        color: #fff;
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+
+    .page-item:first-child .page-link {
+        border-top-left-radius: 0.25rem;
+        border-bottom-left-radius: 0.25rem;
+    }
+
+    .page-item:last-child .page-link {
+        border-top-right-radius: 0.25rem;
+        border-bottom-right-radius: 0.25rem;
+    }
+</style>

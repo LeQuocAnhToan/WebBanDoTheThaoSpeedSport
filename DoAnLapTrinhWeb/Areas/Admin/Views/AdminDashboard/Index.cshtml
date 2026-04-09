@@ -1,0 +1,227 @@
+﻿@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Title = "Tổng Quan Hệ Thống";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Tổng Quan & Thống Kê</h1>
+    <a href="#" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+        <i class="bi bi-download fa-sm text-white-50"></i> Xuất Báo Cáo
+    </a>
+</div>
+
+<div class="row">
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-start-primary shadow h-100 py-2" style="border-left: 5px solid #4e73df;">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            Doanh thu (Tháng @DateTime.Now.Month)
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            @ViewBag.DoanhThuThang.ToString("N0")đ
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="bi bi-calendar-check-fill fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <a href="@Url.Action("Index", "QuanLyDonHang")" class="text-decoration-none">
+            <div class="card border-start-success shadow h-100 py-2" style="border-left: 5px solid #1cc88a;">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Đơn Hàng Mới
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                @ViewBag.DonMoi
+                            </div>
+                            <small class="text-muted">Đang chờ xác nhận</small>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-cart-plus-fill fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <a href="@Url.Action("Index", "QuanLyThuMua")" class="text-decoration-none">
+            <div class="card border-start-warning shadow h-100 py-2" style="border-left: 5px solid #f6c23e;">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Yêu Cầu Thu Cũ
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                @ViewBag.ThuMua
+                            </div>
+                            <small class="text-muted">Đang chờ định giá</small>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-recycle fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <a href="@Url.Action("Index", "QuanLyBaoHanh")" class="text-decoration-none">
+            <div class="card border-start-danger shadow h-100 py-2" style="border-left: 5px solid #e74a3b;">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                                Yêu Cầu Bảo Hành
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                @ViewBag.BaoHanh
+                            </div>
+                            <small class="text-muted">Đang chờ tiếp nhận</small>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-tools fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-xl-8 col-lg-7">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary">Biểu đồ Doanh thu (Tháng này)</h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-area">
+                    <canvas id="myAreaChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4 col-lg-5">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary">Tỷ trọng theo Danh mục</h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-pie pt-4 pb-2">
+                    <canvas id="myPieChart"></canvas>
+                </div>
+                <div class="mt-4 text-center small" id="pieChartLegend"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // Hàm format tiền tệ
+        const formatCurrency = (number) => {
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(number);
+        };
+
+        // Gọi API lấy dữ liệu biểu đồ
+        fetch('/Admin/AdminDashboard/GetChartData') // <-- Lưu ý: Sửa đúng tên Controller của em
+            .then(response => response.json())
+            .then(data => {
+                // 1. Biểu đồ Đường (Area Chart)
+                const areaCtx = document.getElementById("myAreaChart");
+                new Chart(areaCtx, {
+                    type: 'line',
+                    data: {
+                        labels: data.AreaData.map(x => x.Day),
+                        datasets: [{
+                            label: "Doanh thu",
+                            lineTension: 0.3,
+                            backgroundColor: "rgba(78, 115, 223, 0.05)",
+                            borderColor: "rgba(78, 115, 223, 1)",
+                            pointRadius: 3,
+                            pointBackgroundColor: "rgba(78, 115, 223, 1)",
+                            pointBorderColor: "rgba(78, 115, 223, 1)",
+                            pointHoverRadius: 3,
+                            pointHoverBackgroundColor: "rgba(78, 115, 223, 1)",
+                            pointHoverBorderColor: "rgba(78, 115, 223, 1)",
+                            pointHitRadius: 10,
+                            pointBorderWidth: 2,
+                            data: data.AreaData.map(x => x.Revenue),
+                        }],
+                    },
+                    options: {
+                        maintainAspectRatio: false,
+                        layout: { padding: { left: 10, right: 25, top: 25, bottom: 0 } },
+                        scales: {
+                            x: { grid: { display: false, drawBorder: false }, ticks: { maxTicksLimit: 7 } },
+                            y: {
+                                ticks: { maxTicksLimit: 5, padding: 10, callback: function (value) { return formatCurrency(value); } },
+                                grid: { color: "rgb(234, 236, 244)", zeroLineColor: "rgb(234, 236, 244)", drawBorder: false, borderDash: [2], zeroLineBorderDash: [2] }
+                            },
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function (context) {
+                                        return 'Doanh thu: ' + formatCurrency(context.parsed.y);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+
+                // 2. Biểu đồ Tròn (Pie Chart)
+                const pieCtx = document.getElementById("myPieChart");
+                const pieColors = ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b'];
+
+                new Chart(pieCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: data.PieData.map(x => x.Label),
+                        datasets: [{
+                            data: data.PieData.map(x => x.Value),
+                            backgroundColor: pieColors,
+                            hoverBackgroundColor: pieColors,
+                            hoverBorderColor: "rgba(234, 236, 244, 1)",
+                        }],
+                    },
+                    options: {
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: true, position: 'bottom' },
+                            tooltip: {
+                                callbacks: {
+                                    label: function (context) {
+                                        return context.label + ': ' + formatCurrency(context.parsed);
+                                    }
+                                }
+                            }
+                        },
+                        cutout: '75%',
+                    },
+                });
+            })
+            .catch(err => console.error("Lỗi tải biểu đồ:", err));
+    </script>
+}

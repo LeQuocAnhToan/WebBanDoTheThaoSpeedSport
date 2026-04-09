@@ -1,0 +1,186 @@
+﻿@using PagedList.Mvc;
+@using PagedList;
+@model IPagedList<DoAnLapTrinhWeb.Models.KhachHang>
+
+@{
+    ViewBag.Title = "Quản lý Khách Hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+
+    // Lấy quyền hiện tại
+    int quyenHienTai = 0;
+    if (Session["MaPQ"] != null)
+    {
+        quyenHienTai = int.Parse(Session["MaPQ"].ToString());
+    }
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Danh Sách Khách Hàng</h1>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle" width="100%" cellspacing="0">
+                    <thead class="table-light text-center">
+                        <tr>
+                            <th style="width: 5%">ID</th>
+                            <th>Họ Tên</th>
+                            <th>Thông Tin Liên Hệ</th>
+                            <th>Điểm Tích Lũy</th>
+                            <th>Trạng Thái</th>
+                            <th style="width: 15%">Chức năng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-center fw-bold">@item.maKH</td>
+
+                                <td>
+                                    <div class="fw-bold text-primary">@item.hoTen</div>
+                                    <small class="text-muted">Username: @item.tenDangNhap</small>
+                                </td>
+
+                                <td>
+                                    <div class="d-flex align-items-center mb-1">
+                                        <i class="bi bi-envelope-fill text-secondary me-2"></i>
+                                        <span>@item.email</span>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-telephone-fill text-secondary me-2"></i>
+                                        <span class="fw-bold text-dark">@(item.sdt ?? "---")</span>
+                                    </div>
+                                </td>
+
+                                <td class="text-center fw-bold text-info fs-5">
+                                    @((item.diemTichLuy ?? 0).ToString("N0"))
+                                </td>
+
+                                <td class="text-center fw-bold">
+                                    @if (item.trangThai == "Hoạt động")
+                                    {
+                                        <span class="text-success">
+                                            <i class="bi bi-check-circle-fill me-1"></i>Hoạt động
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                         <span class="text-danger">
+                                              <i class="bi bi-lock-fill me-1"></i>Bị khóa
+                                          </span>
+                                    }
+                                </td>
+
+                                <td class="text-center">
+                                    <div class="btn-group" role="group">
+                                        <button class="btn btn-info btn-sm text-white" onclick="openDetailModal(@item.maKH)" title="Xem hồ sơ">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+
+                                        <a href="@Url.Action("Index", "QuanLyDonHang", new { maKH = item.maKH })"
+                                           class="btn btn-primary btn-sm" title="Lịch sử mua hàng">
+                                            <i class="fas fa-history"></i>
+                                        </a>
+
+                                        @if (quyenHienTai == 7)
+                                        {
+                                            if (item.trangThai == "Hoạt động")
+                                            {
+                                                <button class="btn btn-danger btn-sm" onclick="toggleStatus(@item.maKH)" title="Khóa tài khoản">
+                                                    <i class="fas fa-lock"></i>
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <button class="btn btn-success btn-sm" onclick="toggleStatus(@item.maKH)" title="Mở khóa">
+                                                    <i class="fas fa-lock-open"></i>
+                                                </button>
+                                            }
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-center mt-4">
+                @Html.PagedListPager(Model, page => Url.Action("Index", new { page }),
+                    new PagedListRenderOptions
+                    {
+                        LiElementClasses = new string[] { "page-item" },
+                        LinkToPreviousPageFormat = "Trước",
+                        LinkToNextPageFormat = "Sau",
+                        ClassToApplyToFirstListItemInPager = "page-item",
+                        ClassToApplyToLastListItemInPager = "page-item"
+                    })
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="customerModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content" id="customerModalContent">
+            <div class="text-center p-5">
+                <div class="spinner-border text-primary" role="status"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function openDetailModal(id) {
+            $('#customerModal').modal('show');
+            $.get('@Url.Action("Details", "QuanLyKhachHang")', { id: id }, function(res) {
+                $('#customerModalContent').html(res);
+            }).fail(function() {
+                alert("Lỗi tải thông tin khách hàng.");
+                $('#customerModal').modal('hide');
+            });
+        }
+
+        function toggleStatus(id) {
+            if (confirm('Bạn có chắc muốn thay đổi trạng thái tài khoản này?')) {
+                $.post('@Url.Action("ToggleStatus", "QuanLyKhachHang")', { id: id }, function (res) {
+                    if (res.success) {
+                        location.reload();
+                    } else {
+                        alert(res.message);
+                    }
+                });
+            }
+        }
+    </script>
+}
+
+<style>
+    .pagination {
+        display: flex;
+        padding-left: 0;
+        list-style: none;
+    }
+
+    .page-item .page-link, .page-item a {
+        position: relative;
+        display: block;
+        color: #0d6efd;
+        text-decoration: none;
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        padding: 0.375rem 0.75rem;
+        transition: all .15s ease-in-out;
+    }
+
+    .page-item.active .page-link, .page-item.active a {
+        z-index: 3;
+        color: #fff;
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+</style>

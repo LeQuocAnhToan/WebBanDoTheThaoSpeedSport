@@ -1,0 +1,53 @@
+﻿
+@model IEnumerable<DoAnLapTrinhWeb.Models.SanPhamDaQuaSuDung>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold mb-1 text-success"><i class="bi bi-recycle"></i> Sản Phẩm Tái Thương Mại </h2>
+                <p class="text-muted mb-0">Sản phẩm đã qua sử dụng, chất lượng tốt, giá cực hời</p>
+            </div>
+            <a href="@Url.Action("SanPhamDaQuaSuDung", "DoAn_Shop")" class="btn btn-outline-success rounded-pill">
+                Xem tất cả <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="row row-cols-2 row-cols-md-4 g-4">
+                @foreach (var item in Model)
+                {
+                    <div class="col">
+                        <div class="product-card new-style h-100 border-success">
+                            <div class="product-image-wrapper">
+                                <div class="badge-overlay" style="background-color: #28a745;">2nd Hand</div>
+
+                                <a href="@Url.Action("ChiTietSanPhamCu", "DoAn_Shop", new { id = item.maSPDD })">
+                                    <img src="@Url.Content("~/Images/sanpham/" + (item.hinhAnhMoi ?? "placeholder.jpg"))"
+                                         class="product-image" alt="@item.tenHienThi" />
+                                </a>
+                            </div>
+                            <div class="card-body-custom">
+                                <div class="product-category-new text-success">ĐÃ QUA SỬ DỤNG</div>
+                                <h5 class="product-title-new">
+                                    <a href="@Url.Action("ChiTietSanPhamCu", "DoAn_Shop", new { id = item.maSPDD })">
+                                        @item.tenHienThi
+                                    </a>
+                                </h5>
+                                <p class="product-price-new text-success">@item.giaBanLai.ToString("N0")đ</p>
+                                <small class="text-muted d-block mt-1 text-truncate">
+                                    <i class="bi bi-info-circle"></i> @item.moTaTinhTrang
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-secondary text-center">Chưa có sản phẩm tái thương mại nào.</div>
+        }
+    </div>
+</section>

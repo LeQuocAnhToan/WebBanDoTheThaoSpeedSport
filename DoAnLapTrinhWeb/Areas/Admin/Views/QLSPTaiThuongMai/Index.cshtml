@@ -1,0 +1,207 @@
+﻿
+@using PagedList.Mvc;
+@using PagedList;
+@model IPagedList<DoAnLapTrinhWeb.Models.SanPhamDaQuaSuDung>
+
+@{
+    ViewBag.Title = "Sản Phẩm Tái Thương Mại";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Kho Hàng Tái Thương Mại</h1>
+        <button class="btn btn-primary shadow-sm" onclick="openModal('@Url.Action("Create", "QLSPTaiThuongMai")')">
+            <i class="bi bi-plus-lg"></i> <span class="fw-bold">Niêm Yết Mới</span>
+        </button>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+            <h6 class="m-0 font-weight-bold text-primary">Dữ liệu sản phẩm cũ</h6>
+            <span class="small text-muted">Trang @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) / @Model.PageCount</span>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle" id="dataTable" width="100%" cellspacing="0">
+                    <thead class="table-light text-center">
+                        <tr>
+                            <th style="width: 5%">ID</th>
+                            <th style="width: 10%">Hình Ảnh</th>
+                            <th>Tên Hiển Thị</th>
+                            <th style="width: 15%">Giá Bán Lại</th>
+                            <th style="width: 12%">Tồn Kho</th>
+                            <th style="width: 25%">Chức năng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-center">@item.maSPDD</td>
+
+                                <td class="text-center">
+                                    <img src="@Url.Content("~/Images/sanpham/" + (item.hinhAnhMoi ?? "placeholder.jpg"))"
+                                         style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px; border: 1px solid #eee;"
+                                         alt="SP cũ" />
+                                </td>
+
+                                <td>
+                                    <div class="fw-bold text-dark">@item.tenHienThi</div>
+                                    <small class="text-muted">Tình trạng: @item.moTaTinhTrang</small>
+                                </td>
+
+                                <td class="text-danger fw-bold text-end">
+                                    @item.giaBanLai.ToString("N0")đ
+                                </td>
+
+                                <td class="text-center">
+                                    @if (item.soLuongTon > 0)
+                                    {
+                                        <span class="text-success fw-bold">
+                                            <i class="bi bi-check-circle-fill small"></i> Còn hàng
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-danger fw-bold">
+                                            <i class="bi bi-x-circle-fill small"></i> Đã bán
+                                        </span>
+                                    }
+                                </td>
+
+                                <td class="text-center" style="white-space: nowrap;">
+                                    <button class="btn btn-sm btn-info text-white me-1"
+                                            onclick="openModal('@Url.Action("Details", "QLSPTaiThuongMai", new { id = item.maSPDD })')"
+                                            title="Xem chi tiết">
+                                        <i class="bi bi-eye-fill"></i> <span class="d-none d-lg-inline">Chi tiết</span>
+                                    </button>
+
+                                    <button class="btn btn-sm btn-warning text-dark me-1"
+                                            onclick="openModal('@Url.Action("Edit", "QLSPTaiThuongMai", new { id = item.maSPDD })')"
+                                            title="Sửa">
+                                        <i class="bi bi-pencil-square"></i> <span class="d-none d-lg-inline">Sửa</span>
+                                    </button>
+
+                                    <button class="btn btn-sm btn-danger"
+                                            onclick="deleteItem(@item.maSPDD)"
+                                            title="Xóa">
+                                        <i class="bi bi-trash-fill"></i> <span class="d-none d-lg-inline">Xóa</span>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-center mt-4">
+                @Html.PagedListPager(Model, page => Url.Action("Index", new { page }),
+                    new PagedListRenderOptions
+                    {
+                        LiElementClasses = new string[] { "page-item" },
+                        LinkToPreviousPageFormat = "Trước",
+                        LinkToNextPageFormat = "Sau",
+                        ClassToApplyToFirstListItemInPager = "page-item",
+                        ClassToApplyToLastListItemInPager = "page-item"
+                    })
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="commonModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function openModal(url) {
+            $.get(url, function (data) {
+                $('#modalContent').html(data);
+                $('#commonModal').modal('show');
+                bindFormSubmit();
+            });
+        }
+        function bindFormSubmit() {
+            $('#modalContent form').submit(function (e) {
+                e.preventDefault();
+                var form = $(this);
+     
+                var formData = new FormData(this);
+
+                $.ajax({
+                    url: form.attr('action'),
+                    type: 'POST',
+                    data: formData,
+                    processData: false, 
+                    contentType: false, 
+                    success: function (res) {
+                        if (res.success) {
+                            $('#commonModal').modal('hide');
+                            alert(res.message);
+                            location.reload();
+                        } else {
+                            alert(res.message);
+                        }
+                    },
+                    error: function () {
+                        alert("Đã xảy ra lỗi hệ thống!");
+                    }
+                });
+            });
+        }
+
+        
+        function deleteItem(id) {
+            if (confirm('Bạn có chắc muốn xóa sản phẩm này? (Hành động này không thể hoàn tác)')) {
+                $.post('@Url.Action("Delete", "QLSPTaiThuongMai")', { id: id }, function (res) {
+                    if (res.success) {
+                        alert(res.message);
+                        location.reload();
+                    } else {
+                        alert(res.message);
+                    }
+                });
+            }
+        }
+    </script>
+}
+
+<style>
+    .pagination {
+        display: flex;
+        padding-left: 0;
+        list-style: none;
+    }
+
+    .page-item .page-link, .page-item a {
+        position: relative;
+        display: block;
+        color: #0d6efd;
+        text-decoration: none;
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        padding: 0.375rem 0.75rem;
+        transition: all .15s ease-in-out;
+    }
+
+    .page-item.active .page-link, .page-item.active a {
+        z-index: 3;
+        color: #fff;
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+
+    .page-item:first-child .page-link {
+        border-top-left-radius: 0.25rem;
+        border-bottom-left-radius: 0.25rem;
+    }
+
+    .page-item:last-child .page-link {
+        border-top-right-radius: 0.25rem;
+        border-bottom-right-radius: 0.25rem;
+    }
+</style>

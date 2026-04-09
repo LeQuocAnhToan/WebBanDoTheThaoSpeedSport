@@ -1,0 +1,33 @@
+﻿
+@model DoAnLapTrinhWeb.Models.SanPhamDaQuaSuDung
+
+<div class="modal-header">
+    <h5 class="modal-title fw-bold text-info">Chi Tiết Sản Phẩm Tái Thương Mại</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<div class="modal-body">
+    <div class="row">
+        <div class="col-md-4 text-center">
+            <img src="@Url.Content("~/Images/sanpham/" + (Model.hinhAnhMoi ?? "placeholder.jpg"))"
+                 class="img-fluid rounded shadow-sm" />
+        </div>
+        <div class="col-md-8">
+            <h4 class="fw-bold">@Model.tenHienThi</h4>
+            <p class="text-danger fw-bold fs-5">@Model.giaBanLai.ToString("N0")đ</p>
+
+            <hr />
+            <p><strong>Tình trạng:</strong> @Model.moTaTinhTrang</p>
+            <p><strong>Nguồn gốc:</strong> Phiếu thu mua #@Model.maPTM</p>
+            <p><strong>Tồn kho:</strong> @Model.soLuongTon</p>
+
+            <div class="alert alert-secondary mt-3 p-2 small">
+                <strong>Thông tin thu mua:</strong><br />
+                Ngày thu: @(Model.PhieuThuMua?.ngayYeuCau?.ToString("dd/MM/yyyy") ?? "N/A")<br />
+                Giá thu vào: @(Model.PhieuThuMua?.giaDinhGiaCuaShop?.ToString("N0") ?? "0")đ
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+</div>

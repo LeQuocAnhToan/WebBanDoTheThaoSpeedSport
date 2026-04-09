@@ -1,0 +1,154 @@
+﻿@model IEnumerable<DoAnLapTrinhWeb.Models.DanhMuc>
+
+@functions {
+    public string GetCategoryImage(string tenDM)
+    {
+        string basePath = "~/Images/DanhMuc/";
+        switch (tenDM)
+        {
+            case "Áo Thể Thao": return basePath + "ao-the-thao.jpg";
+            case "Quần Thể Thao": return basePath + "quan-the-thao.jpg";
+            case "Giày Đá Bóng": return basePath + "giay-da-bong.jpg";
+            case "Giày Chạy Bộ": return basePath + "giay-chay-bo.jpg";
+            case "Vợt Cầu Lông": return basePath + "vot-cau-long.jpg";
+            case "Bóng Đá": return basePath + "bong-da.jpg";
+            case "Bóng Rổ": return basePath + "bong-ro.jpg";
+            case "Phụ Kiện Gym": return basePath + "phu-kien-gym.jpg";
+            case "Đồ Bơi": return basePath + "do-boi.jpg";
+            default: return basePath + "default-category.jpg";
+        }
+    }
+}
+
+<style>
+    .category-card {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        border-radius: 1rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        height: 250px;
+    }
+
+        .category-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transform: translateY(-5px);
+        }
+
+    .category-card-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: all 0.4s ease-out;
+    }
+
+    .category-card:hover .category-card-img {
+        transform: scale(1.15);
+    }
+
+    .category-card-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 20%, rgba(0, 0, 0, 0) 60%);
+        transition: all 0.3s ease;
+    }
+
+    .category-card:hover .category-card-overlay {
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 30%, rgba(0, 0, 0, 0.1) 80%);
+    }
+
+    .category-card-title {
+        position: absolute;
+        bottom: 1.5rem;
+        left: 1.5rem;
+        color: #ffffff;
+        font-size: 1.75rem;
+        font-weight: 700;
+        z-index: 2;
+    }
+
+    .category-hidden {
+        transition: opacity 0.5s ease-in-out;
+    }
+</style>
+
+<section class="category-section py-5">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-3" style="font-size: 2.5rem;">Mua Sắm Theo Danh Mục</h2>
+        <p class="text-center text-muted mb-5" style="font-size: 1.1rem;">
+            Tìm mọi thứ bạn cần cho môn thể thao và hoạt động yêu thích
+        </p>
+
+        <div class="row g-4">
+
+            @{ int counter = 0; }
+
+            @foreach (var dm in Model)
+            {
+                <div class="col-md-4 @(counter >= 6 ? "category-hidden d-none" : "")">
+                    <a href="@Url.Action("SanPhamTheoDanhMuc", "DoAn_Shop", new { id = dm.maDM })"
+                       class="category-card">
+
+                        <img src="@Url.Content(GetCategoryImage(dm.tenDM))"
+                             alt="@dm.tenDM"
+                             class="category-card-img">
+
+                        <div class="category-card-overlay"></div>
+
+                        <h3 class="category-card-title">@dm.tenDM</h3>
+                    </a>
+                </div>
+
+                { counter++; }
+            }
+        </div>
+
+        @if (Model.Count() > 6)
+        {
+            <div class="text-center mt-4">
+                <button id="btn-show-more-categories" class="btn btn-outline-dark btn-lg">
+                    Xem thêm
+                </button>
+            </div>
+        }
+
+    </div>
+</section>
+
+<script>
+    var btnShowMore = document.getElementById("btn-show-more-categories");
+
+    if (btnShowMore) {
+
+        let isExpanded = false;
+
+        btnShowMore.addEventListener("click", function () {
+
+            var hiddenCategories = document.querySelectorAll(".category-hidden");
+
+            if (isExpanded === false) {
+
+                hiddenCategories.forEach(function (cat) {
+                    cat.classList.remove("d-none");
+                });
+
+                this.innerHTML = "Thu gọn";
+
+                isExpanded = true;
+            } else {
+
+                hiddenCategories.forEach(function (cat) {
+                    cat.classList.add("d-none");
+                });
+
+                this.innerHTML = "Xem thêm";
+
+                isExpanded = false;
+            }
+        });
+    }
+</script>

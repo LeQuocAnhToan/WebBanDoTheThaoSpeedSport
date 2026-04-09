@@ -1,0 +1,146 @@
+﻿@using PagedList.Mvc;
+@using PagedList;
+@model IPagedList<DoAnLapTrinhWeb.Models.LienHe>
+
+@{
+    ViewBag.Title = "Quản lý Liên Hệ";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+
+    // Lấy quyền
+    int quyen = 0;
+    if (Session["MaPQ"] != null) { quyen = int.Parse(Session["MaPQ"].ToString()); }
+}
+
+<div class="container-fluid">
+    <h1 class="h3 mb-4 text-gray-800">Hộp Thư Khách Hàng</h1>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+            <h6 class="m-0 font-weight-bold text-primary">Danh sách tin nhắn</h6>
+
+            <form class="form-inline" method="get">
+                <input type="text" name="search" value="@ViewBag.Search" class="form-control form-control-sm mr-2" placeholder="Tìm tên, email...">
+                <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-search"></i></button>
+            </form>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Người Gửi</th>
+                            <th>Nội Dung Tóm Tắt</th>
+                            <th>Ngày Gửi</th>
+                            <th class="text-center">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="fw-bold text-primary">@item.hoTen</div>
+                                    <small class="text-muted">@item.email</small>
+                                </td>
+                                <td>
+                                    <a href="#" onclick="showContent('@item.maLH', '@item.hoTen', 'Tin nhắn liên hệ', `@item.noiDung`)"
+                                       class="text-dark text-decoration-none">
+
+                                        @if (!string.IsNullOrEmpty(item.noiDung) && item.noiDung.Length > 50)
+                                        {
+                                            <span>@item.noiDung.Substring(0, 50)...</span>
+                                        }
+                                        else
+                                        {
+                                            <span>@item.noiDung</span>
+                                        }
+                                    </a>
+                                </td>
+                                <td class="small">
+                                    @(item.ngayGui.HasValue ? item.ngayGui.Value.ToString("dd/MM/yyyy HH:mm") : "")
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-info btn-sm btn-circle"
+                                            onclick="showContent('@item.maLH', '@item.hoTen', 'Tin nhắn liên hệ', `@item.noiDung`)"
+                                            title="Xem nội dung">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+
+                                    @if (quyen != 5)
+                                    {
+                                        <button class="btn btn-danger btn-sm btn-circle ms-1" onclick="deleteContact(@item.maLH)" title="Xóa spam">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-center mt-3">
+                @Html.PagedListPager(Model, page => Url.Action("Index", new { page, search = ViewBag.Search }),
+                     new PagedListRenderOptions { LiElementClasses = new string[] { "page-item" }, ClassToApplyToFirstListItemInPager = "page-item", ClassToApplyToLastListItemInPager = "page-item" })
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="contactModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">Chi Tiết Liên Hệ</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="small text-muted fw-bold">NGƯỜI GỬI</label>
+                    <div id="modalSender" class="fw-bold fs-5"></div>
+                </div>
+                <div class="mb-3 d-none">
+                    <label class="small text-muted fw-bold">CHỦ ĐỀ</label>
+                    <div id="modalSubject" class="text-primary"></div>
+                </div>
+                <div class="p-3 bg-light rounded border">
+                    <label class="small text-muted fw-bold mb-1">NỘI DUNG:</label>
+                    <p id="modalMessage" class="mb-0" style="white-space: pre-line; font-size: 1.1rem;"></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                <a href="#" id="btnReply" class="btn btn-success">
+                    <i class="bi bi-envelope-fill"></i> Trả lời qua Email
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function showContent(id, sender, subject, message) {
+            $('#modalSender').text(sender);
+            $('#modalSubject').text(subject);
+            $('#modalMessage').text(message);
+
+            // Link mailto
+            $('#btnReply').attr('href', 'mailto:?subject=Re: Hỗ trợ khách hàng&body=Chào ' + sender + ',%0D%0A%0D%0ACảm ơn bạn đã liên hệ...');
+
+            $('#contactModal').modal('show');
+        }
+
+        function deleteContact(id) {
+            if (confirm('Bạn có chắc muốn xóa tin nhắn này không?')) {
+                $.post('@Url.Action("Delete", "QuanLyLienHe")', { id: id }, function (res) {
+                    if (res.success) {
+                        location.reload();
+                    } else {
+                        alert(res.msg);
+                    }
+                });
+            }
+        }
+    </script>
+}

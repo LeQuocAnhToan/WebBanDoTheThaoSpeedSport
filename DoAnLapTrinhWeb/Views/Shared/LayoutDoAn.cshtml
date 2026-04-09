@@ -1,0 +1,302 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Shop</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+
+    @RenderSection("Styles", required: false)
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background-color: #f8f9fa;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    main {
+        flex: 1;
+        padding-bottom: 20px;
+    }
+
+    footer {
+        width: 100%;
+        background-color: #1f1f1f;
+        color: white;
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .navbar-nav .nav-link:hover {
+        color: #007bff !important;
+    }
+
+    .form-control:focus {
+        box-shadow: 0 0 5px rgba(0,123,255,0.5);
+    }
+
+    .product-card {
+        background-color: #fff;
+        border: 1px solid #eee;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        border-radius: 8px;
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        position: relative;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+    .product-image-wrapper {
+        position: relative;
+        overflow: hidden;
+        padding-top: 100%;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+    }
+
+    .product-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-image {
+        transform: scale(1.05);
+    }
+
+    .favorite-icon {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        font-size: 1.5rem;
+        color: #555;
+        z-index: 10;
+        transition: color 0.2s ease;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+        .favorite-icon:hover {
+            color: #dc3545;
+        }
+
+        .favorite-icon i.bi-heart-fill {
+            color: #dc3545 !important;
+        }
+
+    .product-action-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 5;
+    }
+
+    .product-image-wrapper:hover .product-action-overlay {
+        opacity: 1;
+    }
+
+    .product-action-overlay .action-icons {
+        display: flex;
+        gap: 10px;
+        transform: translateY(15px);
+        transition: transform 0.3s ease;
+    }
+
+    .product-image-wrapper:hover .action-icons {
+        transform: translateY(0);
+    }
+
+    .product-action-overlay .action-icon {
+        display: block;
+        padding: 10px 12px;
+        font-size: 1.2rem;
+        color: #333;
+        background-color: #fff;
+        border: 1px solid #ddd;
+        border-radius: 50%;
+        line-height: 1;
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+
+        .product-action-overlay .action-icon:hover {
+            background-color: #0d6efd;
+            color: #fff;
+            border-color: #0d6efd;
+        }
+
+    .card-body-custom {
+        padding: 10px 15px 15px 15px;
+        text-align: left;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-category-new {
+        font-size: 0.8rem;
+        color: #6c757d;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+        font-weight: 600;
+    }
+
+    .product-title-new {
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.4;
+        margin-bottom: 8px;
+        height: 2.8em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        color: #212529;
+        transition: color 0.2s ease;
+    }
+
+        .product-title-new a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+            .product-title-new a:hover {
+                color: #007bff;
+            }
+
+    .product-price-new {
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: #dc3545;
+        margin-top: auto;
+        margin-bottom: 0;
+    }
+</style>
+</head>
+
+<body>
+    <header class="sticky-top">
+        @{
+            Html.RenderAction("NavPartial", "DoAn_Shop");
+        }
+    </header>
+
+    <main class="mt-0">
+        @RenderBody()
+    </main>
+
+    <footer class="w-100 mt-5">
+        @Html.Action("FooterPartial", "DoAn_Shop")
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+
+    <div class="modal fade" id="quickViewModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Chi Tiết Sản Phẩm</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="quickViewModalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    $(document).ready(function () {
+
+        $(document).on('click', '.btn-add-wishlist', function (e) {
+            e.preventDefault();
+
+            var btn = $(this);
+            var icon = btn.find('i');
+            var idSanPham = btn.data('id');
+
+            if (icon.hasClass('bi-heart')) {
+                icon.removeClass('bi-heart').addClass('bi-heart-fill text-danger');
+            }
+
+            $.ajax({
+                url: '@Url.Action("ThemYeuThich", "YeuThich")',
+                type: 'POST',
+                data: { maSP: idSanPham },
+                success: function (res) {
+                    if (res.success) {
+                        updateWishlistCount(1);
+                    } else {
+                        console.log(res.message);
+                    }
+                },
+                error: function (xhr) {
+                    icon.removeClass('bi-heart-fill text-danger').addClass('bi-heart');
+                    console.error("Lỗi:", xhr.responseText);
+                }
+            });
+        });
+
+        function updateWishlistCount(amount) {
+            var badge = $('a[title="Xem mục yêu thích"] .badge');
+
+            if (badge.length > 0) {
+                var currentCount = parseInt(badge.text()) || 0;
+                badge.text(currentCount + amount);
+            } else {
+                $('a[title="Xem mục yêu thích"]').append(
+                    '<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6em;">1</span>'
+                );
+            }
+        }
+
+        $(document).on('click', '.btn-quick-view', function (e) {
+            e.preventDefault();
+
+            var maSP = $(this).data('id');
+            var quickViewBody = $('#quickViewModalBody');
+
+            quickViewBody.html('<div class="text-center p-5"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div></div>');
+
+            $.ajax({
+                url: '/DoAn_Shop/_QuickViewPartial',
+                type: 'GET',
+                data: { id: maSP },
+                success: function (data) {
+                    quickViewBody.html(data);
+                },
+                error: function (xhr, status, error) {
+                    console.error("Lỗi Quick View:", error);
+                    quickViewBody.html('<div class="alert alert-danger">Không thể tải chi tiết sản phẩm.</div>');
+                }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+﻿
+@{
+    ViewBag.Title = "HuongDanMuaHang";
+    Layout = "~/Views/Shared/LayoutDoAn.cshtml";
+}
+
+<style>
+    .policy-hero {
+        padding: 4rem 0;
+        background-color: #f8f9fa; 
+    }
+
+    .policy-section {
+        background: #fff;
+        border-radius: 8px;
+        padding: 2.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        margin-bottom: 2rem;
+    }
+
+    .step-card {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 2.5rem;
+    }
+
+    .step-icon {
+        font-size: 3rem;
+        color: #0d6efd;
+        margin-right: 1.5rem;
+        width: 60px;
+    }
+
+    .step-content h4 {
+        font-weight: 600;
+        color: #212529;
+    }
+
+    .step-content p {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        color: #333;
+    }
+</style>
+
+<div class="policy-hero">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold">Hướng Dẫn Mua Hàng</h1>
+        <p class="fs-5 text-muted">
+            Trải nghiệm mua sắm nhanh chóng và tiện lợi tại SPEEDSPORT.
+        </p>
+    </div>
+</div>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="policy-section">
+
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="bi bi-search"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>Bước 1: Tìm kiếm & Lựa chọn sản phẩm</h4>
+                        <p>
+                            Quý khách có thể tìm sản phẩm bằng 2 cách:
+                        </p>
+                        <ul>
+                            <li>Gõ tên sản phẩm vào ô "Tìm kiếm".</li>
+                            <li>
+                                Tìm theo "Danh Mục" (ví dụ: Áo Thể Thao, Giày Đá Bóng...)
+                                trên thanh menu chính.
+                            </li>
+                        </ul>
+                        <p>
+                            Sử dụng "Bộ lọc sản phẩm" (bên trái) để lọc theo Thương hiệu,
+                            Giá, Màu sắc... để tìm sản phẩm ưng ý nhất.
+                        </p>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="bi bi-palette-fill"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>Bước 2: Chọn Tùy Chọn (Size/Màu)</h4>
+                        <p>
+                            Vì các sản phẩm của chúng tôi có nhiều loại, bạn cần vào
+                            <strong>Trang Chi Tiết Sản Phẩm</strong> (bằng cách bấm vào ảnh hoặc tên sản phẩm).
+                        </p>
+                        <ul>
+                            <li>Tại đây, bạn vui lòng chọn <strong>Màu sắc</strong> và <strong>Size</strong> (Kích cỡ) phù hợp.</li>
+                            <li>Chọn <strong>Số lượng</strong> mong muốn.</li>
+                            <li>
+                                Bấm nút <strong>"Thêm Vào Giỏ"</strong> (nếu muốn mua thêm)
+                                hoặc <strong>"Mua Ngay"</strong> (nếu muốn đi thẳng đến trang thanh toán).
+                            </li>
+                        </ul>
+                        <p>
+                            Bạn cũng có thể bấm icon <strong>"Con Mắt" 👁️ (Xem Nhanh)</strong>
+                            để chọn Size/Màu ngay tại trang danh sách mà không cần tải lại trang.
+                        </p>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="bi bi-cart-check-fill"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>Bước 3: Kiểm Tra Giỏ Hàng & Tín Dụng</h4>
+                        <p>
+                            Bấm vào icon Giỏ hàng (góc trên bên phải) để xem lại các sản phẩm đã chọn.
+                        </p>
+                        <ul>
+                            <li>Bạn có thể cập nhật số lượng hoặc xóa sản phẩm trong giỏ.</li>
+                            <li>
+                                <strong>(Nâng cao) Dùng Tín Dụng Thu Mua:</strong>
+                                Nếu bạn có sản phẩm cũ muốn bán lại, hãy vào <strong>"Tủ Đồ Ảo"</strong>
+                                và bấm "Thu Mua Lại". Tín dụng (tiền) sẽ được tự động trừ vào tổng tiền
+                                trong giỏ hàng của bạn.
+                            </li>
+                            <li>Bấm <strong>"Tiến hành Thanh Toán"</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="bi bi-wallet-fill"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>Bước 4: Thanh Toán & Hoàn Tất Đơn Hàng</h4>
+                        <p>
+                            Tại trang Thanh Toán, bạn vui lòng:
+                        </p>
+                        <ol>
+                            <li>
+                                <strong>Kiểm tra thông tin:</strong> Họ tên, Số điện thoại, Địa chỉ giao hàng.
+                                (Nếu bạn đã đăng nhập, thông tin này sẽ được tự động điền).
+                            </li>
+                            <li>
+                                <strong>Chọn Phương thức thanh toán:</strong>
+                                COD (Trả tiền mặt khi nhận hàng) hoặc Chuyển khoản/VNPAY.
+                            </li>
+                            <li>Bấm nút <strong>"Hoàn Tất Đơn Hàng"</strong>.</li>
+                        </ol>
+                        <p class="fw-semibold">
+                            Bạn sẽ nhận được thông báo đặt hàng thành công.
+                            SPEEDSPORT sẽ liên hệ với bạn để xác nhận đơn hàng sớm nhất.
+                            Cảm ơn bạn đã tin tưởng!
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,150 @@
+﻿@{
+    ViewBag.Title = "Tin Tức & Sự Kiện";
+    Layout = "~/Views/Shared/LayoutDoAn.cshtml";
+}
+
+<style>
+    .news-hero {
+        padding: 4rem 0;
+        background-color: #f8f9fa; /* Màu nền xám nhạt */
+    }
+
+    .blog-card {
+        background-color: #fff;
+        border: 1px solid #eee;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+    .blog-card-img {
+        height: 250px;
+        object-fit: cover;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+    }
+
+    .blog-card-body {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    .blog-card-category {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #0d6efd; /* Màu xanh primary */
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+    }
+
+    .blog-card-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #212529;
+        text-decoration: none;
+        line-height: 1.4;
+    }
+
+        .blog-card-title:hover {
+            color: #0d6efd;
+        }
+
+    .blog-card-excerpt {
+        color: #6c757d;
+        font-size: 0.95rem;
+        flex-grow: 1;
+    }
+
+    .blog-card-footer {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #f0f0f0;
+        font-size: 0.85rem;
+        color: #6c757d;
+    }
+</style>
+
+<div class="news-hero">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold">Tin Tức & Sự Kiện</h1>
+        <p class="fs-5 text-muted">
+            Cập nhật những thông tin mới nhất, xu hướng và mẹo tập luyện từ SPEEDSPORT.
+        </p>
+    </div>
+</div>
+
+<div class="container mt-5 mb-5">
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="blog-card">
+                <img src="@Url.Content("~/Images/tin-tuc/tin-tuc-1.jpg")" class="blog-card-img" alt="Blog 1">
+                <div class="blog-card-body">
+                    <div class="blog-card-category">Chạy Bộ</div>
+                    <h4 class="blog-card-title">
+                        <a href="#">5 Mẹo chọn giày chạy bộ cho người mới bắt đầu</a>
+                    </h4>
+                    <p class="blog-card-excerpt my-3">
+                        Chọn đúng đôi giày là bước quan trọng nhất để bắt đầu hành trình chạy bộ
+                        của bạn một cách an toàn và hiệu quả...
+                    </p>
+                    <div class="blog-card-footer">
+                        <span><i class="bi bi-person-fill"></i> Admin</span> |
+                        <span><i class="bi bi-calendar3"></i> 10/11/2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="blog-card">
+                <img src="@Url.Content("~/Images/tin-tuc/tin-tuc-2.jpg")" class="blog-card-img" alt="Blog 2">
+                <div class="blog-card-body">
+                    <div class="blog-card-category">Bóng Đá</div>
+                    <h4 class="blog-card-title">
+                        <a href="#">Ra mắt bộ sưu tập áo đấu CLB mùa giải 2025/2026</a>
+                    </h4>
+                    <p class="blog-card-excerpt my-3">
+                        SPEEDSPORT tự hào mang đến các mẫu áo đấu chính hãng mới nhất
+                        của các CLB hàng đầu châu Âu. Khám phá ngay!
+                    </p>
+                    <div class="blog-card-footer">
+                        <span><i class="bi bi-person-fill"></i> Admin</span> |
+                        <span><i class="bi bi-calendar3"></i> 05/11/2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="blog-card">
+                <img src="@Url.Content("~/Images/tin-tuc/tin-tuc-3.jpg")" class="blog-card-img" alt="Blog 3">
+                <div class="blog-card-body">
+                    <div class="blog-card-category">Phụ Kiện Gym</div>
+                    <h4 class="blog-card-title">
+                        <a href="#">Dinh dưỡng quan trọng thế nào với người tập Gym?</a>
+                    </h4>
+                    <p class="blog-card-excerpt my-3">
+                        Tập luyện chăm chỉ là chưa đủ. Dinh dưỡng hợp lý chính là
+                        chìa khóa để bạn xây dựng cơ bắp hiệu quả...
+                    </p>
+                    <div class="blog-card-footer">
+                        <span><i class="bi bi-person-fill"></i> Admin</span> |
+                        <span><i class="bi bi-calendar3"></i> 01/11/2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

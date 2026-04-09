@@ -1,0 +1,163 @@
+﻿@{
+    ViewBag.Title = "Liên Hệ";
+    Layout = "~/Views/Shared/LayoutDoAn.cshtml";
+}
+
+<style>
+    .contact-wrapper {
+        background-color: #fff;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+    
+    /* Cột Form */
+    .contact-form-side { padding: 3.5rem; }
+
+    .form-control {
+        border: 1px solid #eee;
+        background-color: #f8f9fa;
+        padding: 12px 15px;
+        border-radius: 8px;
+    }
+    .form-control:focus {
+        background-color: #fff;
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+    }
+
+    /* Cột Thông tin */
+    .contact-info-side {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        padding: 3.5rem;
+    }
+
+    /* Icon Box */
+    .icon-box {
+        width: 50px; height: 50px; border-radius: 12px; display: flex;
+        align-items: center; justify-content: center; font-size: 1.5rem;
+        margin-right: 1rem; flex-shrink: 0;
+    }
+    .icon-primary { background-color: rgba(13, 110, 253, 0.1); color: #0d6efd; }
+    .icon-danger { background-color: rgba(220, 53, 69, 0.1); color: #dc3545; }
+    .icon-success { background-color: rgba(25, 135, 84, 0.1); color: #198754; }
+    .icon-info { background-color: rgba(13, 202, 240, 0.1); color: #0dcaf0; }
+
+    /* BẢN ĐỒ TO & ĐẸP */
+    .map-frame {
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid #dee2e6;
+        height: 350px; /* Tăng chiều cao lên cho dễ nhìn */
+        margin-top: 2rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+</style>
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold display-5 text-dark">Liên Hệ Với Chúng Tôi</h1>
+        <p class="text-muted fs-5">Chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn 24/7</p>
+    </div>
+
+    <div class="contact-wrapper">
+        <div class="row g-0">
+            
+            <div class="col-lg-7 contact-form-side bg-white">
+                <h3 class="fw-bold mb-4 text-primary"><i class="bi bi-envelope-paper me-2"></i>Gửi tin nhắn</h3>
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success border-0 shadow-sm">
+                        <i class="bi bi-check-circle-fill me-2"></i> @TempData["Success"]
+                    </div>
+                }
+
+                @using (Html.BeginForm("Contact", "Home", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-secondary">Họ và tên (*)</label>
+                            <input type="text" name="hoTen" class="form-control" placeholder="Nguyễn Văn A" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-secondary">Số điện thoại (*)</label>
+                            <input type="text" name="sdt" class="form-control" placeholder="0912..." required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold small text-secondary">Email (*)</label>
+                            <input type="email" name="email" class="form-control" placeholder="name@example.com" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold small text-secondary">Nội dung tin nhắn (*)</label>
+                            <textarea name="noiDung" class="form-control" rows="5" placeholder="Bạn cần hỗ trợ gì..." required></textarea>
+                        </div>
+                        
+                        <div class="col-12">
+                            <label class="form-label fw-bold small text-secondary">Đính kèm ảnh (Nếu có)</label>
+                            <input type="file" name="fileAnh" class="form-control" accept="image/*">
+                            <div class="form-text small">Hỗ trợ định dạng JPG, PNG.</div>
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-primary w-100 py-3 fw-bold shadow-sm rounded-3">
+                                <i class="bi bi-send-fill me-2"></i> GỬI LIÊN HỆ NGAY
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="col-lg-5 contact-info-side">
+                <h4 class="fw-bold mb-4 text-dark">Hệ thống cửa hàng</h4>
+
+                <div class="d-flex mb-4">
+                    <div class="icon-box icon-primary"><i class="bi bi-geo-alt-fill"></i></div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Trụ sở Bình Dương</h6>
+                        <p class="text-muted small mb-0">06 Trần Văn Ơn, Phường Phú Hòa,<br>TP. Thủ Dầu Một, Bình Dương</p>
+                    </div>
+                </div>
+
+                <div class="d-flex mb-4">
+                    <div class="icon-box icon-danger"><i class="bi bi-geo-alt-fill"></i></div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Chi nhánh Hà Nội</h6>
+                        <p class="text-muted small mb-0">123 Phố Huế, Quận Hai Bà Trưng,<br>Thành Phố Hà Nội</p>
+                    </div>
+                </div>
+
+                <hr class="my-4 text-muted opacity-25">
+
+                <div class="d-flex justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <div class="icon-box icon-success" style="width:40px; height:40px; font-size:1.2rem;">
+                            <i class="bi bi-telephone-fill"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-0">1900 1234</h6>
+                            <small class="text-muted">Hotline</small>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <div class="icon-box icon-info" style="width:40px; height:40px; font-size:1.2rem;">
+                            <i class="bi bi-envelope-fill"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-0">hotro@speed.vn</h6>
+                            <small class="text-muted">Email</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-frame shadow-sm mt-4">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.768547686504!2d106.66539831533576!3d10.980832992183303!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3174d11020c86623%3A0x858668e98f77c1e1!2zMDYgVHLhuqduIFbEg24gxqRuLCBQaMO6IEhvw6AsIFRo4bunIEThuqd1IE3hu5l0LCBCw6xuaCBExrDGoW5nLCBWaWV0bmFt!5e0!3m2!1sen!2s!4v1646812345678!5m2!1sen!2s" 
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

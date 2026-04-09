@@ -1,0 +1,270 @@
+﻿@* 1. KHAI BÁO MODEL: Nhận ViewModel 2 cấp (NavMenuViewModel) *@
+@model IEnumerable<DoAnLapTrinhWeb.Models.NavMenuViewModel>
+
+@using DoAnLapTrinhWeb.Models;
+
+@{
+    // --- 1. LOGIC GIỎ HÀNG (Lấy từ Session GioHang) ---
+    var gioHang = Session["GioHang"] as List<GioHangItem>;
+    int soLuongTrongGio = 0;
+    if (gioHang != null) { soLuongTrongGio = gioHang.Sum(item => item.SoLuong); }
+
+    // --- 2. LOGIC YÊU THÍCH (Hybrid: DB hoặc Session) ---
+    int soLuongYeuThich = 0;
+
+    if (Session["MaKhachHang"] != null)
+    {
+        // A. Đã đăng nhập -> Đếm trong CSDL
+        int maKH = (int)Session["MaKhachHang"];
+        using (var db = new DoAnLapTrinhWeb.Models.ShopTheThao_Online1Entities())
+        {
+            soLuongYeuThich = db.YeuThiches.Count(yt => yt.maKH == maKH);
+        }
+    }
+    else
+    {
+        // B. Chưa đăng nhập -> Đếm trong Session YeuThich
+        var lstYeuThichGuest = Session["YeuThich"] as List<YeuThichViewModel>;
+        if (lstYeuThichGuest != null)
+        {
+            soLuongYeuThich = lstYeuThichGuest.Count;
+        }
+    }
+}
+
+@* === 3. HÀM HỖ TRỢ LẤY ICON === *@
+@functions {
+    public string GetCategoryIcon(string tenDM)
+    {
+        string basePath = "~/Images/icons/";
+        if (tenDM.Contains("Áo")) return basePath + "icon-ao-bongda.jpg";
+        if (tenDM.Contains("Quần")) return basePath + "icon-quan.jpg";
+        if (tenDM.Contains("Giày Đá Bóng")) return basePath + "icon-giay-dabong.jpg";
+        if (tenDM.Contains("Giày Chạy Bộ")) return basePath + "icon-giay-chaybo.jpg";
+        if (tenDM.Contains("Vợt Cầu Lông")) return basePath + "icon-vot-caulong.jpg";
+        if (tenDM.Contains("Bóng Đá")) return basePath + "icon-bongda.jpg";
+        if (tenDM.Contains("Bóng Rổ")) return basePath + "icon-bongro.jpg";
+        if (tenDM.Contains("Phụ Kiện Gym")) return basePath + "icon-gym.jpg";
+        if (tenDM.Contains("Đồ Bơi")) return basePath + "icon-doboi.jpg";
+        if (tenDM.Contains("Vợt Pickleball")) return basePath + "icon-pickleball.jpg";
+        return basePath + "icon-default.jpg";
+    }
+}
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm px-4">
+    <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center" href="@Url.Action("Index", "DoAn_Shop")">
+            <img src="~/Images/logo.jpg" alt="Logo" style="height: 40px; width: auto;">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto ms-3">
+                <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="@Url.Action("Index", "DoAn_Shop")">Trang Chủ</a></li>
+                <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="@Url.Action("SanPham", "DoAn_Shop")">Sản Phẩm</a></li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-dark fw-semibold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Danh Mục
+                    </a>
+
+                    <ul class="dropdown-menu" id="category-dropdown-flyout">
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <li class="category-flyout-item">
+                                    <a class="dropdown-item" href="@Url.Action("SanPhamTheoDanhMuc", "DoAn_Shop", new { id = item.DanhMucCha.maDM })">
+                                        <img src="@Url.Content(GetCategoryIcon(item.DanhMucCha.tenDM))" class="category-item-icon" />
+                                        <span>@item.DanhMucCha.tenDM</span>
+                                        @if (item.CacHangCon.Any())
+                                        {
+                                            <i class="bi bi-chevron-right ms-auto"></i>
+                                        }
+                                    </a>
+
+                                    @if (item.CacHangCon.Any())
+                                    {
+                                        <ul class="dropdown-menu-flyout-level2">
+                                            @foreach (var brand in item.CacHangCon)
+                                            {
+                                                <li>
+                                                    <a class="dropdown-item" href="@Url.Action("SanPham", "DoAn_Shop", new { categoryId = item.DanhMucCha.maDM, brandIds = brand.maTH })">
+                                                        @item.DanhMucCha.tenDM @brand.tenTH Chính Hãng
+                                                    </a>
+                                                </li>
+                                            }
+                                        </ul>
+                                    }
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li><span class="dropdown-item text-muted">Không tải được danh mục...</span></li>
+                        }
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="@Url.Action("KhuyenMai", "DoAn_Shop")">Khuyến Mãi</a></li>
+                <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="@Url.Action("Index", "BaoHanh")">Bảo Hành</a></li>
+                <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="@Url.Action("ChinhSachThuMua", "DoAn_Shop")">Thu Mua</a></li>
+            </ul>
+
+            <form class="d-flex me-4 flex-grow-1" style="max-width: 400px;" role="search" action="@Url.Action("SanPham", "DoAn_Shop")" method="get">
+                <div class="input-group">
+                    <input class="form-control border-end-0 rounded-start-pill bg-light" type="search" name="tuKhoa" placeholder="Tìm kiếm sản phẩm..." aria-label="Search">
+                    <button class="btn btn-light border border-start-0 rounded-end-pill" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div class="d-flex align-items-center">
+                <a href="@Url.Action("Index", "GioHang")" class="position-relative me-3" title="Xem giỏ hàng">
+                    <i class="bi bi-cart3 fs-4 text-dark"></i>
+                    @if (soLuongTrongGio > 0)
+                    {
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6em;">
+                            @soLuongTrongGio
+                        </span>
+                    }
+                </a>
+
+                <a href="@Url.Action("Index", "YeuThich")" class="position-relative me-3" title="Xem mục yêu thích">
+                    <i class="bi bi-heart fs-4 text-dark"></i>
+                    @if (soLuongYeuThich > 0)
+                    {
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6em;">
+                            @soLuongYeuThich
+                        </span>
+                    }
+                </a>
+
+                @if (Session["UserName"] != null)
+                {
+                    <div class="dropdown">
+                        <a href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" class="d-flex align-items-center text-dark text-decoration-none">
+                            <i class="bi bi-person-circle fs-4 me-2"></i> <span>Xin chào, @Session["UserName"]</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu">
+                            <li><a class="dropdown-item" href="@Url.Action("HoSoCaNhan", "Account")">Tài khoản của tôi</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("DonHangCuaToi", "Account")">Lịch sử đơn hàng</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                @using (Html.BeginForm("DangXuat", "DoAn_User", FormMethod.Post, new { id = "logoutForm" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <a class="dropdown-item" href="javascript:document.getElementById('logoutForm').submit()">Đăng xuất</a>
+                                }
+                            </li>
+                        </ul>
+                    </div>
+                }
+                else
+                {
+                    <a href="@Url.Action("DangNhap", "DoAn_User")" title="Đăng nhập">
+                        <i class="bi bi-person fs-4 text-dark"></i>
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</nav>
+
+<style>
+    /* CSS Giữ nguyên như cũ của em */
+    .dropdown-menu.user-dropdown-menu {
+        background-color: #343a40;
+        border-radius: 8px;
+        border: none;
+        margin-top: 8px !important;
+        padding: 8px 0;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .user-dropdown-menu .dropdown-item, .user-dropdown-menu .dropdown-item-text {
+        color: #f8f9fa !important;
+    }
+
+        .user-dropdown-menu .dropdown-item:hover, .user-dropdown-menu .dropdown-item:focus {
+            background-color: #495057;
+            color: #ffffff !important;
+        }
+
+    .user-dropdown-menu::before {
+        content: '';
+        position: absolute;
+        top: -10px;
+        right: 18px;
+        width: 0;
+        height: 0;
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-bottom: 10px solid #343a40;
+    }
+
+    #category-dropdown-flyout {
+        padding: 0;
+        border: 1px solid #ddd;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        min-width: 300px;
+        border-radius: 8px;
+    }
+
+    .category-flyout-item {
+        padding: 0;
+        position: relative;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+        .category-flyout-item:last-child {
+            border-bottom: none;
+        }
+
+        .category-flyout-item > a.dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            font-weight: 500;
+            color: #333;
+            text-decoration: none;
+        }
+
+            .category-flyout-item > a.dropdown-item:hover {
+                background-color: #f8f9fa;
+                color: #0d6efd;
+            }
+
+    .category-item-icon {
+        width: 24px;
+        height: 24px;
+        margin-right: 10px;
+        object-fit: contain;
+    }
+
+    .category-flyout-item > a.dropdown-item .bi-chevron-right {
+        font-size: 0.8rem;
+        color: #aaa;
+    }
+
+    .dropdown-menu-flyout-level2 {
+        display: none;
+        position: absolute;
+        left: 100%;
+        top: -1px;
+        min-width: 300px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        background-color: #fff;
+        border: 1px solid #ddd;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        border-radius: 0 8px 8px 8px;
+        z-index: 1001;
+    }
+
+    .category-flyout-item:hover > .dropdown-menu-flyout-level2 {
+        display: block;
+    }
+</style>

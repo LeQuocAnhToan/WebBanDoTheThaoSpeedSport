@@ -1,0 +1,117 @@
+﻿
+@{
+    ViewBag.Title = "ChinhSachThanhToan";
+    Layout = "~/Views/Shared/LayoutDoAn.cshtml";
+}
+<style>
+    .policy-hero {
+        padding: 4rem 0;
+        background-color: #f8f9fa; /* Màu nền xám nhạt */
+    }
+
+    .policy-section {
+        background: #fff;
+        border-radius: 8px;
+        padding: 2.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        margin-bottom: 2rem;
+    }
+
+        .policy-section h3 {
+            font-weight: 600;
+            color: #0d6efd;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #0d6efd;
+            display: inline-block;
+        }
+
+        .policy-section p, .policy-section li {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #333;
+        }
+
+    .payment-icon {
+        font-size: 1.5rem;
+        margin-right: 10px;
+        color: #0d6efd;
+    }
+</style>
+
+<div class="policy-hero">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold">Chính Sách Thanh Toán</h1>
+        <p class="fs-5 text-muted">
+            Thanh toán tiện lợi, an toàn và bảo mật tại SPEEDSPORT.
+        </p>
+    </div>
+</div>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="policy-section">
+                <p>
+                    Để mang đến trải nghiệm mua sắm tốt nhất, SPEEDSPORT hỗ trợ đa dạng
+                    các phương thức thanh toán. Bạn có thể lựa chọn một trong
+                    các hình thức dưới đây:
+                </p>
+
+                <h3 class="mt-5"><i class="bi bi-cash-coin payment-icon"></i>1. Thanh toán khi nhận hàng (COD)</h3>
+                <p>
+                    Đây là hình thức thanh toán đơn giản và an toàn nhất.
+                </p>
+                <ul>
+                    <li>
+                        Bạn sẽ thanh toán bằng tiền mặt trực tiếp cho nhân viên giao hàng (shipper)
+                        sau khi đã **đồng kiểm** (kiểm tra) sản phẩm.
+                    </li>
+                    <li>
+                        Áp dụng cho tất cả các đơn hàng trên toàn quốc.
+                    </li>
+                    <li>
+                        Quý khách vui lòng chuẩn bị đủ số tiền tương ứng với giá trị đơn hàng
+                        (đã bao gồm phí ship, nếu có) để thanh toán.
+                    </li>
+                </ul>
+
+                <h3 class="mt-5"><i class="bi bi-bank payment-icon"></i>2. Chuyển khoản ngân hàng</h3>
+                <p>
+                    Bạn có thể chuyển khoản trước cho chúng tôi qua thông tin tài khoản sau:
+                </p>
+                <div class="alert alert-info">
+                    <ul class="list-unstyled mb-0">
+                        <li><strong>Ngân hàng:</strong> Vietcombank - CN Thủ Đức</li>
+                        <li><strong>Số tài khoản:</strong> 999 888 777</li>
+                        <li><strong>Chủ tài khoản:</strong> CTY TNHH SPEEDSPORT</li>
+                        <li>
+                            <strong>Nội dung chuyển khoản:</strong>
+                            <span class="text-danger fw-semibold">[Mã Đơn Hàng] - [Số Điện Thoại]</span>
+                            (Ví dụ: 12345 - 0912345678)
+                        </li>
+                    </ul>
+                </div>
+                <p>
+                    Sau khi chuyển khoản, vui lòng chụp lại màn hình giao dịch và gửi cho
+                    bộ phận Chăm sóc khách hàng để đơn hàng được xác nhận nhanh nhất.
+                </p>
+
+                <h3 class="mt-5"><i class="bi bi-qr-code payment-icon"></i>3. Thanh toán qua ví điện tử/VNPAY</h3>
+                <p>
+                    Chúng tôi hỗ trợ thanh toán nhanh qua cổng VNPAY, cho phép bạn
+                    sử dụng mã QR của hầu hết các ứng dụng ngân hàng hoặc ví điện tử tại Việt Nam.
+                </p>
+                <ul>
+                    <li>An toàn, bảo mật và tiện lợi.</li>
+                    <li>
+                        Đơn hàng sẽ được tự động xác nhận ngay sau khi bạn hoàn tất
+                        thanh toán trên ứng dụng.
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,94 @@
+﻿
+@model DoAnLapTrinhWeb.Models.SanPham
+
+<div class="modal-header">
+    <h5 class="modal-title fw-bold text-primary">Chi Tiết Sản Phẩm: @Model.tenSP</h5>
+    
+</div>
+
+<div class="modal-body">
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <p><strong>ID:</strong> @Model.maSP</p>
+            <p><strong>Tên sản phẩm:</strong> @Model.tenSP</p>
+            <p><strong>Danh mục:</strong> <span class="badge bg-info text-dark">@Model.DanhMuc.tenDM</span></p>
+            <p><strong>Thương hiệu:</strong> @Model.ThuongHieu.tenTH</p>
+        </div>
+        <div class="col-md-6">
+            <p><strong>Mô tả:</strong></p>
+            <div class="border rounded p-2 bg-light" style="max-height: 100px; overflow-y: auto;">
+                @Html.Raw(Model.moTa)
+            </div>
+        </div>
+    </div>
+
+    <hr />
+
+    <h6 class="fw-bold text-dark mb-3">Danh Sách Biến Thể (SKU)</h6>
+
+    @if (Model.ChiTietSanPhams != null && Model.ChiTietSanPhams.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-sm table-striped">
+                <thead class="table-secondary text-center">
+                    <tr>
+                        <th>Hình Ảnh</th>
+                        <th>Kích Cỡ</th>
+                        <th>Màu Sắc</th>
+                        <th>Giá Gốc</th>
+                        <th>Giá Bán</th>
+                        <th>Tồn Kho</th>
+                    </tr>
+                </thead>
+                <tbody class="text-center align-middle">
+                    @foreach (var item in Model.ChiTietSanPhams)
+                    {
+                        <tr>
+                            <td>
+                                @if (!string.IsNullOrEmpty(item.hinhAnhCT))
+                                {
+                                    <img src="@Url.Content("~/Images/sanpham/" + item.hinhAnhCT)"
+                                         style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;" />
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">Không có ảnh</span>
+                                }
+                            </td>
+                            <td>@item.kichCo</td>
+                            <td>@item.mauSac</td>
+                            <td class="text-decoration-line-through text-muted">
+                                @(item.giaGoc.HasValue ? item.giaGoc.Value.ToString("N0") : "")
+                            </td>
+                            <td class="fw-bold text-danger">
+                                @item.giaBan.ToString("N0")
+                            </td>
+                            <td>
+                                @if (item.soLuongTon > 0)
+                                {
+                                    <span class="badge bg-success">@item.soLuongTon</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Hết hàng</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">Sản phẩm này chưa có biến thể nào (Chưa nhập Size/Màu).</div>
+    }
+</div>
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+    <button type="button" class="btn btn-warning"
+            onclick="openModal('@Url.Action("Edit", "QuanLySanPhamMoi", new { id = Model.maSP })')">
+        <i class="bi bi-pencil-square"></i> Sửa Sản Phẩm Này
+    </button>
+</div>

@@ -1,0 +1,43 @@
+﻿
+@model DoAnLapTrinhWeb.Models.PhanQuyen
+
+@using (Html.BeginForm("Create", "QuanLyPhanQuyen", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title fw-bold">
+            <i class="bi bi-shield-plus"></i> Thêm Quyền Hạn Mới
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+
+    <div class="modal-body">
+        <div class="mb-3">
+            <label class="form-label fw-bold">Tên Quyền / Chức Vụ:</label>
+            @Html.TextBoxFor(m => m.tenQuyen, new
+            {
+                @class = "form-control form-control-lg",
+                required = "required",
+                placeholder = "Ví dụ: Shipper, Kế toán, Content Creator..."
+            })
+            @Html.ValidationMessageFor(m => m.tenQuyen, "", new { @class = "text-danger small" })
+        </div>
+
+        <div class="alert alert-info small d-flex align-items-start">
+            <i class="bi bi-info-circle-fill me-2 mt-1"></i>
+            <div>
+                <strong>Hướng dẫn:</strong>
+                Tạo tên quyền mới để phân loại nhân viên (Ví dụ: tạo quyền "Shipper" để quản lý đội giao hàng).
+                <br />Sau khi tạo xong, bạn có thể vào trang <b>Quản lý Nhân Viên</b> để cấp quyền này cho nhân viên mới.
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy bỏ</button>
+        <button type="submit" class="btn btn-primary fw-bold">
+            <i class="bi bi-save"></i> Lưu Mới
+        </button>
+    </div>
+}

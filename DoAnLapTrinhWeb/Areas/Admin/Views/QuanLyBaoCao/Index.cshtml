@@ -1,0 +1,182 @@
+﻿@{
+    ViewBag.Title = "Báo Cáo Thống Kê";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Báo Cáo Doanh Thu</h1>
+        <div class="form-inline bg-white p-2 rounded shadow-sm">
+            <label class="me-2 fw-bold">Từ ngày:</label>
+            <input type="date" id="fromDate" class="form-control form-control-sm me-3" value="@DateTime.Now.AddDays(-30).ToString("yyyy-MM-dd")">
+
+            <label class="me-2 fw-bold">Đến ngày:</label>
+            <input type="date" id="toDate" class="form-control form-control-sm me-3" value="@DateTime.Now.ToString("yyyy-MM-dd")">
+
+            <button class="btn btn-sm btn-primary" onclick="loadReport()">
+                <i class="bi bi-filter"></i> Xem Báo Cáo
+            </button>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-4 col-md-6 mb-4">
+            <div class="card border-start-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Tổng Doanh Thu</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="lblRevenue">0đ</div>
+                        </div>
+                        <div class="col-auto"><i class="bi bi-currency-dollar fs-2 text-gray-300"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-md-6 mb-4">
+            <div class="card border-start-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Lợi Nhuận (Ước tính)</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="lblProfit">0đ</div>
+                        </div>
+                        <div class="col-auto"><i class="bi bi-graph-up-arrow fs-2 text-gray-300"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-md-6 mb-4">
+            <div class="card border-start-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Tổng Đơn Hàng (Đã giao)</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="lblOrders">0</div>
+                        </div>
+                        <div class="col-auto"><i class="bi bi-receipt fs-2 text-gray-300"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-8 col-lg-7">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Biểu Đồ Doanh Thu Theo Ngày</h6>
+                </div>
+                <div class="card-body">
+                    <div class="chart-area">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-lg-5">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Top 5 Sản Phẩm Bán Chạy</h6>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-striped mb-0" id="tblTopProducts">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Tên SP</th>
+                                    <th class="text-center">SL</th>
+                                    <th class="text-end">Thu</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Format tiền tệ VNĐ
+        const formatCurrency = (number) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(number);
+
+        let myChart = null; // Biến lưu biểu đồ để update
+
+        function loadReport() {
+            const fromDate = $('#fromDate').val();
+            const toDate = $('#toDate').val();
+
+            // Hiệu ứng loading
+            $('#lblRevenue').text('Đang tải...');
+
+            $.post('@Url.Action("GetReportData", "QuanLyBaoCao")', { fromDate: fromDate, toDate: toDate }, function (res) {
+
+                // 1. Cập nhật các thẻ số liệu
+                $('#lblRevenue').text(formatCurrency(res.Revenue));
+                $('#lblProfit').text(formatCurrency(res.Profit));
+                $('#lblOrders').text(res.Orders + ' đơn');
+
+                // 2. Cập nhật Bảng Top Sản Phẩm
+                let html = '';
+                if(res.TopProducts.length > 0){
+                    res.TopProducts.forEach(p => {
+                        html += `<tr>
+                                    <td class="small">${p.Name}</td>
+                                    <td class="text-center fw-bold">${p.Quantity}</td>
+                                    <td class="text-end small">${formatCurrency(p.Total)}</td>
+                                 </tr>`;
+                    });
+                } else {
+                    html = '<tr><td colspan="3" class="text-center">Không có dữ liệu</td></tr>';
+                }
+                $('#tblTopProducts tbody').html(html);
+
+                // 3. Vẽ Biểu Đồ
+                const ctx = document.getElementById('revenueChart');
+
+                // Hủy biểu đồ cũ nếu có để vẽ cái mới
+                if (myChart) myChart.destroy();
+
+                myChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: res.ChartLabels,
+                        datasets: [{
+                            label: 'Doanh thu',
+                            data: res.ChartData,
+                            backgroundColor: 'rgba(78, 115, 223, 0.05)',
+                            borderColor: 'rgba(78, 115, 223, 1)',
+                            borderWidth: 2,
+                            pointRadius: 3,
+                            fill: true,
+                            tension: 0.3 // Đường cong mềm mại
+                        }]
+                    },
+                    options: {
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { beginAtZero: true, ticks: { callback: function(value) { return formatCurrency(value); } } }
+                        },
+                        plugins: {
+                            tooltip: { callbacks: { label: function(context) { return formatCurrency(context.raw); } } },
+                            legend: { display: false }
+                        }
+                    }
+                });
+            });
+        }
+
+        // Gọi hàm lần đầu khi trang vừa load
+        $(document).ready(function() {
+            loadReport();
+        });
+    </script>
+}

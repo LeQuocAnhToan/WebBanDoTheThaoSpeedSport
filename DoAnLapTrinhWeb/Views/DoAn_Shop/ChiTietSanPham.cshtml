@@ -1,0 +1,449 @@
+﻿@model DoAnLapTrinhWeb.Models.ChiTietSanPhamViewModel
+
+@{
+    ViewBag.Title = Model.SanPhamCha.tenSP;
+    Layout = "~/Views/Shared/LayoutDoAn.cshtml";
+
+    var hinhAnhDaiDien = Model.BienTheCon.FirstOrDefault()?.hinhAnhCT ?? "placeholder.jpg";
+}
+
+<style>
+    .product-detail-card {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .product-detail-image {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .product-detail-info h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .product-brand-sku {
+        color: #6c757d;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .product-price-main {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #dc3545;
+        margin-bottom: 1rem;
+    }
+
+    .promo-box {
+        background-color: #fff8f8;
+        border: 2px dashed #ffcccc;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+        .promo-box h6 {
+            color: #dc3545;
+            font-weight: 700;
+        }
+
+        .promo-box ul {
+            padding-left: 1.2rem;
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+    .variant-selector .btn-variant {
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        margin-right: 0.5rem;
+        margin-bottom: 0.5rem;
+        transition: all 0.2s ease;
+    }
+
+        .variant-selector .btn-variant:hover {
+            background-color: #f8f9fa;
+        }
+
+        .variant-selector .btn-variant.active {
+            border-color: #0d6efd;
+            background-color: #e7f0ff;
+            color: #0d6efd;
+        }
+
+    .quantity-selector {
+        display: flex;
+        width: 130px;
+    }
+
+        .quantity-selector .btn-qty {
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            width: 40px;
+            font-size: 1.2rem;
+        }
+
+            .quantity-selector .btn-qty:hover {
+                background-color: #e0e0e0;
+            }
+
+        .quantity-selector .form-control {
+            text-align: center;
+            border-left: none;
+            border-right: none;
+            box-shadow: none;
+        }
+
+    .policy-icons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+        .policy-icons .policy-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+            .policy-icons .policy-item i {
+                font-size: 1.5rem;
+                color: #0d6efd;
+                margin-right: 8px;
+            }
+</style>
+
+<div class="container mt-4 mb-5">
+
+    <div class="product-detail-card p-4">
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <img src="@Url.Content("~/Images/sanpham/" + hinhAnhDaiDien)"
+                     class="product-detail-image"
+                     id="product-image-main"
+                     alt="@Model.SanPhamCha.tenSP" />
+            </div>
+
+            <div class="col-lg-6">
+                <div class="d-flex justify-content-between align-items-start">
+                    <h1 class="fw-bold">@Model.SanPhamCha.tenSP</h1>
+                    <a href="#" class="favorite-icon btn-yeu-thich" data-masp="@Model.SanPhamCha.maSP" title="Thêm vào mục yêu thích" style="font-size: 1.8rem; color: #555;">
+                        <i class="bi bi-heart"></i>
+                    </a>
+                </div>
+
+                <div class="product-brand-sku">
+                    @if (Model.SanPhamCha.ThuongHieu != null)
+                    {
+                        <span>Thương hiệu: <a href="#" class="text-decoration-none">@Model.SanPhamCha.ThuongHieu.tenTH</a> | </span>
+                    }
+                    <span>Mã SP: SP@Model.SanPhamCha.maSP</span>
+                </div>
+
+                <div class="product-price-main" id="product-price-main">---</div>
+
+                <div class="promo-box">
+                    <h6 class="mb-2"><i class="bi bi-gift-fill"></i> KHUYẾN MÃI - ƯU ĐÃI</h6>
+                    <ul>
+                        <li>Freeship Toàn Quốc đơn hàng từ 500K</li>
+                        <li>Giao hàng COD toàn quốc - Kiểm hàng trước khi thanh toán</li>
+                        <li>Bảo hành nhanh - Tích luỹ điểm cho thành viên.</li>
+                    </ul>
+                </div>
+
+                <div id="stock-status-main" class="mb-3"></div>
+
+                @using (Html.BeginForm("ThemVaoGio", "GioHang", FormMethod.Post, new { id = "add-to-cart-form-main" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" id="selected-variant-id-main" name="iMaChiTietSP" value="0" />
+
+                    if (Model.CacMauSac.Any())
+                    {
+                        <div class="variant-selector mb-3">
+                            <h5 class="fw-semibold fs-6">Màu sắc: <span id="selected-color-main" class="text-muted"></span></h5>
+                            <div class="d-flex flex-wrap gap-2" id="color-options-main">
+                                @foreach (var mau in Model.CacMauSac)
+                                {
+                                    <button type="button" class="btn btn-variant btn-variant-color-main" data-value="@mau">@mau</button>
+                                }
+                            </div>
+                        </div>
+                    }
+
+                    if (Model.CacSize.Any())
+                    {
+                        <div class="variant-selector mb-3">
+                            <h5 class="fw-semibold fs-6">Size: <span id="selected-size-main" class="text-muted"></span></h5>
+                            <div class="d-flex flex-wrap gap-2" id="size-options-main">
+                                @foreach (var size in Model.CacSize)
+                                {
+                                    <button type="button" class="btn btn-variant btn-variant-size-main" data-value="@size">@size</button>
+                                }
+                            </div>
+                        </div>
+                    }
+
+                    <h5 class="fw-semibold fs-6">Số lượng:</h5>
+                    <div class="quantity-selector mb-4">
+                        <button type="button" class="btn btn-qty" id="qty-minus-main" disabled>-</button>
+                        <input type="text" id="selected-variant-qty-main" name="iSoLuong" value="1" class="form-control" readonly>
+                        <button type="button" class="btn btn-qty" id="qty-plus-main" disabled>+</button>
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col-6 d-grid">
+                            <button type="submit" class="btn btn-outline-danger btn-lg" id="btn-add-to-cart-main" disabled>
+                                THÊM VÀO GIỎ
+                            </button>
+                        </div>
+                        <div class="col-6 d-grid">
+                            <button type="submit" class="btn btn-danger btn-lg" id="btn-buy-now-main"
+                                    formaction="@Url.Action("MuaNgay", "GioHang")" disabled>
+                                MUA NGAY
+                            </button>
+                        </div>
+                    </div>
+                }
+
+                <hr class="my-4">
+
+                <div class="policy-icons">
+                    <div class="policy-item"><i class="bi bi-truck"></i> <div>Freeship đơn từ 500K</div></div>
+                    <div class="policy-item"><i class="bi bi-box-seam"></i> <div>Tích điểm thành viên</div></div>
+                    <div class="policy-item"><i class="bi bi-shield-check"></i> <div>Cam kết chính hãng</div></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="product-detail-card p-4 p-md-5">
+                <h3 class="fw-bold mb-3">Mô Tả Sản Phẩm</h3>
+                <hr>
+                <div class="lead">
+                    @Html.Raw(Model.SanPhamCha.moTa)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="featured-products-section mt-5">
+        <h2 class="text-center fw-bold mb-5">Sản Phẩm Tương Tự</h2>
+
+        @if (Model.SanPhamTuongTu != null && Model.SanPhamTuongTu.Any())
+        {
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4">
+                @foreach (var sanPham in Model.SanPhamTuongTu)
+                {
+                    var firstVariant = sanPham.ChiTietSanPhams.FirstOrDefault();
+                    if (firstVariant == null) { continue; }
+
+                    var hinhAnh = firstVariant.hinhAnhCT ?? "placeholder.jpg";
+                    var giaBan = firstVariant.giaBan;
+
+                    <div class="col">
+                        <div class="product-card new-style">
+                            <div class="product-image-wrapper">
+                                <a href="#" class="favorite-icon btn-yeu-thich" data-masp="@sanPham.maSP" title="Thêm vào mục yêu thích">
+                                    <i class="bi bi-heart"></i>
+                                </a>
+                                <div class="product-action-overlay">
+                                    <div class="action-icons">
+                                        <a href="@Url.Action("ChiTietSanPham", "DoAn_Shop", new { id = sanPham.maSP })" class="action-icon" title="Chọn tùy chọn"><i class="bi bi-cart3"></i></a>
+                                        <a href="@Url.Action("ChiTietSanPham", "DoAn_Shop", new { id = sanPham.maSP })" class="action-icon" title="Xem chi tiết"><i class="bi bi-eye"></i></a>
+                                    </div>
+                                </div>
+                                <img src="@Url.Content("~/Images/sanpham/" + hinhAnh)" class="product-image" alt="@sanPham.tenSP" />
+                            </div>
+                            <div class="card-body-custom">
+                                @if (sanPham.DanhMuc != null)
+                                {
+                                    <div class="product-category-new">@sanPham.DanhMuc.tenDM</div>
+                                }
+                                <h5 class="product-title-new">
+                                    <a href="@Url.Action("ChiTietSanPham", "DoAn_Shop", new { id = sanPham.maSP })">
+                                        @sanPham.tenSP
+                                    </a>
+                                </h5>
+                                <p class="product-price-new">@giaBan.ToString("N0")đ</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-center text-muted">Không có sản phẩm nào tương tự.</p>
+        }
+    </section>
+</div>
+@section Scripts {
+    <script>
+    const variants = @Html.Raw(Json.Encode(Model.BienTheCon.Select(ct => new {
+        id = ct.maCTSP,
+        size = ct.kichCo,
+        mau = ct.mauSac,
+        gia = ct.giaBan,
+        giaGoc = ct.giaGoc,
+        tonKho = ct.soLuongTon,
+        hinhAnh = ct.hinhAnhCT
+    })));
+
+    let selectedColor = null;
+    let selectedSize = null;
+    let currentMaxStock = 0;
+
+    const priceElement = document.getElementById('product-price-main');
+    const stockElement = document.getElementById('stock-status-main');
+    const colorLabel = document.getElementById('selected-color-main');
+    const sizeLabel = document.getElementById('selected-size-main');
+    const addToCartButton = document.getElementById('btn-add-to-cart-main');
+    const buyNowButton = document.getElementById('btn-buy-now-main');
+    const hiddenVariantId = document.getElementById('selected-variant-id-main');
+    const imageElement = document.getElementById('product-image-main');
+    const qtyInput = document.getElementById('selected-variant-qty-main');
+    const qtyPlus = document.getElementById('qty-plus-main');
+    const qtyMinus = document.getElementById('qty-minus-main');
+
+    function resetSelection(message = "Vui lòng chọn Size / Màu", disabled = true) {
+        priceElement.textContent = '---';
+        stockElement.innerHTML = '<span class="badge bg-secondary">Chưa chọn</span>';
+        addToCartButton.textContent = "THÊM VÀO GIỎ";
+        addToCartButton.disabled = disabled;
+        buyNowButton.disabled = disabled;
+        hiddenVariantId.value = "0";
+        qtyInput.value = 1;
+        qtyPlus.disabled = true;
+        qtyMinus.disabled = true;
+        currentMaxStock = 0;
+    }
+
+    function findVariant() {
+        const variant = variants.find(v => {
+            if (@Model.CacMauSac.Count() == 0 && @Model.CacSize.Count() > 0) return v.size === selectedSize;
+            if (@Model.CacSize.Count() == 0 && @Model.CacMauSac.Count() > 0) return v.mau === selectedColor;
+            return v.size === selectedSize && v.mau === selectedColor;
+        });
+
+        if (variant) {
+            let currentPrice = variant.gia;
+            let oldPrice = (variant.giaGoc != null && variant.giaGoc > variant.gia) ? variant.giaGoc : null;
+
+            priceElement.innerHTML = `${currentPrice.toLocaleString('vi-VN')}đ`;
+            if (oldPrice) {
+                priceElement.innerHTML += ` <span class="fs-5 text-muted text-decoration-line-through ms-2">${oldPrice.toLocaleString('vi-VN')}đ</span>`;
+            }
+
+            stockElement.innerHTML = `<span class="badge bg-success">Còn ${variant.tonKho} sản phẩm</span>`;
+
+            addToCartButton.textContent = 'THÊM VÀO GIỎ';
+            addToCartButton.disabled = false;
+            buyNowButton.disabled = false;
+            hiddenVariantId.value = variant.id;
+
+            currentMaxStock = variant.tonKho;
+            qtyInput.value = 1;
+            qtyPlus.disabled = (currentMaxStock <= 1);
+            qtyMinus.disabled = true;
+
+            if (variant.hinhAnh) {
+                imageElement.src = '@Url.Content("~/Images/sanpham/")' + variant.hinhAnh;
+            }
+        } else {
+            resetSelection("Hết hàng", true);
+            stockElement.innerHTML = '<span class="badge bg-danger">Hết hàng</span>';
+        }
+    }
+
+    document.querySelectorAll('.btn-variant-color-main').forEach(button => {
+        button.addEventListener('click', function() {
+            document.querySelectorAll('.btn-variant-color-main').forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            selectedColor = this.dataset.value;
+            colorLabel.textContent = `: ${selectedColor}`;
+
+            const firstVariantOfColor = variants.find(v => v.mau === selectedColor);
+            if (firstVariantOfColor && firstVariantOfColor.hinhAnh) {
+                imageElement.src = '@Url.Content("~/Images/sanpham/")' + firstVariantOfColor.hinhAnh;
+            }
+
+            if (selectedSize != null || @Model.CacSize.Count() == 0) {
+                findVariant();
+            }
+        });
+    });
+
+    document.querySelectorAll('.btn-variant-size-main').forEach(button => {
+        button.addEventListener('click', function() {
+            document.querySelectorAll('.btn-variant-size-main').forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            selectedSize = this.dataset.value;
+            sizeLabel.textContent = `: ${selectedSize}`;
+
+            if (selectedColor != null || @Model.CacMauSac.Count() == 0) {
+                findVariant();
+            }
+        });
+    });
+
+    qtyPlus.addEventListener('click', function() {
+        let currentQty = parseInt(qtyInput.value);
+        if (currentQty < currentMaxStock) {
+            currentQty++;
+            qtyInput.value = currentQty;
+            qtyMinus.disabled = false;
+        }
+        if (currentQty >= currentMaxStock) {
+            this.disabled = true;
+        }
+    });
+    qtyMinus.addEventListener('click', function() {
+        let currentQty = parseInt(qtyInput.value);
+        if (currentQty > 1) {
+            currentQty--;
+            qtyInput.value = currentQty;
+            qtyPlus.disabled = false;
+        }
+        if (currentQty <= 1) {
+            this.disabled = true;
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', (event) => {
+        if (@Model.CacSize.Count() == 0 && @Model.CacMauSac.Count() == 0 && variants.length > 0) {
+            const firstVariant = variants[0];
+            let currentPrice = firstVariant.gia;
+            let oldPrice = (firstVariant.giaGoc != null && firstVariant.giaGoc > firstVariant.gia) ? firstVariant.giaGoc : null;
+
+            priceElement.innerHTML = `${currentPrice.toLocaleString('vi-VN')}đ`;
+            if (oldPrice) {
+                priceElement.innerHTML += ` <span class="fs-5 text-muted text-decoration-line-through ms-2">${oldPrice.toLocaleString('vi-VN')}đ</span>`;
+            }
+            stockElement.innerHTML = `<span class="badge bg-success">Còn ${firstVariant.tonKho} sản phẩm</span>`;
+            addToCartButton.textContent = 'THÊM VÀO GIỎ';
+            addToCartButton.disabled = false;
+            buyNowButton.disabled = false;
+            hiddenVariantId.value = firstVariant.id;
+
+            currentMaxStock = firstVariant.tonKho;
+            qtyPlus.disabled = (currentMaxStock <= 1);
+            qtyMinus.disabled = true;
+
+        } else {
+            resetSelection();
+        }
+    });
+    </script>
+}

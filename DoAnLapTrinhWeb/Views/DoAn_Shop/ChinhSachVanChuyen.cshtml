@@ -1,0 +1,138 @@
+﻿
+@{
+    ViewBag.Title = "ChinhSachVanChuyen";
+    Layout = "~/Views/Shared/LayoutDoAn.cshtml";
+}
+
+<style>
+    .policy-hero {
+        padding: 4rem 0;
+        background-color: #f8f9fa; /* Màu nền xám nhạt */
+    }
+
+    .policy-section {
+        background: #fff;
+        border-radius: 8px;
+        padding: 2.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        margin-bottom: 2rem;
+    }
+
+        .policy-section h3 {
+            font-weight: 600;
+            color: #0d6efd;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #0d6efd;
+            display: inline-block;
+        }
+
+        .policy-section p, .policy-section li {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #333;
+        }
+</style>
+
+<div class="policy-hero">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold">Chính Sách Vận Chuyển</h1>
+        <p class="fs-5 text-muted">
+            SPEEDSPORT giao hàng nhanh chóng, an toàn và tin cậy trên toàn quốc.
+        </p>
+    </div>
+</div>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="policy-section">
+                <h3><i class="bi bi-geo-alt-fill me-2"></i>1. Phạm Vi Giao Hàng</h3>
+                <p>
+                    SPEEDSPORT hỗ trợ giao hàng trên toàn lãnh thổ Việt Nam.
+                    Bất kể bạn ở đâu, chúng tôi đều có thể giao sản phẩm tận tay cho bạn.
+                </p>
+            </div>
+
+            <div class="policy-section">
+                <h3><i class="bi bi-truck me-2"></i>2. Thời Gian & Phí Vận Chuyển</h3>
+                <p class="fw-semibold">Chúng tôi cung cấp 2 gói vận chuyển chính:</p>
+                <ul>
+                    <li>
+                        <strong>Giao hàng Tiêu Chuẩn (2-5 ngày):</strong>
+                        <ul>
+                            <li><strong>Nội thành (TP.HCM, Hà Nội):</strong> 1-2 ngày làm việc.</li>
+                            <li><strong>Ngoại thành và các tỉnh khác:</strong> 3-5 ngày làm việc.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Giao hàng Hỏa Tốc (2H):</strong>
+                        <ul>
+                            <li>Áp dụng cho các đơn hàng tại nội thành TP.HCM và Hà Nội.</li>
+                            <li>Vui lòng liên hệ Hotline <strong>1900 1234</strong> để được hỗ trợ.</li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="alert alert-success mt-3">
+                    <i class="bi bi-gift-fill me-2"></i>
+                    <strong>ƯU ĐÃI ĐẶC BIỆT:</strong> Chúng tôi <strong>miễn phí vận chuyển (Freeship)</strong>
+                    cho tất cả các đơn hàng có giá trị từ <strong>500.000đ</strong> trở lên.
+                </div>
+            </div>
+
+            <div class="policy-section">
+                <h3><i class="bi bi-box-seam me-2"></i>3. Chính Sách Đồng Kiểm (Kiểm Hàng)</h3>
+                <p>
+                    Để đảm bảo quyền lợi cho khách hàng, SPEEDSPORT áp dụng chính sách
+                    <strong>"Kiểm hàng trước khi thanh toán" (COD)</strong>.
+                </p>
+                <ul>
+                    <li>
+                        Khi nhận hàng, bạn có quyền mở gói hàng để kiểm tra sản phẩm
+                        (đúng mẫu mã, đúng size, đúng màu sắc, không bị hư hỏng).
+                    </li>
+                    <li>
+                        Nếu sản phẩm không đúng hoặc bị lỗi, bạn có quyền từ chối nhận hàng
+                        và không phải trả bất kỳ chi phí nào.
+                    </li>
+                    <li>
+                        Lưu ý: Không áp dụng thử sản phẩm (ví dụ: mang giày vào chạy thử, mặc áo vào...).
+                    </li>
+                </ul>
+            </div>
+
+            <h3 class="fw-bold text-center mb-4 mt-5">Các Câu Hỏi Thường Gặp</h3>
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            Tôi có thể theo dõi đơn hàng của mình ở đâu?
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Sau khi đơn hàng được xác nhận, chúng tôi sẽ gửi cho bạn một mã vận đơn qua Email/SMS.
+                            Bạn có thể truy cập vào mục <strong>"Tài khoản của tôi" &rarr; "Lịch sử đơn hàng"</strong>
+                            để xem trạng thái chi tiết của đơn hàng.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            Nếu tôi không có nhà khi nhân viên giao hàng đến thì sao?
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Đơn vị vận chuyển sẽ cố gắng liên hệ với bạn 2-3 lần để giao lại.
+                            Nếu không thành công, đơn hàng có thể sẽ bị hủy.
+                            Bạn vui lòng luôn giữ điện thoại bên mình để nhận hàng nhé.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

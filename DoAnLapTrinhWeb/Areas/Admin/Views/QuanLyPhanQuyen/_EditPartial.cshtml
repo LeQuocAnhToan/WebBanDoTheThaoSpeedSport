@@ -1,0 +1,55 @@
+﻿
+@model DoAnLapTrinhWeb.Models.PhanQuyen
+
+@using (Html.BeginForm("Edit", "QuanLyPhanQuyen", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.maPQ) <div class="modal-header bg-warning text-dark">
+        <h5 class="modal-title fw-bold">
+            <i class="bi bi-pencil-square"></i> Cập Nhật Quyền Hạn #@Model.maPQ
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+
+    <div class="modal-body">
+        <div class="mb-3">
+            <label class="form-label fw-bold">Tên Quyền / Chức Vụ:</label>
+            @Html.TextBoxFor(m => m.tenQuyen, new
+            {
+                @class = "form-control form-control-lg fw-bold text-primary",
+                required = "required",
+                placeholder = "Nhập tên chức vụ mới..."
+            })
+            @Html.ValidationMessageFor(m => m.tenQuyen, "", new { @class = "text-danger small" })
+        </div>
+
+        @if (Model.maPQ == 6 || Model.maPQ == 7 || Model.tenQuyen.Contains("Admin") || Model.tenQuyen.Contains("Khách"))
+        {
+            <div class="alert alert-danger small d-flex align-items-start">
+                <i class="bi bi-exclamation-octagon-fill me-2 fs-5"></i>
+                <div>
+                    <strong>Cảnh báo hệ thống:</strong>
+                    <br />
+                    Đây là vai trò mặc định (Admin/Khách hàng).
+                    Việc đổi tên vai trò này có thể làm hỏng các đoạn code kiểm tra quyền (Ví dụ: <code>User.IsInRole("Admin")</code>).
+                    <br />
+                    Vui lòng chỉ sửa nếu bạn thực sự hiểu rõ cấu trúc code.
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info small">
+                <i class="bi bi-info-circle-fill me-2"></i>
+                Việc đổi tên chức vụ sẽ cập nhật hiển thị cho tất cả nhân viên đang giữ chức vụ này.
+            </div>
+        }
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy bỏ</button>
+        <button type="submit" class="btn btn-warning fw-bold text-dark">
+            <i class="bi bi-save"></i> Lưu Cập Nhật
+        </button>
+    </div>
+}

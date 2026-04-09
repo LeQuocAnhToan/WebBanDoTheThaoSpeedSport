@@ -1,0 +1,47 @@
+﻿
+@model DoAnLapTrinhWeb.Models.SanPhamDaQuaSuDung
+
+@using (Html.BeginForm("Edit", "QuanLySanPhamTaiThuongMai", FormMethod.Post, new { id = "editForm", enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.maSPDD)
+    @Html.HiddenFor(model => model.maPTM) <div class="modal-header">
+        <h5 class="modal-title fw-bold text-primary">Cập Nhật Sản Phẩm Cũ</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+    <div class="modal-body">
+        <div class="mb-3">
+            <label class="form-label fw-bold">Tên Hiển Thị</label>
+            @Html.EditorFor(model => model.tenHienThi, new { htmlAttributes = new { @class = "form-control", required = "required" } })
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Giá Bán Lại</label>
+                @Html.EditorFor(model => model.giaBanLai, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Số Lượng Tồn</label>
+                @Html.EditorFor(model => model.soLuongTon, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Hình Ảnh (Chọn để thay đổi)</label>
+            <input type="file" name="fHinhAnh" class="form-control mb-2" accept="image/*" />
+            @if (!string.IsNullOrEmpty(Model.hinhAnhMoi))
+            {
+                <img src="@Url.Content("~/Images/sanpham/" + Model.hinhAnhMoi)" style="height: 60px; border-radius: 5px;" />
+            }
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Mô Tả Tình Trạng</label>
+            @Html.TextAreaFor(model => model.moTaTinhTrang, new { @class = "form-control", rows = "3" })
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+        <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+    </div>
+}

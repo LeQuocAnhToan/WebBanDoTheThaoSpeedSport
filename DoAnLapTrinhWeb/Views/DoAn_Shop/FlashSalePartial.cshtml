@@ -1,0 +1,232 @@
+﻿@using DoAnLapTrinhWeb.Models;
+@model IEnumerable<DoAnLapTrinhWeb.Models.SanPham>
+
+@{
+    var wishlist = Session["YeuThich"] as List<YeuThichViewModel>;
+}
+
+<style>
+    .flash-sale-section {
+        background: linear-gradient(135deg, #ff512f 0%, #dd2476 100%);
+        padding: 40px 0;
+        color: white;
+        margin-bottom: 40px;
+        border-radius: 8px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .flash-sale-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .flash-sale-section .badge-overlay {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #ffc107;
+            color: #343a40;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+            .flash-sale-section .badge-overlay.hot {
+                background-color: #dc3545;
+                color: white;
+            }
+
+        .flash-sale-section .product-image-wrapper {
+            position: relative;
+        }
+
+    .flash-sale-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+    }
+
+    .flash-sale-title {
+        font-size: 2rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+        .flash-sale-title i {
+            margin-right: 10px;
+            color: #ffeb3b;
+        }
+
+    .countdown-timer {
+        display: flex;
+        gap: 10px;
+    }
+
+    .countdown-item {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 1.2rem;
+        min-width: 50px;
+        text-align: center;
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .countdown-label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        display: block;
+        font-weight: normal;
+        opacity: 0.8;
+    }
+
+    .flash-sale-btn {
+        background: rgba(255,255,255,0.2);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        transition: all 0.3s;
+    }
+
+        .flash-sale-btn:hover {
+            background: white;
+            color: #dd2476;
+        }
+
+    .flash-sale-section .product-card {
+        border: none;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+</style>
+
+@if (Model != null && Model.Any())
+{
+    <div class="container">
+        <div class="flash-sale-section">
+            <div class="container px-4">
+                <div class="flash-sale-header">
+                    <div class="d-flex align-items-center gap-3 mb-3 mb-md-0">
+                        <div class="flash-sale-title"><i class="bi bi-lightning-fill"></i> FLASH SALE</div>
+                        <div class="countdown-timer" id="flash-countdown">
+                            <div class="countdown-item"><span id="cd-h">00</span><span class="countdown-label">Giờ</span></div>
+                            <div class="countdown-item"><span id="cd-m">00</span><span class="countdown-label">Phút</span></div>
+                            <div class="countdown-item"><span id="cd-s">00</span><span class="countdown-label">Giây</span></div>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="flash-sale-btn" type="button" data-bs-target="#flashSaleCarousel" data-bs-slide="prev"><i class="bi bi-chevron-left"></i></button>
+                        <button class="flash-sale-btn" type="button" data-bs-target="#flashSaleCarousel" data-bs-slide="next"><i class="bi bi-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <div id="flashSaleCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        @{
+                            var products = Model.ToList();
+                            int itemsPerSlide = 4;
+                            int slideCount = (int)Math.Ceiling((double)products.Count / itemsPerSlide);
+                        }
+                        @for (int i = 0; i < slideCount; i++)
+                        {
+                            <div class="carousel-item @(i == 0 ? "active" : "")">
+                                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3">
+                                    @for (int j = i * itemsPerSlide; j < (i + 1) * itemsPerSlide && j < products.Count; j++)
+                                    {
+                                        var sanPham = products[j];
+                                        var variant = sanPham.ChiTietSanPhams
+                                                             .Where(ct => ct.giaGoc != null && ct.giaBan < ct.giaGoc)
+                                                             .OrderByDescending(ct => ct.giaGoc - ct.giaBan)
+                                                             .FirstOrDefault();
+
+                                        if (variant == null) { continue; }
+
+                                        var hinhAnh = variant.hinhAnhCT ?? "placeholder.jpg";
+                                        bool isLiked = wishlist != null && wishlist.Any(x => x.MaSanPham == sanPham.maSP);
+
+                                        <div class="col">
+                                            <div class="product-card new-style h-100">
+                                                <div class="product-image-wrapper">
+
+                                                    @if (variant.giaGoc.HasValue && variant.giaGoc > variant.giaBan)
+                                                    {
+                                                        <div class="badge-overlay hot">
+                                                            @{
+                                                                double phanTram = (1 - ((double)variant.giaBan / (double)variant.giaGoc.Value)) * 100;
+                                                            }
+                                                            -@Math.Round(phanTram, 0)%
+                                                        </div>
+                                                    }
+
+                                                    <a href="javascript:void(0);"
+                                                       class="favorite-icon btn-add-wishlist"
+                                                       data-id="@sanPham.maSP"
+                                                       title="@(isLiked ? "Đã thích" : "Thêm vào yêu thích")">
+                                                        <i class="bi @(isLiked ? "bi-heart-fill text-danger" : "bi-heart")"></i>
+                                                    </a>
+
+                                                    <div class="product-action-overlay">
+                                                        <div class="action-icons">
+                                                            <a href="@Url.Action("ChiTietSanPham", "DoAn_Shop", new { id = sanPham.maSP })" class="action-icon"><i class="bi bi-cart3"></i></a>
+                                                            <a href="#" class="action-icon btn-quick-view" data-bs-toggle="modal" data-bs-target="#quickViewModal" data-id="@sanPham.maSP"><i class="bi bi-eye"></i></a>
+                                                        </div>
+                                                    </div>
+
+                                                    <img src="@Url.Content("~/Images/sanpham/" + hinhAnh)" class="product-image" alt="@sanPham.tenSP" />
+                                                </div>
+                                                <div class="card-body-custom">
+                                                    <h5 class="product-title-new">
+                                                        <a href="@Url.Action("ChiTietSanPham", "DoAn_Shop", new { id = sanPham.maSP })">@sanPham.tenSP</a>
+                                                    </h5>
+                                                    <div class="product-price-new">
+                                                        <span class="text-danger">@variant.giaBan.ToString("N0")đ</span>
+                                                        <span class="text-muted text-decoration-line-through small ms-1">@variant.giaGoc.Value.ToString("N0")đ</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    var countDownDate = new Date();
+    countDownDate.setHours(24, 0, 0, 0);
+    var x = setInterval(function () {
+        var now = new Date().getTime();
+        var distance = countDownDate.getTime() - now;
+        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        document.getElementById("cd-h").innerHTML = (hours < 10 ? "0" : "") + hours;
+        document.getElementById("cd-m").innerHTML = (minutes < 10 ? "0" : "") + minutes;
+        document.getElementById("cd-s").innerHTML = (seconds < 10 ? "0" : "") + seconds;
+        if (distance < 0) {
+            clearInterval(x);
+            document.getElementById("flash-countdown").innerHTML = "KẾT THÚC";
+        }
+    }, 1000);
+</script>

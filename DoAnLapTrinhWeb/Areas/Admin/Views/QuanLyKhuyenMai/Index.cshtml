@@ -1,0 +1,167 @@
+﻿@using PagedList.Mvc;
+@using PagedList;
+@model IPagedList<DoAnLapTrinhWeb.Models.SanPham>
+
+@{
+    ViewBag.Title = "Quản lý Khuyến Mãi";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center bg-white border-bottom-0">
+        <h5 class="m-0 font-weight-bold text-primary">
+            <i class="bi bi-percent me-2"></i>Danh Sách Sản Phẩm Đang Sale
+        </h5>
+        <button class="btn btn-success btn-sm shadow-sm font-weight-bold" onclick="openKhuyenMaiModal()">
+            <i class="fas fa-plus-circle me-1"></i> Tạo Khuyến Mãi Mới
+        </button>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle" width="100%" cellspacing="0">
+                <thead class="bg-light text-dark">
+                    <tr>
+                        <th class="text-center" style="width: 50px">ID</th>
+                        <th>Tên Sản Phẩm</th>
+                        <th class="text-center">Mức Giảm Giá</th>
+                        <th>Giá Gốc <i class="bi bi-arrow-right-short"></i> Giá Sale</th>
+                        <th class="text-center" style="width: 150px">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            var variant = item.ChiTietSanPhams.FirstOrDefault(c => c.giaGoc > c.giaBan);
+                            if (variant == null) { continue; }
+
+                            double phanTram = 0;
+                            if (variant.giaGoc > 0)
+                            {
+                                phanTram = (1 - ((double)variant.giaBan / (double)variant.giaGoc)) * 100;
+                            }
+
+                            <tr>
+                                <td class="text-center text-muted fw-bold">#@item.maSP</td>
+
+                                <td>
+                                    <span class="fw-bold text-dark">@item.tenSP</span>
+                                </td>
+
+                                <td class="text-center">
+                                    <span class="text-danger fw-bold" style="font-size: 1.1rem;">
+                                        <i class="bi bi-arrow-down-short"></i>@Math.Round(phanTram, 0)%
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <span class="text-decoration-line-through text-muted me-2 small">
+                                            @variant.giaGoc.Value.ToString("N0")đ
+                                        </span>
+                                        <i class="bi bi-arrow-right text-secondary small me-2"></i>
+                                        <span class="text-danger fw-bold">
+                                            @variant.giaBan.ToString("N0")đ
+                                        </span>
+                                    </div>
+                                </td>
+
+                                <td class="text-center">
+                                    <button class="btn btn-outline-danger btn-sm fw-bold" onclick="huyKhuyenMai(@item.maSP)" title="Gỡ bỏ giảm giá">
+                                        <i class="bi bi-trash3-fill me-1"></i> Gỡ Sale
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">
+                                <img src="https://cdn-icons-png.flaticon.com/512/4076/4076432.png" width="60" class="mb-3 opacity-50" />
+                                <br />
+                                Chưa có sản phẩm nào đang khuyến mãi.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-center mt-4">
+            @Html.PagedListPager(Model, page => Url.Action("Index", new { page }),
+                new PagedListRenderOptions
+                     {
+                    LiElementClasses = new string[] { "page-item" },
+                    FunctionToTransformEachPageLink = (li, a) => { a.Attributes.Add("class", "page-link"); li.InnerHtml = a.ToString(); return li; }
+                })
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="khuyenMaiModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" id="khuyenMaiModalBody">
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // 1. Mở Modal Thêm
+        function openKhuyenMaiModal() {
+            $.get('@Url.Action("ThemKhuyenMai", "QuanLyKhuyenMai")', function(res) {
+                $('#khuyenMaiModalBody').html(res);
+                $('#khuyenMaiModal').modal('show');
+            });
+        }
+
+        // 2. Xử lý Hủy Khuyến Mãi
+        function huyKhuyenMai(id) {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'Xác nhận gỡ Sale?',
+                    text: "Giá sản phẩm sẽ quay về giá gốc ban đầu!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Đồng ý gỡ',
+                    cancelButtonText: 'Hủy'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        goiAjaxHuy(id);
+                    }
+                })
+            } else {
+                if(confirm('Bạn có chắc muốn gỡ bỏ khuyến mãi cho sản phẩm này? Giá sẽ quay về giá gốc.')) {
+                    goiAjaxHuy(id);
+                }
+            }
+        }
+
+        function goiAjaxHuy(id) {
+            $.ajax({
+                url: '@Url.Action("HuyKhuyenMai", "QuanLyKhuyenMai")',
+                type: 'POST',
+                data: { id: id },
+                success: function(res) {
+                    if (res.success) {
+                        if (typeof Swal !== 'undefined') {
+                            Swal.fire('Thành công!', res.message, 'success').then(() => location.reload());
+                        } else {
+                            alert(res.message);
+                            location.reload();
+                        }
+                    } else {
+                        alert(res.message);
+                    }
+                },
+                error: function() {
+                    alert('Lỗi kết nối Server!');
+                }
+            });
+        }
+    </script>
+}

@@ -1,0 +1,111 @@
+﻿@using DoAnLapTrinhWeb.Models;
+@model IEnumerable<DoAnLapTrinhWeb.Models.SanPham>
+
+@{
+    var wishlist = Session["YeuThich"] as List<YeuThichViewModel>;
+}
+
+<style>
+    .product-slider-btn {
+        width: 40px;
+        height: 40px;
+        background-color: #212529;
+        border-radius: 50%;
+        opacity: 0.8;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+        .product-slider-btn:hover {
+            background-color: #0d6efd;
+            opacity: 1;
+        }
+
+    .carousel-inner {
+        padding: 10px;
+    }
+</style>
+
+<div class="featured-products-section py-5">
+    <div class="container position-relative">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold mb-1">Sản Phẩm Nổi Bật</h2>
+                <p class="text-muted mb-0">Khám phá các sản phẩm mới nhất</p>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-dark rounded-circle" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <button class="btn btn-outline-dark rounded-circle" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="productCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+            <div class="carousel-inner">
+
+                @{
+                    var products = Model.ToList();
+                    int itemsPerSlide = 4;
+                    int slideCount = (int)Math.Ceiling((double)products.Count / itemsPerSlide);
+                }
+
+                @for (int i = 0; i < slideCount; i++)
+                {
+                    <div class="carousel-item @(i == 0 ? "active" : "")">
+                        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+
+                            @for (int j = i * itemsPerSlide; j < (i + 1) * itemsPerSlide && j < products.Count; j++)
+                            {
+                                var sanPham = products[j];
+                                var firstVariant = sanPham.ChiTietSanPhams.FirstOrDefault();
+                                if (firstVariant == null) { continue; }
+                                var hinhAnh = firstVariant.hinhAnhCT ?? "placeholder.jpg";
+                                var giaBan = firstVariant.giaBan;
+
+                                bool isLiked = wishlist != null && wishlist.Any(x => x.MaSanPham == sanPham.maSP);
+
+                                <div class="col">
+                                    <div class="product-card new-style h-100">
+                                        <div class="product-image-wrapper">
+
+                                            @if (sanPham.tenSP.Contains("Yoga"))
+                                            {<span class="badge-overlay hot">Hot</span>}
+
+                                            <a href="javascript:void(0);"
+                                               class="favorite-icon btn-add-wishlist"
+                                               data-id="@sanPham.maSP"
+                                               title="@(isLiked ? "Đã thích" : "Thêm vào yêu thích")">
+                                                <i class="bi @(isLiked ? "bi-heart-fill text-danger" : "bi-heart")"></i>
+                                            </a>
+
+                                            <div class="product-action-overlay">
+                                                <div class="action-icons">
+                                                    <a href="@Url.Action("ChiTietSanPham", "DoAn_Shop", new { id = sanPham.maSP })" class="action-icon"><i class="bi bi-cart3"></i></a>
+                                                    <a href="#" class="action-icon btn-quick-view" data-bs-toggle="modal" data-bs-target="#quickViewModal" data-id="@sanPham.maSP"><i class="bi bi-eye"></i></a>
+                                                </div>
+                                            </div>
+
+                                            <img src="@Url.Content("~/Images/sanpham/" + hinhAnh)" class="product-image" alt="@sanPham.tenSP" />
+                                        </div>
+                                        <div class="card-body-custom">
+                                            @if (sanPham.DanhMuc != null)
+                                            {<div class="product-category-new">@sanPham.DanhMuc.tenDM</div>}
+                                            <h5 class="product-title-new">
+                                                <a href="@Url.Action("ChiTietSanPham", "DoAn_Shop", new { id = sanPham.maSP })">@sanPham.tenSP</a>
+                                            </h5>
+                                            <p class="product-price-new">@giaBan.ToString("N0")đ</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

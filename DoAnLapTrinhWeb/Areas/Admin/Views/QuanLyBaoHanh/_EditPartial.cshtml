@@ -1,0 +1,47 @@
+﻿@model DoAnLapTrinhWeb.Models.PhieuBaoHanh
+
+@using (Html.BeginForm("Edit", "QuanLyBaoHanh", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.maPBH)
+
+    <div class="modal-header">
+        <h5 class="modal-title fw-bold text-primary">
+            <i class="bi bi-pencil-square"></i> Xử Lý Yêu Cầu #@Model.maPBH
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+
+    <div class="modal-body">
+        <div class="mb-3">
+            <label class="form-label fw-bold">Trạng thái xử lý:</label>
+            @Html.DropDownListFor(m => m.trangThai, (SelectList)ViewBag.TrangThaiList, new { @class = "form-select", @id = "ddlTrangThai" })
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Kết quả xử lý / Ghi chú:</label>
+            @Html.TextAreaFor(m => m.ketQuaXuLy, new { @class = "form-control", rows = "4", placeholder = "Nhập chi tiết lỗi đã sửa, hoặc lý do từ chối bảo hành..." })
+        </div>
+
+        <div class="alert alert-warning small d-flex align-items-start">
+            <i class="bi bi-envelope-exclamation-fill me-2 fs-5"></i>
+            <div>
+                <strong>Lưu ý quan trọng:</strong><br />
+                Nếu bạn chọn trạng thái <span class="badge bg-success">Hoàn thành</span> hoặc <span class="badge bg-danger">Từ chối</span>, hệ thống sẽ <strong>tự động gửi Email thông báo</strong> kết quả cho khách hàng.
+            </div>
+        </div>
+
+        <div class="alert alert-secondary small mb-0">
+            <i class="bi bi-person-badge-fill"></i>
+            Yêu cầu này sẽ được ghi nhận do nhân viên <strong>@Session["HoTen"]</strong> xử lý.
+            @* Em nhớ đổi Session["UserName"] thành Session["HoTen"] nếu muốn hiện tên đầy đủ cho đẹp nhé *@
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy bỏ</button>
+        <button type="submit" class="btn btn-primary fw-bold">
+            <i class="bi bi-save"></i> Lưu & Gửi thông báo
+        </button>
+    </div>
+}

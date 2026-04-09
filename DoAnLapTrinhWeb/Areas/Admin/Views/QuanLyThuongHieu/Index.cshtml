@@ -1,0 +1,100 @@
+﻿@using PagedList.Mvc;
+@using PagedList;
+@model IPagedList<DoAnLapTrinhWeb.Models.ThuongHieu>
+
+@{
+    ViewBag.Title = "Danh Sách Thương Hiệu";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Danh Sách Thương Hiệu</h1>
+        <button class="btn btn-primary shadow-sm" onclick="openModal('@Url.Action("Create", "QuanLyThuongHieu")')">
+            <i class="bi bi-plus-lg"></i> Thêm Thương Hiệu
+        </button>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle" width="100%" cellspacing="0">
+                    <thead class="table-light text-center">
+                        <tr>
+                            <th style="width: 5%">ID</th>
+                            <th>Tên Thương Hiệu</th>
+                            <th>Xuất Xứ</th>
+                            <th>Số lượng SP</th>
+                            <th style="width: 25%">Chức năng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-center fw-bold text-secondary">@item.maTH</td>
+                                <td class="fw-bold text-primary">@item.tenTH</td>
+                                <td class="text-center">@(item.xuatXu ?? "---")</td>
+
+                                <td class="text-center">
+                                    <span class="badge bg-light text-dark border">@item.SanPhams.Count() sản phẩm</span>
+                                </td>
+
+                                <td class="text-center">
+                                    <a href="@Url.Action("Index", "QuanLySanPhamMoi", new { maTH = item.maTH })"
+                                       class="btn btn-sm btn-info text-white me-1" title="Xem các sản phẩm thuộc hãng này">
+                                        <i class="bi bi-list-ul"></i> Xem SP
+                                    </a>
+
+                                    <button class="btn btn-sm btn-warning text-dark me-1" onclick="openModal('@Url.Action("Edit", "QuanLyThuongHieu", new { id = item.maTH })')">
+                                        <i class="bi bi-pencil-square"></i> Sửa
+                                    </button>
+
+                                    <button class="btn btn-sm btn-danger" onclick="deleteItem(@item.maTH)">
+                                        <i class="bi bi-trash-fill"></i> Xóa
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="d-flex justify-content-center mt-4">
+                @Html.PagedListPager(Model, page => Url.Action("Index", new { page }), new PagedListRenderOptions { LiElementClasses = new string[] { "page-item" }, LinkToPreviousPageFormat = "Trước", LinkToNextPageFormat = "Sau", ClassToApplyToFirstListItemInPager = "page-item", ClassToApplyToLastListItemInPager = "page-item" })
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="commonModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content" id="modalContent"></div></div></div>
+@section Scripts {
+    <script>
+ /* Copy JS Modal/Ajax từ QuanLyPhanQuyen sang đây */
+    function openModal(url) { $.get(url, function (data) { $('#modalContent').html(data); $('#commonModal').modal('show'); bindFormSubmit(); }); }
+    function bindFormSubmit() { $('#modalContent form').submit(function (e) { e.preventDefault(); $.post($(this).attr('action'), $(this).serialize(), function (res) { if (res.success) { $('#commonModal').modal('hide'); alert(res.message); location.reload(); } else { alert(res.message); } }); }); }
+    function deleteItem(id) { if (confirm('Bạn có chắc muốn xóa?')) { $.post('@Url.Action("Delete", "QuanLyThuongHieu")', { id: id }, function (res) { alert(res.message); if (res.success) location.reload(); }); } }
+    </script> }
+<style>
+    .pagination {
+        display: flex;
+        padding-left: 0;
+        list-style: none;
+    }
+
+    .page-item .page-link, .page-item a {
+        position: relative;
+        display: block;
+        color: #0d6efd;
+        text-decoration: none;
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        padding: 0.375rem 0.75rem;
+    }
+
+    .page-item.active .page-link, .page-item.active a {
+        z-index: 3;
+        color: #fff;
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+</style>

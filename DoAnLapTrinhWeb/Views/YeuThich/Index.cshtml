@@ -1,0 +1,70 @@
+﻿@model IEnumerable<DoAnLapTrinhWeb.Models.YeuThichViewModel>
+
+@{
+    ViewBag.Title = "Mục Yêu Thích";
+    Layout = "~/Views/Shared/LayoutDoAn.cshtml";
+}
+
+<div class="container mt-4 mb-5">
+
+    <div class="d-flex align-items-center mb-4">
+        <h2 class="fw-bold mb-0">❤️ Mục Yêu Thích Của Tôi</h2>
+        <span class="badge bg-secondary ms-3 fs-6">@Model.Count() sản phẩm</span>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4">
+
+            @foreach (var sanPham in Model)
+            {
+                <div class="col">
+                    <div class="product-card new-style h-100 position-relative">
+
+                        <div class="product-image-wrapper position-relative">
+                            <a href="@Url.Action("XoaYeuThich", "YeuThich", new { id = sanPham.MaChiTietSP })"
+                               class="favorite-icon position-absolute top-0 end-0 m-2"
+                               style="z-index: 10;"
+                               title="Bỏ thích sản phẩm này">
+                                <i class="bi bi-heart-fill text-danger fs-5"></i>
+                            </a>
+
+                            <a href="@Url.Action("ChiTietSanPham", "DoAn_Shop", new { id = sanPham.MaSanPhamCha })">
+                                <img src="@Url.Content("~/Images/sanpham/" + sanPham.HinhAnh)"
+                                     class="product-image w-100 rounded"
+                                     style="object-fit: cover; aspect-ratio: 1/1;"
+                                     alt="@sanPham.TenSanPham" />
+                            </a>
+                        </div>
+
+                        <div class="card-body-custom p-3">
+                            <h5 class="product-title-new mb-1">
+                                <a href="@Url.Action("ChiTietSanPham", "DoAn_Shop", new { id = sanPham.MaSanPhamCha })"
+                                   class="text-decoration-none text-dark fw-bold">
+                                    @sanPham.TenSanPham
+                                </a>
+                            </h5>
+
+                            <p class="text-muted small mb-2">@sanPham.MauSac - @sanPham.Size</p>
+
+                            <p class="product-price-new text-danger fw-bold fs-5">
+                                @sanPham.GiaBan.ToString("N0")đ
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center p-5 bg-white rounded shadow-sm">
+            <i class="bi bi-heartbreak" style="font-size: 80px; color: #ccc;"></i>
+            <h3 class="mt-4">Bạn chưa có sản phẩm yêu thích nào</h3>
+            <p class="text-muted">Hãy lướt xem các sản phẩm và nhấn <i class="bi bi-heart-fill text-danger"></i> để lưu lại nhé!</p>
+            <a href="@Url.Action("SanPham", "DoAn_Shop")" class="btn btn-primary btn-lg mt-3">
+                <i class="bi bi-box-seam me-2"></i> Khám phá ngay
+            </a>
+        </div>
+    }
+</div>

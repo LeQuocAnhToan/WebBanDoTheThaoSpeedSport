@@ -1,0 +1,61 @@
+﻿<div class="modal-header bg-success text-white">
+    <h5 class="modal-title fw-bold"><i class="bi bi-tag-fill me-2"></i>Thiết Lập Giảm Giá Mới</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+
+@using (Html.BeginForm("ThemKhuyenMai", "QuanLyKhuyenMai", FormMethod.Post, new { id = "formKhuyenMai" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="modal-body">
+        <div class="alert alert-info small">
+            <i class="bi bi-info-circle-fill"></i> Hệ thống sẽ tự động cập nhật giá mới cho <b>toàn bộ</b> biến thể (Size/Màu) của sản phẩm bạn chọn.
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Chọn Sản Phẩm</label>
+            @Html.DropDownList("maSP", null, "--- Chọn sản phẩm cần Sale ---", new { @class = "form-select", required = "required" })
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Mức Giảm Giá (%)</label>
+            <div class="input-group">
+                <input type="number" name="phanTramGiam" class="form-control" min="1" max="99" required placeholder="Ví dụ: 20" />
+                <span class="input-group-text fw-bold">%</span>
+            </div>
+            <small class="text-muted">Nhập số từ 1 đến 99.</small>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+        <button type="submit" class="btn btn-success fw-bold">Áp Dụng Ngay</button>
+    </div>
+}
+
+<script>
+    // Xử lý Submit Ajax cho Form này
+    $('#formKhuyenMai').on('submit', function(e) {
+        e.preventDefault();
+        var btn = $(this).find('button[type="submit"]');
+        btn.prop('disabled', true).text('Đang xử lý...');
+
+        $.ajax({
+            url: this.action,
+            type: 'POST',
+            data: $(this).serialize(),
+            success: function(res) {
+                if(res.success) {
+                    alert(res.message);
+                    location.reload();
+                } else {
+                    alert(res.message);
+                    btn.prop('disabled', false).text('Áp Dụng Ngay');
+                }
+            },
+            error: function() {
+                alert('Lỗi hệ thống!');
+                btn.prop('disabled', false).text('Áp Dụng Ngay');
+            }
+        });
+    });
+</script>

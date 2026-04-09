@@ -1,0 +1,52 @@
+﻿
+@model DoAnLapTrinhWeb.Models.ChiTietSanPham
+
+@using (Html.BeginForm("Import", "QuanLyKho", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.maCTSP)
+
+    <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title fw-bold">
+            <i class="bi bi-box-seam-fill"></i> Nhập Kho Sản Phẩm
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+    </div>
+
+    <div class="modal-body">
+        <div class="d-flex align-items-center mb-3 border-bottom pb-3">
+            <img src="@Url.Content("~/Images/sanpham/" + (Model.hinhAnhCT ?? "placeholder.jpg"))"
+                 class="rounded border me-3" style="width: 60px; height: 60px; object-fit: cover;" />
+            <div>
+                <h6 class="fw-bold text-primary mb-1">@Model.SanPham.tenSP</h6>
+                <div class="small text-muted">
+                    Màu: <b>@Model.mauSac</b> | Size: <b>@Model.kichCo</b>
+                </div>
+            </div>
+        </div>
+
+        <div class="row align-items-end">
+            <div class="col-4">
+                <label class="form-label">Tồn hiện tại:</label>
+                <input type="text" class="form-control bg-light" value="@Model.soLuongTon" readonly />
+            </div>
+            <div class="col-1 text-center fw-bold fs-4">+</div>
+            <div class="col-4">
+                <label class="form-label fw-bold text-success">Nhập thêm:</label>
+                <input type="number" name="soLuongNhap" class="form-control border-success fw-bold text-success" value="10" min="1" required />
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <label class="form-label">Ghi chú (Nguồn nhập/Mã phiếu):</label>
+            <textarea name="ghiChu" class="form-control" rows="2" placeholder="VD: Nhập hàng đợt 1 tháng 5..."></textarea>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+        <button type="submit" class="btn btn-primary fw-bold">
+            <i class="bi bi-save"></i> Xác Nhận Nhập Kho
+        </button>
+    </div>
+}

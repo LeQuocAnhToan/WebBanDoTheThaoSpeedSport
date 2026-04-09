@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="abb1623417f54529a7daa4f124fd423a" Name="Diagram1">
+        <EntityTypeShape EntityType="ShopTheThao_Online1Model.ChiTietDonHang" Width="1.5" PointX="10.5" PointY="16.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopTheThao_Online1Model.ChiTietGioHang" Width="1.5" PointX="7.5" PointY="23.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopTheThao_Online1Model.ChiTietSanPham" Width="1.5" PointX="6" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopTheThao_Online1Model.DanhGia" Width="1.5" PointX="7.5" PointY="14.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopTheThao_Online1Model.DanhMuc" Width="1.5" PointX="1.5" PointY="5.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopTheThao_Online1Model.DonHang" Width="1.5" PointX="5.25" PointY="15.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopTheThao_Online1Model.GioHang" Width="1.5" PointX="5.25" PointY="20.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopTheThao_Online1Model.KhachHang" Width="1.5" PointX="3" PointY="12.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopTheThao_Online1Model.LienHe" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopTheThao_Online1Model.NhanVien" Width="1.5" PointX="3" PointY="19" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopTheThao_Online1Model.PhanQuyen" Width="1.5" PointX="0.75" PointY="16.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopTheThao_Online1Model.PhieuBaoHanh" Width="1.5" PointX="10.5" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopTheThao_Online1Model.PhieuThuMua" Width="1.5" PointX="10.25" PointY="19.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopTheThao_Online1Model.SanPham" Width="1.5" PointX="3.75" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopTheThao_Online1Model.SanPhamDaQuaSuDung" Width="1.5" PointX="12.5" PointY="20.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopTheThao_Online1Model.SanPhamSoHuu" Width="1.5" PointX="5.25" PointY="11.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopTheThao_Online1Model.ThanhToan" Width="1.5" PointX="7.5" PointY="19.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopTheThao_Online1Model.ThuongHieu" Width="1.5" PointX="1.5" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShopTheThao_Online1Model.YeuThich" Width="1.5" PointX="8.25" PointY="10.625" IsExpanded="true" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_CTDH_ChiTietSanPham" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_CTDH_DonHang" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_CTGH_ChiTietSanPham" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_CTGH_GioHang" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_CTSP_SanPham" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_SPSH_ChiTietSanPham" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_YeuThich_ChiTietSanPham" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK__DanhGia__maDH__03F0984C" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK__DanhGia__maKH__04E4BC85" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK__DanhGia__maSP__05D8E0BE" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_SanPham_DanhMuc" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_DonHang_KhachHang" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_ThanhToan_DonHang" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_GioHang_KhachHang" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_KhachHang_PhanQuyen" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_PTM_KhachHang" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_SPSH_KhachHang" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_YeuThich_KhachHang" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_NhanVien_PhanQuyen" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_PBH_NhanVien" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_PTM_NhanVien" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_PBH_SanPhamSoHuu" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_PTM_SanPhamSoHuu" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_SPDD_PhieuThuMua" ManuallyRouted="false" />
+        <AssociationConnector Association="ShopTheThao_Online1Model.FK_SanPham_ThuongHieu" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

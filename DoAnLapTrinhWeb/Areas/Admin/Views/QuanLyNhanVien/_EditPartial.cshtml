@@ -1,0 +1,79 @@
+﻿
+@model DoAnLapTrinhWeb.Models.NhanVien
+
+@using (Html.BeginForm("Edit", "QuanLyNhanVien", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.maNV) <div class="modal-header bg-warning text-dark">
+        <h5 class="modal-title fw-bold">
+            <i class="bi bi-pencil-square"></i> Cập Nhật Thông Tin: @Model.hoTen
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-6">
+                <h6 class="text-primary border-bottom pb-2 mb-3">1. Thông tin cá nhân</h6>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Họ và Tên:</label>
+                    @Html.TextBoxFor(m => m.hoTen, new { @class = "form-control", required = "required" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Số điện thoại:</label>
+                    @Html.TextBoxFor(m => m.sdt, new { @class = "form-control", type = "number" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Email:</label>
+                    @Html.TextBoxFor(m => m.email, new { @class = "form-control", type = "email" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Địa chỉ:</label>
+                    @Html.TextAreaFor(m => m.diaChi, new { @class = "form-control", rows = "2" })
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <h6 class="text-primary border-bottom pb-2 mb-3">2. Cài đặt tài khoản</h6>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Tên đăng nhập:</label>
+                    @Html.TextBoxFor(m => m.tenDangNhap, new { @class = "form-control bg-light", @readonly = "readonly" })
+                </div>
+
+                <div class="mb-3 position-relative">
+                    <label class="form-label fw-bold text-danger">Mật khẩu mới:</label>
+                    <input type="password" name="MatKhauMoi" class="form-control border-danger" placeholder="Để trống nếu không muốn đổi" autocomplete="new-password" />
+                    <div class="form-text small">Chỉ nhập nếu bạn muốn đổi mật khẩu.</div>
+                </div>
+
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        <label class="form-label fw-bold">Chức vụ:</label>
+                        @Html.DropDownList("maPQ", null, new { @class = "form-select" })
+                    </div>
+                    <div class="col-6 mb-3">
+                        <label class="form-label fw-bold">Trạng thái:</label>
+                        @Html.DropDownList("trangThai", (SelectList)ViewBag.TrangThaiList, new { @class = "form-select" })
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Lương cơ bản:</label>
+                    @Html.TextBoxFor(m => m.luong, "{0:0}", new { @class = "form-control", type = "number" })
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+        <button type="submit" class="btn btn-primary fw-bold">
+            <i class="bi bi-save"></i> Lưu Thay Đổi
+        </button>
+    </div>
+}

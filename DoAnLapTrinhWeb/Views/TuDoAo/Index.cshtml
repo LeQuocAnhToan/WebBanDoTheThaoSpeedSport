@@ -1,0 +1,419 @@
+﻿@model IEnumerable<DoAnLapTrinhWeb.Models.SanPhamSoHuu>
+
+@{
+    ViewBag.Title = "Tủ Đồ Ảo & Định Giá";
+    Layout = "~/Views/Shared/LayoutDoAn.cshtml";
+}
+
+<div class="container py-5">
+
+    <div class="p-5 mb-4 rounded-3 text-white shadow-sm position-relative overflow-hidden"
+         style="background: linear-gradient(135deg, #0d6efd, #0dcaf0);">
+        <div class="position-relative z-1">
+            <h1 class="fw-bold display-6"><i class="bi bi-recycle me-2"></i>Tái Chế Đồ Cũ - Nâng Cấp Tương Lai</h1>
+            <p class="fs-5 opacity-75 mb-0" style="max-width: 700px;">
+                Thu Cũ Đổi Mới – Định Giá Thông Minh – Lên Đời Thần Tốc.
+            </p>
+        </div>
+        <i class="bi bi-box-seam position-absolute" style="font-size: 200px; bottom: -50px; right: 20px; opacity: 0.1;"></i>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-dark m-0">
+            <i class="bi bi-collection-fill text-primary"></i> Tủ Đồ Của Bạn (@(Model != null ? Model.Count() : 0))
+        </h3>
+        <div class="d-flex gap-2">
+            <button class="btn btn-primary fw-bold shadow-sm" onclick="$('#addOrderModal').modal('show')">
+                <i class="bi bi-plus-circle-dotted"></i> Thêm đơn hàng cũ
+            </button>
+            <a href="@Url.Action("Index", "BaoHanh")" class="btn btn-light border">
+                <i class="bi bi-clock-history"></i> Lịch sử BH
+            </a>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="d-flex flex-column gap-3">
+            @foreach (var item in Model)
+            {
+                var phieu = item.PhieuThuMuas.OrderByDescending(p => p.ngayYeuCau).FirstOrDefault();
+                bool dangXuLy = phieu != null && (phieu.trangThai == "Chờ định giá" || phieu.trangThai == "Đã định giá");
+
+                <div class="card border-0 shadow-sm overflow-hidden position-relative">
+                    <div class="row g-0 align-items-stretch">
+                        <div class="col-md-2 bg-light text-center p-3 position-relative d-flex align-items-center justify-content-center">
+                            <img src="@Url.Content("~/Images/sanpham/" + (item.ChiTietSanPham.hinhAnhCT ?? "no-image.jpg"))"
+                                 class="img-fluid rounded" style="max-height: 100px; object-fit: contain;"
+                                 onerror="this.src='https://via.placeholder.com/150'">
+
+                            @if (!string.IsNullOrEmpty(item.tenDanhMuc))
+                            {
+                                <span class="position-absolute top-0 start-0 badge bg-secondary m-2 opacity-75">
+                                    @item.tenDanhMuc
+                                </span>
+                            }
+                        </div>
+
+                        <div class="col-md-6 p-3 border-end d-flex flex-column justify-content-center">
+                            <h5 class="fw-bold text-primary mb-1">@item.ChiTietSanPham.SanPham.tenSP</h5>
+                            <div class="small text-muted mb-2">
+                                <span class="me-3"><i class="bi bi-palette"></i> Màu: @item.ChiTietSanPham.mauSac</span>
+                                <span><i class="bi bi-ruler"></i> Size: @item.ChiTietSanPham.kichCo</span>
+                            </div>
+                            <div class="small text-secondary">
+                                <i class="bi bi-calendar-check"></i> Mua ngày: @item.ngayMua.ToString("dd/MM/yyyy")
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 bg-white position-relative">
+                            @if (!dangXuLy)
+                            {
+                                <button class="btn btn-link text-muted position-absolute top-0 end-0 m-1 p-2 text-decoration-none delete-btn"
+                                        onclick="deleteItem(@item.maSPSH)"
+                                        title="Xóa khỏi tủ đồ">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            }
+
+                            <div class="p-3 h-100 d-flex flex-column justify-content-center pt-4">
+                                @if (item.choPhepThuMua == false)
+                                {
+                                    <div class="alert alert-light border text-center py-2 mb-2">
+                                        <i class="bi bi-info-circle text-muted"></i>
+                                        <span class="small text-muted fw-bold">Không hỗ trợ thu mua (Vệ sinh)</span>
+                                    </div>
+                                }
+                                else if (!dangXuLy && (phieu == null || phieu.trangThai == "Hủy" || phieu.trangThai == "Từ chối"))
+                                {
+                                    <div class="bg-success bg-opacity-10 p-2 rounded mb-2 border border-success border-opacity-25">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span class="small text-success fw-bold">Định giá tham khảo:</span>
+                                            <span class="fw-bold text-success fs-5">@((item.giaTriThuMuaUocTinh ?? 0).ToString("N0"))đ</span>
+                                        </div>
+                                        <button class="btn btn-success btn-sm w-100 fw-bold"
+                                                onclick="openTradeModal(@item.maSPSH, '@item.ChiTietSanPham.SanPham.tenSP', @(item.giaTriThuMuaUocTinh ?? 0))">
+                                            <i class="bi bi-camera-fill me-1"></i> Gửi Yêu Cầu Định Giá
+                                        </button>
+                                    </div>
+                                }
+                                else if (phieu != null)
+                                {
+                                    if (phieu.trangThai == "Chờ định giá")
+                                    {
+                            <div class="alert alert-warning text-center py-2 mb-2 small position-relative" style="cursor: pointer;"
+                                 onclick="xemChiTietPhieu(@phieu.maPTM)" title="Bấm để xem chi tiết hoặc hủy">
+                                <i class="bi bi-hourglass-split"></i>
+                                <strong>Đang chờ Shop định giá</strong>
+                                <span class="position-absolute top-50 end-0 translate-middle-y me-3 text-muted">
+                                    <i class="bi bi-chevron-right"></i>
+                                </span>
+                            </div>
+                                    }
+                                    else if (phieu.trangThai == "Đã định giá")
+                                    {
+                                        <div class="bg-info bg-opacity-10 p-2 rounded mb-2 border border-info text-center">
+                                            <div class="text-info fw-bold mb-1">Shop chốt giá:</div>
+                                            <div class="fs-4 fw-bold text-primary mb-1">@((phieu.giaDinhGiaCuaShop ?? 0).ToString("N0"))đ</div>
+                                            <small class="text-muted fst-italic">Vui lòng kiểm tra Email</small>
+                                        </div>
+                                    }
+                                    else if (phieu.trangThai == "Hoàn tất")
+                                    {
+                                        <div class="alert alert-success text-center py-2 mb-2">
+                                            <i class="bi bi-check-circle-fill"></i> <strong>Giao dịch thành công</strong>
+                                        </div>
+                                    }
+                                } 
+                                @if (phieu == null || phieu.trangThai != "Hoàn tất")
+                                {
+                                    <a href="@Url.Action("TaoPhieu", "BaoHanh", new { id = item.maSPSH })"
+                                       class="btn btn-outline-secondary btn-sm w-100">
+                                        <i class="bi bi-tools me-1"></i> Yêu cầu bảo hành
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center p-5 bg-white rounded-3 shadow-sm">
+            <i class="bi bi-box2 text-muted" style="font-size: 3rem;"></i>
+            <h4 class="fw-bold text-muted mt-3">Tủ đồ trống trơn!</h4>
+            <p class="text-muted">Bạn chưa mua gì hoặc chưa thêm đơn hàng cũ vào hệ thống.</p>
+        </div>
+    }
+</div>
+
+<div class="modal fade" id="addOrderModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form id="formAddOrder">
+                @Html.AntiForgeryToken()
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-bag-plus-fill me-2"></i>Thêm Đơn Hàng Cũ</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info small"><i class="bi bi-info-circle-fill"></i> Nhập Mã đơn và SĐT để thêm sản phẩm vào tủ.</div>
+                    <div class="mb-3"><label class="form-label fw-bold">Mã đơn hàng (ID):</label><input type="number" name="maDonHang" class="form-control" placeholder="VD: 1024" required /></div>
+                    <div class="mb-3"><label class="form-label fw-bold">SĐT nhận hàng:</label><input type="text" name="sdtNhanHang" class="form-control" placeholder="VD: 0912345678" required /></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-primary fw-bold">Thêm Vào Tủ</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="tradeInModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title fw-bold"><i class="bi bi-camera-fill me-2"></i>Gửi Yêu Cầu Định Giá</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="formThuMuaDummy">
+                    <input type="hidden" id="dgMaSPSH" />
+
+                    <div class="row mb-3">
+                        <div class="col-md-8">
+                            <label class="form-label fw-bold text-muted small">SẢN PHẨM</label>
+                            <input type="text" id="txtTenSP" class="form-control bg-light fw-bold border-0" readonly />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold text-muted small">GIÁ MONG MUỐN</label>
+                            <div class="input-group">
+                                <input type="text" id="dgGiaMongMuon" class="form-control fw-bold text-success text-end" required />
+                                <span class="input-group-text fw-bold">đ</span>
+                            </div>
+                            <div class="form-text text-end">Gợi ý: <span id="lblGiaUocTinh" class="fw-bold text-dark"></span>đ</div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="mb-2">
+                        <label class="form-label fw-bold text-muted small">ẢNH THỰC TẾ & CHÚ THÍCH <span class="text-danger">*</span></label>
+
+                        <div id="previewList" class="d-flex flex-column gap-2 mb-3">
+                        </div>
+
+                        <button type="button" class="btn btn-outline-success border-dashed w-100 py-2" id="btnAddImage">
+                            <i class="bi bi-plus-circle me-1"></i> Thêm ảnh chi tiết
+                        </button>
+                        <div class="form-text mt-1 small">
+                            <i class="bi bi-info-circle"></i> Nên chụp: Tổng thể, Đế giày/Cán vợt, Tem mác, Các vết xước (nếu có).
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-success fw-bold" id="btnGuiDinhGia">Gửi yêu cầu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<input type="file" id="hiddenFileInput" accept="image/*" style="display: none;" />
+
+<div class="modal fade" id="detailPhieuModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" id="detailPhieuContent">
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // --- BIẾN TOÀN CỤC QUẢN LÝ ẢNH ---
+        let uploadedFiles = [];
+
+        // 1. Mở Modal Định Giá
+        function openTradeModal(id, tenSP, giaUocTinh) {
+            // Reset dữ liệu
+            $('#dgMaSPSH').val(id);
+            $('#txtTenSP').val(tenSP);
+            $('#dgGiaMongMuon').val(giaUocTinh);
+            $('#lblGiaUocTinh').text(giaUocTinh.toLocaleString('vi-VN'));
+
+            // Reset danh sách ảnh
+            uploadedFiles = [];
+            renderPreview();
+
+            new bootstrap.Modal(document.getElementById('tradeInModal')).show();
+        }
+
+        // 2. Xử lý Thêm Ảnh (Click nút ảo -> Kích hoạt input file thật)
+        $('#btnAddImage').click(function() {
+            $('#hiddenFileInput').click();
+        });
+
+        // 3. Khi chọn file xong
+        $('#hiddenFileInput').change(function(e) {
+            if (this.files && this.files[0]) {
+                let file = this.files[0];
+
+                // Đọc file để hiện preview
+                let reader = new FileReader();
+                reader.onload = function(e) {
+                    // Thêm vào mảng
+                    uploadedFiles.push({
+                        file: file,
+                        preview: e.target.result,
+                        note: "" // Ghi chú mặc định rỗng
+                    });
+
+                    renderPreview(); // Vẽ lại giao diện
+                }
+                reader.readAsDataURL(file);
+            }
+            $(this).val(''); // Reset input để chọn lại file giống cũ được
+        });
+
+        // 4. Hàm vẽ lại danh sách ảnh
+        function renderPreview() {
+            let html = '';
+            uploadedFiles.forEach((item, index) => {
+                html += `
+                    <div class="card p-2 bg-light border">
+                        <div class="d-flex align-items-center">
+                            <img src="${item.preview}" class="rounded me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                            <div class="flex-grow-1">
+                                <input type="text" class="form-control form-control-sm border-0 bg-white"
+                                       placeholder="Chú thích (VD: Vết xước nhỏ...)"
+                                       value="${item.note}"
+                                       onchange="updateNote(${index}, this.value)">
+                            </div>
+                            <button type="button" class="btn btn-link text-danger ms-2" onclick="removeImage(${index})">
+                                <i class="bi bi-trash-fill"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            $('#previewList').html(html);
+        }
+
+        // 5. Cập nhật ghi chú
+        window.updateNote = function(index, value) {
+            uploadedFiles[index].note = value;
+        }
+
+        // 6. Xóa ảnh
+        window.removeImage = function(index) {
+            uploadedFiles.splice(index, 1);
+            renderPreview();
+        }
+
+        // 7. GỬI YÊU CẦU ĐỊNH GIÁ (AJAX) - QUAN TRỌNG NHẤT
+        $('#btnGuiDinhGia').click(function () {
+            // Lấy dữ liệu
+            var maSPSH = $('#dgMaSPSH').val();
+            var giaMongMuon = $('#dgGiaMongMuon').val().replace(/[^0-9]/g, ''); // Xóa ký tự lạ
+
+            // Validate
+            if (!maSPSH) { alert("Lỗi: Không tìm thấy sản phẩm."); return; }
+            if (uploadedFiles.length === 0) { alert("Vui lòng tải lên ít nhất 1 ảnh thực tế!"); return; }
+
+            // Tạo FormData
+            var formData = new FormData();
+            formData.append("maSPSH", maSPSH);
+            formData.append("giaDeNghi", giaMongMuon); // Sửa tên này cho khớp tham số Controller
+
+            // Duyệt mảng file để add vào FormData
+            for (var i = 0; i < uploadedFiles.length; i++) {
+               
+                formData.append("fileAnhs", uploadedFiles[i].file);   
+                formData.append("chuThichs", uploadedFiles[i].note);  
+            }
+
+            // Loading
+            var btn = $(this);
+            var oldText = btn.text();
+            btn.prop('disabled', true).text('Đang gửi...');
+
+            // Gửi Ajax
+            $.ajax({
+                url: '@Url.Action("GuiYeuCauThuMua", "TuDoAo")',
+                type: 'POST',
+                data: formData,
+                contentType: false, // Bắt buộc
+                processData: false, // Bắt buộc
+                success: function (res) {
+                    if (res.success) {
+                        alert(res.msg);
+                        location.reload();
+                    } else {
+                        alert(res.msg);
+                        btn.prop('disabled', false).text(oldText);
+                    }
+                },
+                error: function (err) {
+                    console.error(err);
+                    alert("Lỗi kết nối Server!");
+                    btn.prop('disabled', false).text(oldText);
+                }
+            });
+        });
+
+        // Script Xóa sản phẩm khỏi tủ
+        function deleteItem(id) {
+            if (confirm('Bạn có chắc muốn xóa sản phẩm này khỏi Tủ Đồ?')) {
+                $.post('@Url.Action("XoaKhoiTuDo", "TuDoAo")', { id: id }, function (res) {
+                    alert(res.msg); if (res.success) location.reload();
+                });
+            }
+        }
+
+        // Script Thêm đơn hàng cũ
+        $('#formAddOrder').submit(function (e) {
+            e.preventDefault();
+            $.post('@Url.Action("ThemDonHangCu", "TuDoAo")', $(this).serialize(), function (res) {
+                alert(res.msg); if (res.success) location.reload();
+            });
+        });
+        function xemChiTietPhieu(id) {
+            $.get('@Url.Action("XemChiTietYeuCau", "TuDoAo")', { id: id }, function(res) {
+                $('#detailPhieuContent').html(res);
+                $('#detailPhieuModal').modal('show');
+            }).fail(function() {
+                alert("Lỗi tải dữ liệu.");
+            });
+        }
+
+        // 2. Xác nhận hủy
+        function xacNhanHuy(id) {
+            if (confirm('Bạn có chắc chắn muốn HỦY yêu cầu định giá này không?\nSản phẩm sẽ quay lại trạng thái chưa gửi.')) {
+                $.post('@Url.Action("HuyYeuCau", "TuDoAo")', { id: id }, function(res) {
+                    alert(res.msg);
+                    if (res.success) location.reload();
+                });
+            }
+        }
+    </script>
+}
+
+<style>
+    .delete-btn {
+        transition: 0.2s;
+        opacity: 0.5;
+    }
+
+        .delete-btn:hover {
+            opacity: 1;
+            color: #dc3545;
+        }
+
+    .border-dashed {
+        border-style: dashed !important;
+        border-width: 2px !important;
+    }
+</style>

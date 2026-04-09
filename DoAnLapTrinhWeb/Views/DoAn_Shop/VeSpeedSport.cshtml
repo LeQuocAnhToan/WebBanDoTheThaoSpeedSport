@@ -1,0 +1,127 @@
+﻿@{
+    ViewBag.Title = "Về SpeedSport";
+    Layout = "~/Views/Shared/LayoutDoAn.cshtml";
+}
+
+<style>
+    .about-hero {
+        position: relative;
+        height: 450px;
+        background-image: url('@Url.Content("~/Images/banner/ve_chung_toi_banner.jpg")');
+        background-size: cover;
+        background-position: center;
+        color: #fff;
+        text-align: center;
+    }
+
+    .about-hero-overlay {
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .about-hero h1 {
+        font-size: 4rem;
+        margin-bottom: 10px;
+    }
+    .about-hero p {
+        font-size: 1.8rem;
+        font-weight: 300;
+    }
+
+    .icon-box {
+        font-size: 2.5rem;
+        width: 80px;
+        height: 80px;
+        line-height: 80px;
+        border-radius: 50%;
+        background-color: #0d6efd;
+        color: #fff;
+        text-align: center;
+        margin-bottom: 1rem;
+        margin-left: auto;
+        margin-right: auto;
+    }
+</style>
+
+<div class="about-hero mb-5">
+    <div class="about-hero-overlay">
+        <h1 class="fw-bold">SPEEDSPORT</h1>
+        <p class="fs-4 fw-light">Niềm Đam Mê Bất Tận Với Thể Thao</p>
+
+        <a href="#su-menh" class="btn btn-outline-light btn-lg mt-3">
+            Tìm Hiểu Thêm
+        </a>
+    </div>
+</div>
+
+<div class="container">
+    <section class="py-5" id="su-menh">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-3">Sứ Mệnh Của Chúng Tôi</h2>
+                <p class="fs-5 text-muted">
+                    Sứ mệnh của SPEEDSPORT là cung cấp trang thiết bị thể thao chất lượng cao,
+                    chính hãng với giá cả phải chăng, tiếp lửa cho đam mê và hỗ trợ cộng đồng
+                    xây dựng một lối sống năng động, khỏe mạnh.
+                </p>
+                <p class="text-muted">
+                    Chúng tôi tin rằng thể thao là một phần thiết yếu của cuộc sống,
+                    và mọi người đều xứng đáng có được những dụng cụ tốt nhất
+                    để chinh phục mục tiêu của mình.
+                </p>
+            </div>
+
+            <div class="col-lg-6 d-flex justify-content-center align-items-center">
+                <img src="@Url.Content("~/Images/banner/banner_sumenh.jpg")"
+                     class="img-fluid rounded shadow-lg" alt="Sứ mệnh" />
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light rounded-3">
+        <div class="container">
+            <h2 class="fw-bold mb-5 text-center">Giá Trị Cốt Lõi</h2>
+            <div class="row g-4">
+                <div class="col-md-4 text-center">
+                    <div class="icon-box"> <i class="bi bi-shield-check"></i> </div>
+                    <h4 class="fw-semibold">Chất Lượng</h4>
+                    <p class="text-muted">
+                        Cam kết 100% sản phẩm chính hãng,
+                        chất lượng được kiểm định nghiêm ngặt.
+                    </p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="icon-box"> <i class="bi bi-heart-fill"></i> </div>
+                    <h4 class="fw-semibold">Đam Mê</h4>
+                    <p class="text-muted">
+                        Chúng tôi là những người yêu thể thao.
+                        Chúng tôi hiểu và chia sẻ đam mê của bạn.
+                    </p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="icon-box"> <i class="bi bi-people-fill"></i> </div>
+                    <h4 class="fw-semibold">Cộng Đồng</h4>
+                    <p class="text-muted">
+                        Xây dựng một cộng đồng thể thao lớn mạnh,
+                        nơi mọi người truyền cảm hứng cho nhau.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 my-5 text-center">
+        <h2 class="fw-bold mb-3">Sẵn Sàng Chinh Phục?</h2>
+        <p class="fs-5 text-muted mb-4">
+            Khám phá ngay hàng ngàn sản phẩm đang chờ bạn.
+        </p>
+        <a href="@Url.Action("SanPham", "DoAn_Shop")" class="btn btn-primary btn-lg">
+            <i class="bi bi-bag-check me-2"></i> Bắt đầu mua sắm
+        </a>
+    </section>
+</div>

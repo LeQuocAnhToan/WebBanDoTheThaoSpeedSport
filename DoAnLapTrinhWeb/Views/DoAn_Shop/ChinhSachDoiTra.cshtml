@@ -1,0 +1,127 @@
+﻿
+@{
+    ViewBag.Title = "ChinhSachDoiTra";
+    Layout = "~/Views/Shared/LayoutDoAn.cshtml";
+}
+<style>
+    .policy-hero {
+        padding: 4rem 0;
+        background-color: #f8f9fa; /* Màu nền xám nhạt */
+    }
+
+    .policy-section {
+        background: #fff;
+        border-radius: 8px;
+        padding: 2.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        margin-bottom: 2rem;
+    }
+
+        .policy-section h3 {
+            font-weight: 600;
+            color: #0d6efd;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #0d6efd;
+            display: inline-block;
+        }
+
+        .policy-section p, .policy-section li {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #333;
+        }
+
+    .text-success {
+        color: #198754 !important;
+    }
+
+    .text-danger {
+        color: #dc3545 !important;
+    }
+</style>
+
+<div class="policy-hero">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold">Chính Sách Đổi Trả</h1>
+        <p class="fs-5 text-muted">
+            Sự hài lòng của bạn là ưu tiên hàng đầu của SPEEDSPORT.
+        </p>
+    </div>
+</div>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="policy-section">
+                <h3><i class="bi bi-box-fill me-2"></i>1. Đối Với Sản Phẩm Mới (New)</h3>
+                <p>
+                    Chúng tôi hỗ trợ đổi/trả sản phẩm trong vòng **30 ngày** kể từ ngày nhận hàng
+                    với các điều kiện sau:
+                </p>
+
+                <h5 class="fw-semibold mt-4">A. Điều kiện đổi/trả:</h5>
+                <ul>
+                    <li>Sản phẩm còn nguyên vẹn 100%, đầy đủ tem, mác, hộp (nếu có).</li>
+                    <li>Sản phẩm chưa qua sử dụng, giặt ủi, hoặc bị bẩn, hư hỏng.</li>
+                    <li>Sản phẩm bị lỗi kỹ thuật từ nhà sản xuất.</li>
+                    <li>Giao sai sản phẩm, sai size, sai màu sắc so với đơn hàng đã đặt.</li>
+                </ul>
+
+                <h5 class="fw-semibold mt-4">B. Các trường hợp không áp dụng:</h5>
+                <ul>
+                    <li>Sản phẩm đã qua sử dụng.</li>
+                    <li>Sản phẩm bị hư hỏng do lỗi người dùng (ví dụ: giặt sai cách, tự ý sửa chữa).</li>
+                    <li>Các sản phẩm đồ lót, đồ bơi (vì lý do vệ sinh).</li>
+                </ul>
+
+                <h5 class="fw-semibold mt-4">C. Chi phí đổi/trả:</h5>
+                <ul>
+                    <li><span class="text-success fw-semibold">SPEEDSPORT miễn phí 100%</span> chi phí vận chuyển nếu lỗi do chúng tôi hoặc nhà sản xuất.</li>
+                    <li><span class="text-danger fw-semibold">Khách hàng vui lòng thanh toán</span> chi phí vận chuyển 2 chiều nếu muốn đổi/trả vì lý do chủ quan (ví dụ: không thích màu, đổi size).</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h3><i class="bi bi-arrow-repeat me-2"></i>2. Đối Với Sản Phẩm Tái Thương Mại (Đã qua sử dụng)</h3>
+                <p>
+                    Do đặc thù của sản phẩm đã qua sử dụng, chúng tôi áp dụng chính sách đổi trả
+                    linh hoạt trong vòng **7 ngày** kể từ ngày nhận hàng.
+                </p>
+                <ul>
+                    <li>
+                        Áp dụng đổi/trả nếu tình trạng sản phẩm khi nhận hàng
+                        <strong>không đúng</strong> so với mô tả và hình ảnh
+                        trên website (ví dụ: móp méo, rách, hỏng hóc nặng hơn mô tả).
+                    </li>
+                    <li>
+                        Không áp dụng đổi/trả cho các lý do chủ quan như "không thích" hoặc "đổi ý".
+                    </li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h3><i class="bi bi-arrow-down-up me-2"></i>3. Quy Trình Đổi Trả</h3>
+                <ol>
+                    <li>
+                        <strong>Bước 1:</strong> Liên hệ Hotline <strong>1900 1234</strong> hoặc Email <strong>hotro@speedsport.com</strong>
+                        để thông báo về yêu cầu đổi/trả.
+                    </li>
+                    <li>
+                        <strong>Bước 2:</strong> Gửi hình ảnh/video xác nhận tình trạng sản phẩm.
+                    </li>
+                    <li>
+                        <strong>Bước 3:</strong> Sau khi được xác nhận, bạn vui lòng đóng gói sản phẩm (như lúc nhận)
+                        và gửi về địa chỉ cửa hàng gần nhất của SPEEDSPORT.
+                    </li>
+                    <li>
+                        <strong>Bước 4:</strong> Chúng tôi sẽ tiến hành xử lý (đổi/hoàn tiền)
+                        ngay khi nhận được và kiểm tra sản phẩm hoàn trả.
+                    </li>
+                </ol>
+            </div>
+
+        </div>
+    </div>
+</div>
+

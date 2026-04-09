@@ -1,0 +1,85 @@
+﻿
+
+<style>
+    .special-services-section {
+        padding: 60px 0;
+        text-align: center;
+        /* Tạo màu nền gradient nhạt */
+        background: linear-gradient(to right, #f8f9fa, #eef2f3);
+        font-family: Arial, sans-serif;
+    }
+
+        .special-services-section .section-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .special-services-section .section-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+    .services-grid {
+        display: flex;
+        justify-content: center;
+        gap: 30px; /* Khoảng cách giữa 2 box */
+        flex-wrap: wrap; /* Cho phép xuống hàng trên màn hình nhỏ */
+    }
+
+    .service-card {
+        background-color: #ffffff;
+        border: 1px solid #e9ecef;
+        border-radius: 15px; /* Bo góc tròn */
+        padding: 30px;
+        max-width: 400px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Đổ bóng nhẹ */
+        text-align: left;
+        text-decoration: none; /* Bỏ gạch chân của thẻ <a> */
+        color: inherit; /* Lấy màu chữ từ thẻ cha */
+        transition: transform 0.3s ease, box-shadow 0.3s ease; /* Hiệu ứng khi hover */
+    }
+
+        .service-card:hover {
+            transform: translateY(-8px); /* Nhấc box lên một chút */
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card .card-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #212529;
+            margin-bottom: 15px;
+        }
+
+        .service-card .card-description {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+        }
+</style>
+
+<section class="special-services-section">
+    <div class="container">
+        <h2 class="section-title">Dịch Vụ Đặc Biệt</h2>
+        <p class="section-subtitle">Vượt ra ngoài việc bán sản phẩm, chúng tôi cung cấp hỗ trợ toàn diện</p>
+
+        <div class="services-grid">
+            <a href="#" class="service-card">
+                <h3 class="card-title">Yêu Cầu Bảo Hành</h3>
+                <p class="card-description">
+                    Đăng ký bảo hành trực tuyến để dàng và xử lý yêu cầu cho sản phẩm lỗi
+                </p>
+            </a>
+
+            <a href="#" class="service-card">
+                <h3 class="card-title">Chương Trình Thu Mua Lại</h3>
+                <p class="card-description">
+                    Bán lại thiết bị đã sử dụng và nhận tín dụng cho các lần mua sắm mới
+                </p>
+            </a>
+        </div>
+    </div>
+</section>

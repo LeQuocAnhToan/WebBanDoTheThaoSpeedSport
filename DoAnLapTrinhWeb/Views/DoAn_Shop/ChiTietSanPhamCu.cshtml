@@ -1,0 +1,39 @@
+﻿
+@model DoAnLapTrinhWeb.Models.SanPhamDaQuaSuDung
+@{
+    ViewBag.Title = Model.tenHienThi;
+    Layout = "~/Views/Shared/LayoutDoAn.cshtml";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="border rounded p-3 bg-white shadow-sm">
+                <img src="@Url.Content("~/Images/sanpham/" + (Model.hinhAnhMoi ?? "placeholder.jpg"))"
+                     class="img-fluid rounded w-100" alt="@Model.tenHienThi" />
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <span class="badge bg-success mb-2">SẢN PHẨM TÁI THƯƠNG MẠI</span>
+            <h2 class="fw-bold">@Model.tenHienThi</h2>
+            <p class="text-danger fw-bold fs-2">@Model.giaBanLai.ToString("N0")đ</p>
+
+            <div class="alert alert-warning">
+                <h6 class="fw-bold"><i class="bi bi-exclamation-triangle"></i> Tình trạng thực tế:</h6>
+                <p class="mb-0">@Model.moTaTinhTrang</p>
+            </div>
+
+            <hr />
+
+            <div class="d-grid gap-2">
+                <a href="@Url.Action("LienHe", "DoAn_Shop")" class="btn btn-success btn-lg">
+                    <i class="bi bi-telephone-fill"></i> Liên Hệ Để Mua
+                </a>
+                <small class="text-muted text-center">
+                    Sản phẩm này là duy nhất. Vui lòng liên hệ để xác nhận tình trạng trước khi mua.
+                </small>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,132 @@
+﻿@* Views/Shared/_NavPartial.cshtml *@
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm px-4">
+    <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center" href="@Url.Action("Index", "DoAn_Shop")">
+            <img src="~/Images/logo.png" alt="Logo" style="height: 40px; width: auto;">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto ms-3">
+                <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="@Url.Action("Index", "DoAn_Shop")">Trang Chủ</a></li>
+                <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="@Url.Action("Index", "SanPham")">Sản Phẩm</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-dark fw-semibold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Danh Mục
+                    </a>
+                    <div class="dropdown-menu mega-menu">
+                        <div class="container-fluid">
+                            <div class="row">
+                                <div class="col-md-3"><h6 class="fw-bold">QUẦN ÁO BÓNG ĐÁ</h6><ul class="list-unstyled"><li><a class="dropdown-item" href="#">Quần áo bóng đá không logo</a></li><li><a class="dropdown-item" href="#">Quần áo đá bóng câu lạc bộ</a></li><li><a class="dropdown-item" href="#">Quần áo đá bóng đội tuyển</a></li><li><a class="dropdown-item" href="#">Quần áo trọng tài</a></li></ul></div>
+                                <div class="col-md-3"><h6 class="fw-bold">QUẦN ÁO CẦU LÔNG</h6><ul class="list-unstyled"><li><a class="dropdown-item" href="#">Quần áo cầu lông nam</a></li><li><a class="dropdown-item" href="#">Quần áo cầu lông nữ</a></li></ul></div>
+                                <div class="col-md-3"><h6 class="fw-bold">QUẦN ÁO TẬP GYM - YOGA</h6><ul class="list-unstyled"><li><a class="dropdown-item" href="#">Quần áo tập Gym nữ</a></li><li><a class="dropdown-item" href="#">Quần áo tập Gym nam</a></li></ul></div>
+                                <div class="col-md-3"><h6 class="fw-bold">QUẦN ÁO THỂ THAO KHÁC</h6><ul class="list-unstyled"><li><a class="dropdown-item" href="#">Quần áo bóng rổ trẻ em</a></li><li><a class="dropdown-item" href="#">Áo thể thao nam</a></li><li><a class="dropdown-item" href="#">Quần dài thể thao nữ</a></li></ul></div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="#">Khuyến Mãi</a></li>
+                <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="#">Bảo Hành</a></li>
+            </ul>
+            <form class="d-flex me-4" role="search">
+                <input class="form-control rounded-pill" type="search" placeholder="Tìm kiếm sản phẩm..." />
+            </form>
+
+            <div class="d-flex align-items-center">
+
+                <a href="#" class="position-relative me-3">
+                    <i class="bi bi-cart3 fs-4 text-dark"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary notification-badge">
+                        0
+                    </span>
+                </a>
+
+                <a href="#" class="position-relative me-3">
+                    <i class="bi bi-heart fs-4 text-dark"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary notification-badge">
+                        0
+                    </span>
+                </a>
+
+                <div class="dropdown">
+                    <a href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person fs-4 text-dark"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu">
+                        <li><a class="dropdown-item" href="@Url.Action("Login", "Account")">Đăng nhập</a></li>
+                        <li><a class="dropdown-item" href="@Url.Action("Register", "Account")">Đăng ký</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</nav>
+
+<style>
+    header.sticky-top {
+        z-index: 1030;
+    }
+
+    .dropdown-menu.mega-menu {
+        width: 100%;
+        left: 0;
+        background-color: #2a2a2a;
+        padding: 20px 30px;
+        border-radius: 0;
+        border: none;
+        margin-top: 0;
+    }
+
+    .mega-menu h6 {
+        color: #ffffff;
+    }
+
+    .mega-menu .dropdown-item {
+        color: #b0b0b0;
+        padding: 4px 0;
+    }
+
+        .mega-menu .dropdown-item:hover {
+            color: #ffffff;
+            background-color: transparent;
+        }
+
+    .dropdown-menu.user-dropdown-menu {
+        background-color: #343a40;
+        border-radius: 8px;
+        border: none;
+        margin-top: 8px !important;
+        padding: 8px 0;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .user-dropdown-menu .dropdown-item {
+        color: #f8f9fa;
+    }
+
+        .user-dropdown-menu .dropdown-item:hover {
+            background-color: #495057;
+            color: #ffffff;
+        }
+
+    .user-dropdown-menu::before {
+        content: '';
+        position: absolute;
+        top: -10px;
+        right: 18px;
+        width: 0;
+        height: 0;
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-bottom: 10px solid #343a40;
+    }
+
+    /* CSS MỚI CHO BADGE */
+    .notification-badge {
+        font-size: 0.65em;
+        padding: 0.3em 0.5em;
+    }
+</style>

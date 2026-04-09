@@ -1,0 +1,213 @@
+﻿@model DoAnLapTrinhWeb.Models.SanPhamSoHuu
+
+@{
+    ViewBag.Title = "Gửi Yêu Cầu Bảo Hành";
+    Layout = "~/Views/Shared/LayoutDoAn.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-9">
+            <div class="card shadow border-0 rounded-3">
+                <div class="card-header bg-primary text-white py-3">
+                    <h4 class="mb-0 fw-bold"><i class="bi bi-file-earmark-medical me-2"></i>Phiếu Yêu Cầu Bảo Hành</h4>
+                </div>
+                <div class="card-body p-4">
+
+                    <div class="alert alert-secondary d-flex align-items-center" role="alert">
+                        <img src="~/Images/sanpham/@(Model.ChiTietSanPham.hinhAnhCT ?? "no-image.png")"
+                             style="width: 60px; height: 60px; object-fit: cover; border-radius: 5px;" class="me-3 border bg-white">
+                        <div>
+                            <h6 class="alert-heading fw-bold mb-0">@Model.ChiTietSanPham.SanPham.tenSP</h6>
+                            <small>Mã SP: #@Model.maSPSH | Size: @Model.ChiTietSanPham.kichCo</small>
+                        </div>
+                    </div>
+
+                    @using (Html.BeginForm("TaoPhieu", "BaoHanh", FormMethod.Post, new { enctype = "multipart/form-data", id = "mainForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("maSPSH", Model.maSPSH)
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Mô tả tình trạng lỗi (*)</label>
+                            <textarea name="moTaLoi" class="form-control" rows="3" placeholder="Mô tả tóm tắt lỗi..." required></textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold d-flex justify-content-between align-items-center">
+                                <span>Hình ảnh & Chú thích chi tiết (*)</span>
+                                <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                                    <i class="bi bi-plus-circle me-1"></i>Thêm ảnh mới
+                                </button>
+                            </label>
+
+                            <div id="imageList" class="row g-3">
+                                <div class="col-12 text-muted small fst-italic" id="emptyMsg">Chưa có ảnh nào được chọn.</div>
+                            </div>
+
+                            <input type="file" name="fHinhAnh" id="finalFileInput" multiple style="display: none;">
+                            <div id="notesContainer"></div>
+                        </div>
+
+                        <div class="d-grid gap-2 pt-3">
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold">Gửi Yêu Cầu Bảo Hành</button>
+                            <a href="@Url.Action("Index")" class="btn btn-light">Hủy bỏ</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="uploadModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title fw-bold">Thêm Ảnh Minh Họa</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3 text-center">
+                    <img id="modalPreview" src="https://via.placeholder.com/400x250?text=Chon+Anh"
+                         class="img-fluid rounded border mb-2" style="max-height: 250px; object-fit: contain;">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Chọn file ảnh:</label>
+                    <input type="file" id="tempFileInput" class="form-control" accept="image/*">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Chú thích cho ảnh này:</label>
+                    <input type="text" id="tempNoteInput" class="form-control" placeholder="Ví dụ: Vết xước ở gót chân...">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-success" id="btnAddToGallery">
+                    <i class="bi bi-check-lg me-1"></i>Xác nhận thêm
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let uploadedFiles = [];
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const tempInput = document.getElementById('tempFileInput');
+        const modalPreview = document.getElementById('modalPreview');
+        const btnAdd = document.getElementById('btnAddToGallery');
+        const tempNote = document.getElementById('tempNoteInput');
+
+        const myModal = new bootstrap.Modal(document.getElementById('uploadModal'));
+
+        tempInput.addEventListener('change', function () {
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    modalPreview.src = e.target.result;
+                }
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+
+        btnAdd.addEventListener('click', function () {
+            if (!tempInput.files || tempInput.files.length === 0) {
+                alert("Vui lòng chọn một file ảnh!");
+                return;
+            }
+
+            const file = tempInput.files[0];
+            const note = tempNote.value.trim() || "Không có chú thích";
+
+            uploadedFiles.push({
+                file: file,
+                note: note,
+                preview: modalPreview.src
+            });
+
+            tempInput.value = "";
+            tempNote.value = "";
+            modalPreview.src = "https://via.placeholder.com/400x250?text=Chon+Anh";
+
+            myModal.hide();
+
+            renderGallery();
+            updateFinalInputs();
+        });
+    });
+
+    function renderGallery() {
+        const container = document.getElementById('imageList');
+        const emptyMsg = document.getElementById('emptyMsg');
+
+        container.innerHTML = "";
+
+        if (uploadedFiles.length === 0) {
+            container.appendChild(emptyMsg);
+            emptyMsg.style.display = 'block';
+            return;
+        } else {
+            if (emptyMsg) emptyMsg.style.display = 'none';
+        }
+
+        uploadedFiles.forEach((item, index) => {
+            const html = `
+                <div class="col-md-6">
+                    <div class="card h-100 border shadow-sm">
+                        <div class="row g-0">
+                            <div class="col-4">
+                                <img src="${item.preview}" class="img-fluid rounded-start h-100" style="object-fit: cover;">
+                            </div>
+                            <div class="col-8">
+                                <div class="card-body p-2 d-flex flex-column h-100 justify-content-between">
+                                    <div>
+                                        <h6 class="card-title text-primary fw-bold mb-1">Ảnh #${index + 1}</h6>
+                                        <p class="card-text small text-muted mb-0 text-truncate" title="${item.note}">
+                                            <i class="bi bi-pencil-fill me-1"></i>${item.note}
+                                        </p>
+                                    </div>
+                                    <div class="text-end mt-2">
+                                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeImage(${index})">
+                                            <i class="bi bi-trash"></i> Xóa
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', html);
+        });
+    }
+
+    function removeImage(index) {
+        uploadedFiles.splice(index, 1);
+        renderGallery();
+        updateFinalInputs();
+    }
+
+    function updateFinalInputs() {
+        const finalInput = document.getElementById('finalFileInput');
+        const notesContainer = document.getElementById('notesContainer');
+
+        const dataTransfer = new DataTransfer();
+        uploadedFiles.forEach(item => {
+            dataTransfer.items.add(item.file);
+        });
+        finalInput.files = dataTransfer.files;
+
+        notesContainer.innerHTML = "";
+        uploadedFiles.forEach((item, index) => {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'imageNotes[' + index + ']';
+            input.value = item.note;
+            notesContainer.appendChild(input);
+        });
+    }
+</script>

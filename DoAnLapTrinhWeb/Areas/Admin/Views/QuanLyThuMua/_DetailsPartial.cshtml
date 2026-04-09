@@ -1,0 +1,166 @@
+﻿@model DoAnLapTrinhWeb.Models.PhieuThuMua
+
+<div class="modal-header bg-primary text-white">
+    <h5 class="modal-title fw-bold">
+        <i class="bi bi-info-circle-fill me-2"></i>Chi Tiết Yêu Cầu Thu Mua #@Model.maPTM
+    </h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+
+<div class="modal-body">
+    <div class="row">
+        <div class="col-md-5 border-end">
+            <h6 class="text-primary fw-bold text-uppercase small mb-3">Thông tin sản phẩm</h6>
+
+            <div class="d-flex align-items-center mb-3 p-2 border rounded bg-light">
+                <img src="@Url.Content("~/Images/sanpham/" + (Model.SanPhamSoHuu.ChiTietSanPham.hinhAnhCT ?? "no-image.jpg"))"
+                     class="rounded border bg-white p-1 me-3"
+                     style="width: 60px; height: 60px; object-fit: cover;"
+                     onerror="this.src='https://via.placeholder.com/60'">
+                <div>
+                    <h6 class="fw-bold mb-0 text-dark" style="font-size: 0.95rem;">
+                        @Model.SanPhamSoHuu.ChiTietSanPham.SanPham.tenSP
+                    </h6>
+                    <small class="text-muted">
+                        Size: <b>@Model.SanPhamSoHuu.ChiTietSanPham.kichCo</b> |
+                        Màu: <b>@Model.SanPhamSoHuu.ChiTietSanPham.mauSac</b>
+                    </small>
+                </div>
+            </div>
+
+            <ul class="list-group list-group-flush mb-3 small">
+                <li class="list-group-item px-0 d-flex justify-content-between">
+                    <span class="text-muted">Khách hàng:</span>
+                    <span class="fw-bold">@Model.SanPhamSoHuu.KhachHang.hoTen</span>
+                </li>
+                <li class="list-group-item px-0 d-flex justify-content-between">
+                    <span class="text-muted">Ngày gửi yêu cầu:</span>
+                    <span class="fw-bold">@Model.ngayYeuCau.Value.ToString("dd/MM/yyyy HH:mm")</span>
+                </li>
+                <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                    <span class="text-muted">Trạng thái:</span>
+                    @if (Model.trangThai == "Chờ định giá")
+                    {<span class="badge bg-warning text-dark">@Model.trangThai</span> }
+                else if (Model.trangThai == "Đã định giá")
+                { <span class="badge bg-info text-dark">@Model.trangThai</span> }
+            else if (Model.trangThai == "Hoàn tất")
+            { <span class="badge bg-success">@Model.trangThai</span> }
+        else
+        { <span class="badge bg-secondary">@Model.trangThai</span>}
+                </li>
+            </ul>
+
+            <div class="card bg-light border-0">
+                <div class="card-body p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="small text-muted">Khách đề nghị:</span>
+                        <span class="fw-bold text-success fs-6">@((Model.giaDeNghiCuaKhach ?? 0).ToString("N0"))đ</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center border-top pt-2">
+                        <span class="small text-muted fw-bold">Shop định giá:</span>
+                        @if (Model.giaDinhGiaCuaShop > 0)
+                        {
+                            <span class="fw-bold text-primary fs-5">@((Model.giaDinhGiaCuaShop ?? 0).ToString("N0"))đ</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted fst-italic small">Chưa định giá</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <h6 class="text-danger fw-bold text-uppercase small mb-3">
+                <i class="bi bi-images me-1"></i> Ảnh thực tế & Chú thích
+            </h6>
+
+            @if (!string.IsNullOrEmpty(Model.hinhAnh))
+            {
+                <div class="row g-2" style="max-height: 400px; overflow-y: auto;">
+                    @{
+                        // 1. Tách các cụm "Ảnh|Note" bằng dấu chấm phẩy
+                        var listItems = Model.hinhAnh.Split(new char[] { ';' }, StringSplitOptions.RemoveEmptyEntries);
+                    }
+
+                    @foreach (var itemString in listItems)
+                    {
+                        // 2. Tách Tên Ảnh và Ghi Chú bằng dấu gạch đứng (|)
+                        var parts = itemString.Split('|');
+                        var imgName = parts[0];
+                        var imgNote = parts.Length > 1 ? parts[1] : ""; // Lấy ghi chú nếu có
+
+                        <div class="col-6 col-sm-4">
+                            <div class="card h-100 border shadow-sm">
+                                <div class="position-relative">
+                                    <a href="@Url.Content("~/Images/thumua/" + imgName)" target="_blank" title="Xem ảnh lớn">
+                                        <img src="@Url.Content("~/Images/thumua/" + imgName)"
+                                             class="card-img-top"
+                                             style="height: 120px; object-fit: cover;"
+                                             onerror="this.src='https://via.placeholder.com/150?text=Lỗi+ảnh'" />
+                                    </a>
+                                </div>
+                                <div class="card-body p-2 bg-light">
+                                    <p class="card-text small text-muted fst-italic mb-0" style="font-size: 0.8rem;">
+                                        @if (!string.IsNullOrEmpty(imgNote))
+                                        {
+                                            <i class="bi bi-pencil-fill me-1"></i> @imgNote
+                                        }
+                                        else
+                                        {
+                                            <span>(Không có chú thích)</span>
+                                        }
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="text-center mt-2 border-top pt-2">
+                    <small class="text-muted">Tổng cộng: @listItems.Length ảnh</small>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5 bg-light rounded border border-dashed">
+                    <p class="text-muted small">Khách hàng không gửi ảnh.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="modal-footer bg-light">
+    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">
+        <i class="bi bi-x-lg"></i> Đóng
+    </button>
+
+    @if (Model.trangThai != "Hoàn tất" && Model.trangThai != "Từ chối")
+    {
+        <button type="button" class="btn btn-primary btn-sm fw-bold shadow-sm"
+                onclick="openEditModal(@Model.maPTM)">
+            <i class="bi bi-pen-fill me-1"></i> Tiến hành Định Giá
+        </button>
+    }
+</div>
+
+<script>
+    // Hàm mở Modal Định Giá (Nếu em dùng chung logic Ajax mở modal)
+    function openEditModal(id) {
+        // Đóng modal hiện tại trước
+        $('#detailsModal').modal('hide');
+
+        // Gọi hàm load modal Edit (Được định nghĩa ở Index.cshtml)
+        // Lưu ý: Cần chắc chắn hàm openEditModal này khớp tên với bên Index
+        // Nếu bên Index em dùng tên khác (ví dụ openModal), hãy sửa lại cho khớp.
+        // Ở đây thầy giả định em sẽ gọi Ajax để load _EditPartial.cshtml
+
+        setTimeout(function () {
+            $.get('/Admin/QuanLyThuMua/Edit/' + id, function (res) {
+                $('#editModalBody').html(res); // Giả sử ID container là editModalBody
+                $('#editModal').modal('show');
+            });
+        }, 300); // Delay nhỏ để modal cũ đóng hẳn
+    }
+</script>

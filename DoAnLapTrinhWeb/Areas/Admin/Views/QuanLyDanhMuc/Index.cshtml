@@ -1,0 +1,108 @@
+﻿@model IEnumerable<DoAnLapTrinhWeb.Models.DanhMuc>
+
+@{
+    ViewBag.Title = "Quản lý Danh Mục";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Danh Sách Danh Mục</h1>
+        <button class="btn btn-primary shadow-sm" onclick="openModal('@Url.Action("Create", "QuanLyDanhMuc")')">
+            <i class="bi bi-plus-lg"></i> Thêm Mới
+        </button>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Dữ liệu danh mục sản phẩm</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover" id="dataTable" width="100%" cellspacing="0">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 10%">ID</th>
+                            <th>Tên Danh Mục</th>
+                            <th style="width: 20%">Chức năng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.maDM</td>
+                                <td class="fw-bold text-dark">@item.tenDM</td>
+                                <td>
+                                    <button class="btn btn-sm btn-info me-2" onclick="openModal('@Url.Action("Edit", "QuanLyDanhMuc", new { id = item.maDM })')">
+                                        <i class="bi bi-pencil-square"></i> Sửa
+                                    </button>
+                                    <button class="btn btn-sm btn-danger" onclick="deleteItem(@item.maDM)">
+                                        <i class="bi bi-trash"></i> Xóa
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="commonModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" id="modalContent">
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // 1. Hàm mở Modal và Load Form (Thêm/Sửa)
+        function openModal(url) {
+            $.get(url, function (data) {
+                $('#modalContent').html(data);
+                $('#commonModal').modal('show');
+
+                // Gắn lại sự kiện submit cho form mới được load
+                bindFormSubmit();
+            });
+        }
+
+        // 2. Hàm xử lý Submit Form (AJAX)
+        function bindFormSubmit() {
+            $('#modalContent form').submit(function (e) {
+                e.preventDefault(); // Ngăn form load lại trang
+
+                var form = $(this);
+                var url = form.attr('action');
+                var data = form.serialize(); // Lấy dữ liệu
+
+                $.post(url, data, function (res) {
+                    if (res.success) {
+                        $('#commonModal').modal('hide');
+                        alert(res.message); // Hoặc dùng Toast đẹp hơn
+                        location.reload(); // Tải lại trang để cập nhật bảng
+                    } else {
+                        alert(res.message); // Báo lỗi
+                    }
+                });
+            });
+        }
+
+        // 3. Hàm Xóa (Có xác nhận)
+        function deleteItem(id) {
+            if (confirm('Bạn có chắc muốn xóa danh mục này? (Lưu ý: Không thể xóa nếu đang có sản phẩm thuộc danh mục này)')) {
+                $.post('@Url.Action("Delete", "QuanLyDanhMuc")', { id: id }, function (res) {
+                    if (res.success) {
+                        alert(res.message);
+                        location.reload();
+                    } else {
+                        alert(res.message);
+                    }
+                });
+            }
+        }
+    </script>
+}

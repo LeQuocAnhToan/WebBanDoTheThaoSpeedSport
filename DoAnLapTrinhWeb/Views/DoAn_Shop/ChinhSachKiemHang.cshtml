@@ -1,0 +1,120 @@
+﻿
+@{
+    ViewBag.Title = "ChinhSachKiemHang";
+    Layout = "~/Views/Shared/LayoutDoAn.cshtml";
+}
+<style>
+    .policy-hero {
+        padding: 4rem 0;
+        background-color: #f8f9fa; /* Màu nền xám nhạt */
+    }
+
+    .policy-section {
+        background: #fff;
+        border-radius: 8px;
+        padding: 2.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        margin-bottom: 2rem;
+    }
+
+        .policy-section h3 {
+            font-weight: 600;
+            color: #0d6efd;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #0d6efd;
+            display: inline-block;
+        }
+
+        .policy-section p, .policy-section li {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #333;
+        }
+
+    .text-success {
+        color: #198754 !important;
+    }
+
+    .text-danger {
+        color: #dc3545 !important;
+    }
+</style>
+
+<div class="policy-hero">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold">Chính Sách Kiểm Hàng</h1>
+        <p class="fs-5 text-muted">
+            An tâm mua sắm với chính sách đồng kiểm (xem hàng) tại SPEEDSPORT.
+        </p>
+    </div>
+</div>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="policy-section">
+                <h3><i class="bi bi-shield-check me-2"></i>1. Quy Định Đồng Kiểm (COD)</h3>
+                <p>
+                    Tại SPEEDSPORT, chúng tôi hiểu rằng việc "thấy tận mắt, sờ tận tay" sản phẩm là rất quan trọng.
+                    Vì vậy, chúng tôi áp dụng chính sách **Đồng Kiểm (Kiểm tra hàng)** cho 100% đơn hàng
+                    giao qua hình thức **Thanh toán khi nhận hàng (COD)**.
+                </p>
+                <p class="fw-semibold">
+                    Điều này có nghĩa là: Bạn được quyền mở gói hàng và kiểm tra sản phẩm
+                    <span class="text-danger fw-bold">TRƯỚC KHI</span> thanh toán cho nhân viên giao hàng (shipper).
+                </p>
+            </div>
+
+            <div class="policy-section">
+                <h3><i class="bi bi-box-arrow-in-down me-2"></i>2. Các Bước Kiểm Tra Hàng</h3>
+                <ol>
+                    <li>
+                        <strong>Bước 1:</strong> Khi shipper giao hàng, bạn yêu cầu được đồng kiểm.
+                    </li>
+                    <li>
+                        <strong>Bước 2:</strong> Bạn mở gói hàng và kiểm tra (không xé tem, mác sản phẩm).
+                    </li>
+                    <li>
+                        <strong>Bước 3 (Nội dung kiểm tra):</strong>
+                        <ul>
+                            <li>Kiểm tra xem sản phẩm có đúng là sản phẩm bạn đã đặt không (đúng tên, đúng mã).</li>
+                            <li>Kiểm tra xem có đúng Kích Cỡ (Size), Màu Sắc (Màu) bạn đã chọn không.</li>
+                            <li>Kiểm tra sản phẩm có bị lỗi ngoại quan (rách, bẩn, ố, hỏng hóc) hay không.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Bước 4 (Xử lý):</strong>
+                        <ul>
+                            <li><span class="text-success fw-semibold">Nếu hàng đúng:</span> Bạn nhận hàng và thanh toán tiền cho shipper.</li>
+                            <li><span class="text-danger fw-semibold">Nếu hàng sai/lỗi:</span> Bạn từ chối nhận hàng và trả lại gói hàng cho shipper. Bạn không phải thanh toán bất kỳ chi phí nào (kể cả phí ship).</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="policy-section">
+                <h3><i class="bi bi-exclamation-triangle-fill me-2"></i>3. Lưu Ý Quan Trọng</h3>
+                <ul>
+                    <li>
+                        <strong>Không thử sản phẩm:</strong> Chính sách đồng kiểm không bao gồm việc
+                        mặc thử (quần áo, giày dép) hoặc sử dụng thử (vợt, bóng...).
+                    </li>
+                    <li>
+                        <strong>Không gỡ tem mác:</strong> Bạn vui lòng không xé, gỡ tem, mác, seal của sản phẩm khi kiểm tra.
+                    </li>
+                    <li>
+                        <strong>Đơn hàng thanh toán online:</strong> Đối với các đơn hàng đã thanh toán trước (Chuyển khoản, VnPay),
+                        bạn vui lòng quay video lại quá trình mở hàng (unboxing) để làm bằng chứng nếu sản phẩm bị lỗi/sai.
+                        Chúng tôi sẽ áp dụng "Chính Sách Đổi Trả" để bảo vệ bạn.
+                    </li>
+                    <li>
+                        Nếu shipper từ chối cho bạn đồng kiểm, vui lòng gọi ngay cho Hotline
+                        <strong>1900 1234</strong> để SPEEDSPORT can thiệp ngay lập tức.
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,150 @@
+﻿@model IEnumerable<DoAnLapTrinhWeb.Models.PhanQuyen>
+
+@{
+    ViewBag.Title = "Danh Sách Phân Quyền";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Danh Sách Vai Trò</h1>
+        <button class="btn btn-primary shadow-sm" onclick="openModal('@Url.Action("Create", "QuanLyPhanQuyen")')">
+            <i class="bi bi-plus-lg"></i> <span class="fw-bold">Thêm Quyền Mới</span>
+        </button>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 border-left-primary">
+            <h6 class="m-0 font-weight-bold text-primary">Bảng Phân Quyền Hệ Thống</h6>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-warning border-warning d-flex align-items-center small" role="alert">
+                <i class="bi bi-exclamation-triangle-fill fs-5 me-3"></i>
+                <div>
+                    <strong>Lưu ý quan trọng:</strong> Đây là danh sách các vai trò nòng cốt.
+                    Việc thay đổi (Xóa/Sửa tên) có thể ảnh hưởng đến logic phân quyền trong Code.
+                    Vui lòng cân nhắc kỹ trước khi thao tác.
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle" width="100%" cellspacing="0">
+                    <thead class="table-light text-center">
+                        <tr>
+                            <th style="width: 10%">ID</th>
+                            <th>Tên Quyền (Vai trò)</th>
+                            <th>Phân Loại</th>
+                            <th style="width: 20%">Chức năng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-center fw-bold text-secondary">#@item.maPQ</td>
+
+                                <td class="fw-bold text-dark">@item.tenQuyen</td>
+
+                                <td class="text-center fw-bold">
+                                    @if (item.tenQuyen.ToLower().Contains("admin") || item.tenQuyen.ToLower().Contains("quản trị"))
+                                    {
+                                        <span class="text-danger">
+                                            <i class="bi bi-shield-lock-fill"></i> Quản trị viên
+                                        </span>
+                                    }
+                                    else if (item.tenQuyen.ToLower().Contains("quản lý"))
+                                    {
+                                        <span class="text-primary">
+                                            <i class="bi bi-person-badge-fill"></i> Quản lý
+                                        </span>
+                                    }
+                                    else if (item.tenQuyen.ToLower().Contains("khách"))
+                                    {
+                                        <span class="text-secondary">
+                                            <i class="bi bi-people-fill"></i> Khách hàng
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-info">
+                                            <i class="bi bi-person-workspace"></i> Nhân viên
+                                        </span>
+                                    }
+                                </td>
+
+                                <td class="text-center" style="white-space: nowrap;">
+                                    <button class="btn btn-sm btn-warning text-dark me-1"
+                                            onclick="openModal('@Url.Action("Edit", "QuanLyPhanQuyen", new { id = item.maPQ })')"
+                                            title="Sửa tên quyền">
+                                        <i class="bi bi-pencil-square"></i> <span class="d-none d-lg-inline">Sửa</span>
+                                    </button>
+
+                                    @if (item.maPQ != 6 && item.maPQ != 7)
+                                    {
+                                        <button class="btn btn-sm btn-danger"
+                                                onclick="deleteItem(@item.maPQ)"
+                                                title="Xóa quyền này">
+                                            <i class="bi bi-trash-fill"></i> <span class="d-none d-lg-inline">Xóa</span>
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button class="btn btn-sm btn-secondary" disabled title="Quyền mặc định - Không thể xóa">
+                                            <i class="bi bi-lock-fill"></i> <span class="d-none d-lg-inline">Mặc định</span>
+                                        </button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="commonModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function openModal(url) {
+            $.get(url, function (data) {
+                $('#modalContent').html(data);
+                $('#commonModal').modal('show');
+                bindFormSubmit();
+            });
+        }
+
+        function bindFormSubmit() {
+            $('#modalContent form').submit(function (e) {
+                e.preventDefault();
+                $.post($(this).attr('action'), $(this).serialize(), function (res) {
+                    if (res.success) {
+                        $('#commonModal').modal('hide');
+                        alert(res.message);
+                        location.reload();
+                    } else {
+                        alert(res.message);
+                    }
+                });
+            });
+        }
+
+        function deleteItem(id) {
+            if (confirm('Bạn có chắc muốn xóa quyền này? Nếu có nhân viên đang giữ quyền này, hệ thống sẽ chặn xóa.')) {
+                $.post('@Url.Action("Delete", "QuanLyPhanQuyen")', { id: id }, function (res) {
+                    if (res.success) {
+                        alert(res.message);
+                        location.reload();
+                    } else {
+                        alert(res.message);
+                    }
+                });
+            }
+        }
+    </script>
+}

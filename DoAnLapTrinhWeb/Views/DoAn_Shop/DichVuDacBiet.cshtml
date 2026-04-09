@@ -1,0 +1,119 @@
+﻿<style>
+    .special-service-section {
+        padding: 60px 0;
+        background-color: #f8f9fa; 
+    }
+
+    .service-card {
+        border-radius: 15px;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        border: none;
+        position: relative;
+        color: white; 
+    }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+    .card-warranty {
+        background: linear-gradient(135deg, #36d1dc 0%, #5b86e5 100%);
+    }
+
+    .card-tradein {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+
+    .service-card-body {
+        padding: 2.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        height: 100%;
+    }
+
+    .service-icon {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+        opacity: 0.9;
+    }
+
+    .service-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .service-desc {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+        line-height: 1.6;
+    }
+
+    .service-btn {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: 2px solid white;
+        padding: 10px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+        .service-btn:hover {
+            background-color: white;
+            color: #333; 
+        }
+</style>
+
+<section class="special-service-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-dark">Dịch Vụ Đặc Biệt</h2>
+            <p class="text-muted fs-5">Vượt ra ngoài việc bán sản phẩm, chúng tôi cung cấp hỗ trợ toàn diện</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+
+            <div class="col-md-6 col-lg-5">
+                <div class="service-card card-warranty">
+                    <div class="service-card-body">
+                        <i class="bi bi-shield-check service-icon"></i>
+                        <h3 class="service-title">Yêu Cầu Bảo Hành</h3>
+                        <p class="service-desc">
+                            Đăng ký bảo hành trực tuyến dễ dàng và theo dõi tiến độ xử lý
+                            yêu cầu cho các sản phẩm lỗi kỹ thuật.
+                        </p>
+                        <a href="@Url.Action("Index", "BaoHanh")" class="service-btn">
+                            Gửi Yêu Cầu Ngay <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-5">
+                <div class="service-card card-tradein">
+                    <div class="service-card-body">
+                        <i class="bi bi-recycle service-icon"></i>
+                        <h3 class="service-title">Chương Trình Thu Mua Lại</h3>
+                        <p class="service-desc">
+                            Bán lại thiết bị đã qua sử dụng và nhận tín dụng (Credit)
+                            để tiết kiệm chi phí cho các lần mua sắm mới.
+                        </p>
+                        <a href="@Url.Action("ChinhSachThuMua", "DoAn_Shop")" class="service-btn">
+                            Tìm Hiểu Thêm <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

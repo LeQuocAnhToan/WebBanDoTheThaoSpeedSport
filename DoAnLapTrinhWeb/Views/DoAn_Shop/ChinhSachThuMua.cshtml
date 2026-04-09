@@ -1,0 +1,120 @@
+﻿@{
+    ViewBag.Title = "ChinhSachThuMua";
+    Layout = "~/Views/Shared/LayoutDoAn.cshtml";
+}
+
+<style>
+    .policy-hero {
+        padding: 4rem 0;
+        background-color: #f8f9fa; /* Màu nền xám nhạt */
+    }
+
+    .policy-section {
+        background: #fff;
+        border-radius: 8px;
+        padding: 2.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        margin-bottom: 2rem;
+    }
+
+        .policy-section h3 {
+            font-weight: 600;
+            color: #0d6efd;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #0d6efd;
+            display: inline-block;
+        }
+
+        .policy-section p, .policy-section li {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #333;
+        }
+
+    .text-success {
+        color: #198754 !important;
+    }
+
+    .text-danger {
+        color: #dc3545 !important;
+    }
+</style>
+
+<div class="policy-hero">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold">Chính Sách Thu Mua Đồ Cũ</h1>
+        <p class="fs-5 text-muted">
+            Tái chế đồ cũ, nâng cấp tương lai cùng SPEEDSPORT.
+        </p>
+    </div>
+</div>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="policy-section">
+                <h3><i class="bi bi-box-fill me-2"></i>1. Sản Phẩm Áp Dụng Thu Mua</h3>
+                <p>
+                    Để đảm bảo chất lượng cho chương trình "Tái thương mại" (Pre-Owned), SPEEDSPORT hiện chỉ áp dụng thu mua lại
+                    các sản phẩm dụng cụ thể thao **còn khả năng tái sử dụng tốt**.
+                </p>
+
+                <h5 class="fw-semibold mt-4">Danh mục được thu mua:</h5>
+                <ul>
+                    <li><span class="text-success fw-semibold">Vợt thể thao</span> (Cầu lông, Tennis, Pickleball...).</li>
+                    <li><span class="text-success fw-semibold">Dụng cụ tập luyện</span> (Tạ, Thảm Yoga, Dây kháng lực...).</li>
+                    <li><span class="text-success fw-semibold">Bóng các loại</span> (Bóng đá, Bóng rổ... còn sử dụng tốt).</li>
+                </ul>
+
+                <h5 class="fw-semibold mt-4">Danh mục KHÔNG áp dụng:</h5>
+                <ul>
+                    <li><span class="text-danger fw-semibold">Quần áo, Giày dép, Tất (vớ), Đồ bơi, Phụ kiện cá nhân</span> (vì lý do vệ sinh).</li>
+                    <li>Sản phẩm đã bị gãy, vỡ, nứt, hoặc hư hỏng nặng không thể phục hồi.</li>
+                    <li>Sản phẩm không được mua ban đầu từ SPEEDSPORT.</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h3><i class="bi bi-arrow-down-up me-2"></i>2. Quy Trình "Đổi Cũ - Lấy Mới"</h3>
+                <p>
+                    Chúng tôi đơn giản hóa quy trình thu mua bằng tính năng "Tủ Đồ Ảo" ngay trong tài khoản của bạn:
+                </p>
+                <ol>
+                    <li>
+                        <strong>Bước 1: Truy cập Tủ Đồ Ảo:</strong>
+                        Đăng nhập và truy cập vào <a href="@Url.Action("Index", "TuDoAo")" class="text-primary fw-bold text-decoration-underline">Tủ Đồ Ảo</a> của bạn.
+                    </li>
+                    <li>
+                        <strong>Bước 2: Xem Giá Trị Thu Mua:</strong>
+                        Các sản phẩm (như Vợt) bạn đã mua sẽ hiển thị "Giá trị thu mua ước tính".
+                    </li>
+                    <li>
+                        <strong>Bước 3: Gửi Yêu Cầu:</strong>
+                        Bấm nút "Thu Mua Lại". Giá trị này sẽ lập tức được quy đổi thành "Tín dụng" (Credit)
+                        và áp dụng vào giỏ hàng của bạn để mua sản phẩm mới.
+                    </li>
+                    <li>
+                        <strong>Bước 4: Hoàn Tất:</strong>
+                        Nhân viên của SPEEDSPORT sẽ liên hệ với bạn để thu hồi sản phẩm cũ
+                        (tại nhà hoặc tại cửa hàng) sau khi bạn hoàn tất đơn hàng mới.
+                    </li>
+                </ol>
+
+                <div class="alert alert-info mt-3">
+                    <i class="bi bi-info-circle-fill me-2"></i>
+                    <strong>Lưu ý:</strong> "Giá trị thu mua ước tính" là giá trị tối đa khi sản phẩm
+                    của bạn ở tình trạng tốt (không nứt, gãy). Nhân viên thu mua có quyền định giá lại
+                    khi kiểm tra sản phẩm thực tế.
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="@Url.Action("Index", "TuDoAo")" class="btn btn-primary btn-lg px-4">
+                        <i class="bi bi-gem me-2"></i> Truy Cập Tủ Đồ Ảo Ngay
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

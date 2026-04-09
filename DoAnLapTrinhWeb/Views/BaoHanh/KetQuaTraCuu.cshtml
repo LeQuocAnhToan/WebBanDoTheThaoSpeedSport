@@ -1,0 +1,65 @@
+﻿@model IEnumerable<DoAnLapTrinhWeb.Models.BaoHanhViewModel>
+@{
+    ViewBag.Title = "Kết Quả Tra Cứu";
+    Layout = "~/Views/Shared/LayoutDoAn.cshtml";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-4">
+        <h3 class="fw-bold text-uppercase">Kết Quả Tra Cứu Hóa Đơn #@ViewBag.MaHoaDon</h3>
+        <a href="@Url.Action("Index")" class="text-decoration-none"><i class="bi bi-arrow-left"></i> Quay lại danh sách</a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card shadow border-0 rounded-3">
+                <div class="card-body p-0">
+                    @if (Model != null && Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="bg-light">
+                                    <tr>
+                                        <th class="ps-4 py-3">Sản phẩm</th>
+                                        <th class="py-3">Ngày mua</th>
+                                        <th class="py-3 text-end pe-4">Hành động</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td class="ps-4">
+                                                <div class="d-flex align-items-center">
+                                                    <img src="~/Images/sanpham/@item.HinhAnh"
+                                                         style="width: 50px; height: 50px; object-fit: cover;" class="rounded border me-3">
+                                                    <div>
+                                                        <div class="fw-bold">@item.TenSanPham</div>
+                                                        <small class="text-muted">Màu: @item.MauSac | Size: @item.KichCo</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>@item.NgayMua.ToString("dd/MM/yyyy")</td>
+                                            <td class="text-end pe-4">
+                                                <a href="@Url.Action("KichHoatVaBaoHanh", "BaoHanh", new { maDH = int.Parse(item.TrangThaiPhieu), maCTSP = item.MaSPSH })"
+                                                   class="btn btn-success btn-sm fw-bold">
+                                                    <i class="bi bi-check-circle me-1"></i> Chọn Bảo Hành
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <p class="text-danger fw-bold">Không tìm thấy sản phẩm nào trong hóa đơn này.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

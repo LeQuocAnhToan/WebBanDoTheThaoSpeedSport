@@ -1,0 +1,56 @@
+﻿@model DoAnLapTrinhWeb.Models.DonHang
+
+@using (Html.BeginForm("Edit", "QuanLyDonHang", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.maDH)
+
+    <div class="modal-header bg-warning">
+        <h5 class="modal-title fw-bold text-dark">
+            <i class="bi bi-pencil-square"></i> Cập Nhật Đơn Hàng #@Model.maDH
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Trạng Thái Đơn Hàng:</label>
+                    @Html.DropDownList("trangThaiDH", (SelectList)ViewBag.TrangThaiDH, new { @class = "form-select" })
+                    <div class="form-text small text-muted">Tiến độ xử lý và giao vận.</div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-success">Trạng Thái Thanh Toán:</label>
+                    @Html.DropDownList("trangThaiTT", (SelectList)ViewBag.TrangThaiTT, new { @class = "form-select border-success fw-bold text-success" })
+                    <div class="form-text small text-muted">Chọn "Đã thanh toán" khi tiền đã về.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-info small d-flex align-items-start">
+            <i class="bi bi-info-circle-fill me-2 mt-1"></i>
+            <div>
+                <strong>Hướng dẫn xử lý:</strong>
+                <ul class="mb-0 ps-3">
+                    <li>
+                        <b>Đơn COD (Thu hộ):</b> Khi Shipper báo giao thành công và nộp tiền về -> Cập nhật Đơn hàng là <b>"Đã giao"</b> VÀ Thanh toán là <b>"Đã thanh toán"</b>.
+                    </li>
+                    <li>
+                        <b>Đơn Chuyển khoản:</b> Chỉ cần cập nhật trạng thái Đơn hàng (vì tiền đã nhận trước đó).
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy bỏ</button>
+        <button type="submit" class="btn btn-primary fw-bold">
+            <i class="bi bi-save"></i> Lưu Cập Nhật
+        </button>
+    </div>
+}

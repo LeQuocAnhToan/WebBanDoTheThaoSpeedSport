@@ -1,0 +1,58 @@
+﻿@model DoAnLapTrinhWeb.Models.AccountProfileViewModel
+@{
+    ViewBag.Title = "Hồ Sơ Cá Nhân";
+    Layout = "~/Views/Shared/LayoutAccount.cshtml"; // << DÙNG LAYOUT MỚI
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3">
+        <h4 class="mb-0 fw-bold">Thông Tin Cá Nhân</h4>
+    </div>
+    <div class="card-body p-4 p-md-5">
+
+        @using (Html.BeginForm("HoSoCaNhan", "Account", FormMethod.Post, new { role = "form" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+            if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    <i class="bi bi-check-circle-fill"></i> @TempData["SuccessMessage"]
+                </div>
+            }
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.Email, new { @class = "form-control", @readonly = "readonly" })
+                <div class="form-text">Email dùng để đăng nhập và không thể thay đổi.</div>
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.HoTen, new { @class = "form-label" }) <span class="text-danger">*</span>
+                @Html.TextBoxFor(m => m.HoTen, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.HoTen, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.SoDienThoai, new { @class = "form-label" }) <span class="text-danger">*</span>
+                @Html.TextBoxFor(m => m.SoDienThoai, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.SoDienThoai, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.DiaChi, new { @class = "form-label" }) <span class="text-danger">*</span>
+                @Html.TextAreaFor(m => m.DiaChi, new { @class = "form-control", @rows = 3 })
+                @Html.ValidationMessageFor(m => m.DiaChi, "", new { @class = "text-danger" })
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg mt-3">
+                <i class="bi bi-save me-2"></i> Lưu Thay Đổi
+            </button>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

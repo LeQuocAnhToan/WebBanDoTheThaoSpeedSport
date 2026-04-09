@@ -1,0 +1,207 @@
+﻿@model IEnumerable<DoAnLapTrinhWeb.Models.SANPHAM>
+
+@* ================================================================ *@
+@* PHẦN 1: CSS STYLING                        *@
+@* ================================================================ *@
+<style>
+    /* Tổng thể container */
+    .hot-products-container {
+        background-color: #263a29; /* Màu nền xanh đậm */
+        padding: 20px;
+        border-radius: 12px;
+        position: relative;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Tiêu đề "SẢN PHẨM HOT" */
+    .hot-products-title {
+        background-color: #e53935; /* Màu đỏ */
+        color: white;
+        text-align: center;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: absolute;
+        top: -25px; /* Đẩy lên trên container */
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        background-image: url('https://www.transparenttextures.com/patterns/sparkles.png'); /* Thêm hiệu ứng lấp lánh */
+    }
+
+    /* Các tab filter */
+    .hot-products-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 30px; /* Tạo không gian cho tiêu đề */
+        margin-bottom: 20px;
+    }
+
+        .hot-products-tabs .tab-button {
+            background-color: transparent;
+            color: white;
+            border: 1px solid #4a634e;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .hot-products-tabs .tab-button:hover {
+                background-color: #3f5543;
+            }
+
+            .hot-products-tabs .tab-button.active {
+                background-color: #e53935; /* Màu đỏ cho tab đang active */
+                border-color: #e53935;
+                font-weight: bold;
+            }
+
+    /* Khu vực Slider */
+    .slider-wrapper {
+        position: relative;
+    }
+
+    .products-scroll-container {
+        display: flex;
+        overflow-x: hidden; /* Ẩn thanh cuộn ngang */
+        scroll-behavior: smooth; /* Hiệu ứng cuộn mượt */
+        background-color: #1a1a1a; /* Màu nền đen cho khu vực sản phẩm */
+        padding: 20px 10px;
+        border-radius: 8px;
+    }
+
+    /* Thẻ sản phẩm */
+    .product-card-custom {
+        flex: 0 0 20%; /* 5 sản phẩm trên một hàng */
+        max-width: 20%;
+        padding: 0 10px;
+        box-sizing: border-box;
+        text-align: center;
+        color: white;
+    }
+
+        .product-card-custom img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: black;
+            margin-bottom: 15px;
+        }
+
+        .product-card-custom .product-name {
+            color: #90ee90; /* Màu xanh lá nhạt cho tên SP */
+            font-size: 16px;
+            height: 40px; /* Giới hạn chiều cao để các thẻ bằng nhau */
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .product-card-custom .product-price {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .product-card-custom .product-rating {
+            color: #f39c12; /* Màu cam cho ngôi sao */
+        }
+
+    /* Nút điều khiển slider */
+    .slider-control {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: rgba(0, 0, 0, 0.5);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        z-index: 3;
+        font-size: 20px;
+    }
+
+        .slider-control.prev {
+            left: -15px;
+        }
+
+        .slider-control.next {
+            right: -15px;
+        }
+</style>
+
+@* ================================================================ *@
+@* PHẦN 2: HTML & RAZOR                       *@
+@* ================================================================ *@
+<div class="hot-products-container">
+    <div class="hot-products-title">
+        Sản phẩm HOT
+    </div>
+
+    <div class="hot-products-tabs">
+        <button class="tab-button active">Tất cả</button>
+        <button class="tab-button">Bóng đá</button>
+        <button class="tab-button">Đồ bơi</button>
+        <button class="tab-button">Cầu lông</button>
+        <button class="tab-button">Pickleball</button>
+        <button class="tab-button">Bóng rổ</button>
+    </div>
+
+    <div class="slider-wrapper">
+        <div id="products-wrapper" class="products-scroll-container">
+            @foreach (var sanPham in Model)
+            {
+                <div class="product-card-custom">
+                    <img src="@Url.Content(sanPham.HinhAnh)" alt="@sanPham.TenSanPham" />
+                    <div class="product-name">@sanPham.TenSanPham</div>
+                    <div class="product-price">@sanPham.Gia.Value.ToString("N0")đ</div>
+                    <div class="product-rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <button id="prev-btn" class="slider-control prev">&#10094;</button>
+        <button id="next-btn" class="slider-control next">&#10095;</button>
+    </div>
+</div>
+
+
+@* ================================================================ *@
+@* PHẦN 3: JAVASCRIPT CHO SLIDER                 *@
+@* ================================================================ *@
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const productsWrapper = document.getElementById("products-wrapper");
+            const prevBtn = document.getElementById("prev-btn");
+            const nextBtn = document.getElementById("next-btn");
+
+            if (productsWrapper) {
+                // Lấy chiều rộng của một thẻ sản phẩm (bao gồm cả padding)
+                const productCard = productsWrapper.querySelector(".product-card-custom");
+                const scrollAmount = productCard.offsetWidth;
+
+                nextBtn.addEventListener("click", () => {
+                    productsWrapper.scrollLeft += scrollAmount;
+                });
+
+                prevBtn.addEventListener("click", () => {
+                    productsWrapper.scrollLeft -= scrollAmount;
+                });
+            }
+        });
+    </script>
+}

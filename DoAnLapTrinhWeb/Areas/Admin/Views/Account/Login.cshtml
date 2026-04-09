@@ -1,0 +1,75 @@
+﻿@model DoAnLapTrinhWeb.Areas.Admin.Models.LoginViewModel
+@{
+    Layout = null;
+    ViewBag.Title = "Đăng Nhập Hệ thống";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>@ViewBag.Title</title>
+
+    <link href="@Url.Content("~/Scripts/Admin/vendor/fontawesome-free/css/all.min.css")" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <link href="@Url.Content("~/Content/Admin/sb-admin-2.min.css")" rel="stylesheet">
+</head>
+
+<body class="bg-gradient-primary d-flex min-vh-100 align-items-center justify-content-center">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-xl-6 col-lg-8 col-md-9">
+
+                <div class="card o-hidden border-0 shadow-lg">
+                    <div class="card-body p-0">
+
+                        <div class="p-5">
+                            <div class="text-center">
+                                <h1 class="h4 text-gray-900 mb-4">Chào Mừng Đến Với SpeedSport</h1>
+                            </div>
+
+                            @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl, Area = "Admin" }, FormMethod.Post, new { @class = "user" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                                <div class="form-group">
+                                    @Html.EditorFor(model => model.Username, new { htmlAttributes = new { @class = "form-control form-control-user", @placeholder = "Nhập tên đăng nhập..." } })
+                                    @Html.ValidationMessageFor(model => model.Username, "", new { @class = "text-danger small" })
+                                </div>
+                                <div class="form-group">
+                                    @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @class = "form-control form-control-user", @placeholder = "Mật khẩu" } })
+                                    @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger small" })
+                                </div>
+                                <div class="form-group">
+                                    <div class="custom-control custom-checkbox small">
+                                        @Html.CheckBoxFor(model => model.RememberMe, new { @class = "custom-control-input", @id = "customCheck" })
+                                        @Html.LabelFor(model => model.RememberMe, new { @class = "custom-control-label", @for = "customCheck" })
+                                    </div>
+                                </div>
+
+                                <input type="submit" value="Đăng nhập" class="btn btn-primary btn-user btn-block" />
+                            }
+                            <hr>
+                            <div class="text-center">
+                                <a class="small" href="#">Quên mật khẩu?</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="@Url.Content("~/Scripts/Admin/vendor/jquery/jquery.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/Admin/vendor/bootstrap/js/bootstrap.bundle.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/Admin/vendor/jquery-easing/jquery.easing.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/Admin/sb-admin-2.min.js")"></script>
+
+</body>
+</html>

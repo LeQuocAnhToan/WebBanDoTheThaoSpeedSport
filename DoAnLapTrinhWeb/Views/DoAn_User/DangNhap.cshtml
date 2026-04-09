@@ -1,0 +1,54 @@
+﻿@model DoAnLapTrinhWeb.Models.LoginViewModel
+@{
+    ViewBag.Title = "DangNhap";
+    Layout = "~/Views/Shared/LayoutDoAn_User.cshtml";
+}
+
+<div class="text-center">
+    <h2 class="fw-bold mb-3">ĐĂNG NHẬP TÀI KHOẢN</h2>
+    <p class="mb-4">
+        Chưa có tài khoản ? Đăng ký
+        <a href="@Url.Action("DangKy", "DoAn_User")" class="fw-bold text-decoration-none text-primary">tại đây</a>
+    </p>
+    <h4 class="mb-4 text-muted fw-normal">THÔNG TIN ĐĂNG NHẬP</h4>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success text-center">@TempData["SuccessMessage"]</div>
+}
+
+@using (Html.BeginForm("DangNhap", "DoAn_User", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { role = "form" }))
+{
+    @Html.AntiForgeryToken()
+
+    @Html.ValidationSummary(false, "", new { @class = "text-danger mb-3" })
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.TenDangNhap, new { @class = "form-label" }) <span class="text-danger">*</span>
+        @Html.TextBoxFor(m => m.TenDangNhap, new { @class = "form-control", placeholder = "Nhập Tên đăng nhập hoặc Email" })
+        @Html.ValidationMessageFor(m => m.TenDangNhap, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.MatKhau, new { @class = "form-label" }) <span class="text-danger">*</span>
+        @Html.PasswordFor(m => m.MatKhau, new { @class = "form-control", placeholder = "Mật khẩu" })
+        @Html.ValidationMessageFor(m => m.MatKhau, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="form-check">
+            @Html.CheckBoxFor(m => m.GhiNho, new { @class = "form-check-input" })
+            @Html.LabelFor(m => m.GhiNho, new { @class = "form-check-label" })
+        </div>
+
+        <a href="@Url.Action("QuenMatKhau", "DoAn_User")" class="text-decoration-none text-muted">Quên mật khẩu?</a>
+    </div>
+
+    <div class="d-grid mb-3">
+        <button type="submit" class="btn btn-primary btn-lg fw-bold">Đăng nhập</button>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

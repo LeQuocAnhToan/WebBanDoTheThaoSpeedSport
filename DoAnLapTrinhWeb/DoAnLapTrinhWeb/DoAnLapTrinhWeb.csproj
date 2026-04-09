@@ -1,0 +1,570 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{D0809E74-2A18-450E-BE0C-741A4C70510A}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DoAnLapTrinhWeb</RootNamespace>
+    <AssemblyName>DoAnLapTrinhWeb</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44381</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\DoAn_ShopController.cs" />
+    <Compile Include="Controllers\DoAn_UserController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\MaHoa.cs" />
+    <Compile Include="Models\CHITIETDONHANG.cs">
+      <DependentUpon>db.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CHITIETPHIEUNHAP.cs">
+      <DependentUpon>db.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DANHGIA.cs">
+      <DependentUpon>db.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DANHMUC.cs">
+      <DependentUpon>db.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\db.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>db.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\db.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>db.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\db.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>db.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DONHANG.cs">
+      <DependentUpon>db.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DONVIVANCHUYEN.cs">
+      <DependentUpon>db.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\KHACHHANG.cs">
+      <DependentUpon>db.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LoginViewModel.cs" />
+    <Compile Include="Models\NHACUNGCAP.cs">
+      <DependentUpon>db.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NHANVIEN.cs">
+      <DependentUpon>db.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PHIEUNHAPKHO.cs">
+      <DependentUpon>db.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\QUANLY.cs">
+      <DependentUpon>db.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RegisterViewModel.cs" />
+    <Compile Include="Models\SANPHAM.cs">
+      <DependentUpon>db.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TAIKHOAN.cs">
+      <DependentUpon>db.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\THUONGHIEU.cs">
+      <DependentUpon>db.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\YEUCAUBAOHANH.cs">
+      <DependentUpon>db.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\YEUCAUTHUMUA.cs">
+      <DependentUpon>db.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Images\banner\banner1.jpg" />
+    <Content Include="Images\banner\banner_bas.jpg" />
+    <Content Include="Images\banner\banner_sale.jpg" />
+    <Content Include="Images\banner\banner_shoes.jpg" />
+    <Content Include="Images\banner\banner_tennis.jpg" />
+    <Content Include="Images\bóng chuyền\bóng\1.jpg" />
+    <Content Include="Images\bóng chuyền\bóng\2.jpg" />
+    <Content Include="Images\bóng chuyền\bóng\3.jpg" />
+    <Content Include="Images\bóng chuyền\giày\1.jpg" />
+    <Content Include="Images\bóng chuyền\giày\2.jpg" />
+    <Content Include="Images\bóng chuyền\giày\3.jpg" />
+    <Content Include="Images\bóng chuyền\giày\4.jpg" />
+    <Content Include="Images\bóng chuyền\giày\5.jpg" />
+    <Content Include="Images\bóng chuyền\phụ kiện\1.jpg" />
+    <Content Include="Images\bóng chuyền\phụ kiện\2.jpg" />
+    <Content Include="Images\bóng chuyền\phụ kiện\3.jpg" />
+    <Content Include="Images\bóng chuyền\quần áo\1.jpg" />
+    <Content Include="Images\bóng chuyền\quần áo\2.jpg" />
+    <Content Include="Images\bóng chuyền\quần áo\3.jpg" />
+    <Content Include="Images\bóng chuyền\quần áo\4.jpg" />
+    <Content Include="Images\bóng chuyền\quần áo\5.jpg" />
+    <Content Include="Images\bóng chuyền\quần áo\6.jpg" />
+    <Content Include="Images\bóng chuyền\quần áo\7.jpg" />
+    <Content Include="Images\bóng chuyền\quần áo\8.jpg" />
+    <Content Include="Images\bóng chuyền\quần áo\9.jpg" />
+    <Content Include="Images\bóng rổ\bóng\1.jpg" />
+    <Content Include="Images\bóng rổ\bóng\10.jpg" />
+    <Content Include="Images\bóng rổ\bóng\2.jpg" />
+    <Content Include="Images\bóng rổ\bóng\3.jpg" />
+    <Content Include="Images\bóng rổ\bóng\4.jpg" />
+    <Content Include="Images\bóng rổ\bóng\5.jpg" />
+    <Content Include="Images\bóng rổ\bóng\6.jpg" />
+    <Content Include="Images\bóng rổ\bóng\7.jpg" />
+    <Content Include="Images\bóng rổ\bóng\8.jpg" />
+    <Content Include="Images\bóng rổ\bóng\9.jpg" />
+    <Content Include="Images\bóng rổ\giày\1.jpg" />
+    <Content Include="Images\bóng rổ\giày\10.jpg" />
+    <Content Include="Images\bóng rổ\giày\2.jpg" />
+    <Content Include="Images\bóng rổ\giày\3.jpg" />
+    <Content Include="Images\bóng rổ\giày\4.jpg" />
+    <Content Include="Images\bóng rổ\giày\5.jpg" />
+    <Content Include="Images\bóng rổ\giày\6.jpg" />
+    <Content Include="Images\bóng rổ\giày\7.jpg" />
+    <Content Include="Images\bóng rổ\giày\8.jpg" />
+    <Content Include="Images\bóng rổ\giày\9.jpg" />
+    <Content Include="Images\bóng rổ\phụ kiện\1.jpg" />
+    <Content Include="Images\bóng rổ\phụ kiện\10.jpg" />
+    <Content Include="Images\bóng rổ\phụ kiện\11.jpg" />
+    <Content Include="Images\bóng rổ\phụ kiện\12.jpg" />
+    <Content Include="Images\bóng rổ\phụ kiện\2.jpg" />
+    <Content Include="Images\bóng rổ\phụ kiện\3.jpg" />
+    <Content Include="Images\bóng rổ\phụ kiện\4.jpg" />
+    <Content Include="Images\bóng rổ\phụ kiện\5.jpg" />
+    <Content Include="Images\bóng rổ\phụ kiện\6.jpg" />
+    <Content Include="Images\bóng rổ\phụ kiện\7.jpg" />
+    <Content Include="Images\bóng rổ\phụ kiện\8.jpg" />
+    <Content Include="Images\bóng rổ\phụ kiện\9.jpg" />
+    <Content Include="Images\bóng rổ\quần áo\1.jpg" />
+    <Content Include="Images\bóng rổ\quần áo\10.jpg" />
+    <Content Include="Images\bóng rổ\quần áo\2.jpg" />
+    <Content Include="Images\bóng rổ\quần áo\3.jpg" />
+    <Content Include="Images\bóng rổ\quần áo\4.jpg" />
+    <Content Include="Images\bóng rổ\quần áo\5.jpg" />
+    <Content Include="Images\bóng rổ\quần áo\6.jpg" />
+    <Content Include="Images\bóng rổ\quần áo\7.jpg" />
+    <Content Include="Images\bóng rổ\quần áo\8.jpg" />
+    <Content Include="Images\bóng rổ\quần áo\9.jpg" />
+    <Content Include="Images\bóng đá\bóng\1.jpg" />
+    <Content Include="Images\bóng đá\bóng\2.jpg" />
+    <Content Include="Images\bóng đá\bóng\3.jpg" />
+    <Content Include="Images\bóng đá\bóng\4.jpg" />
+    <Content Include="Images\bóng đá\bóng\5.jpg" />
+    <Content Include="Images\bóng đá\bóng\6.jpg" />
+    <Content Include="Images\bóng đá\giày\1.png" />
+    <Content Include="Images\bóng đá\giày\10.png" />
+    <Content Include="Images\bóng đá\giày\2.png" />
+    <Content Include="Images\bóng đá\giày\3.png" />
+    <Content Include="Images\bóng đá\giày\4.png" />
+    <Content Include="Images\bóng đá\giày\5.png" />
+    <Content Include="Images\bóng đá\giày\6.png" />
+    <Content Include="Images\bóng đá\giày\7.png" />
+    <Content Include="Images\bóng đá\giày\8.png" />
+    <Content Include="Images\bóng đá\giày\9.png" />
+    <Content Include="Images\bóng đá\phụ kiện\1.jpeg" />
+    <Content Include="Images\bóng đá\phụ kiện\2.jpeg" />
+    <Content Include="Images\bóng đá\phụ kiện\3.jpg" />
+    <Content Include="Images\bóng đá\phụ kiện\4.jpg" />
+    <Content Include="Images\bóng đá\phụ kiện\5.jpg" />
+    <Content Include="Images\bóng đá\phụ kiện\6.jpg" />
+    <Content Include="Images\bóng đá\phụ kiện\7.jpg" />
+    <Content Include="Images\bóng đá\phụ kiện\8.jpg" />
+    <Content Include="Images\bóng đá\quần áo\1.jpg" />
+    <Content Include="Images\bóng đá\quần áo\2.jpg" />
+    <Content Include="Images\bóng đá\quần áo\3.jpg" />
+    <Content Include="Images\bóng đá\quần áo\4.jpg" />
+    <Content Include="Images\bóng đá\quần áo\5.jpg" />
+    <Content Include="Images\bóng đá\quần áo\6.jfif" />
+    <Content Include="Images\bóng đá\quần áo\7.jpg" />
+    <Content Include="Images\bóng đá\quần áo\8.jpg" />
+    <Content Include="Images\bóng đá\quần áo\9.jpg" />
+    <Content Include="Images\bơi lội\phụ kiện\1.jpeg" />
+    <Content Include="Images\bơi lội\phụ kiện\2.jfif" />
+    <Content Include="Images\bơi lội\phụ kiện\3.jfif" />
+    <Content Include="Images\bơi lội\phụ kiện\5.jfif" />
+    <Content Include="Images\bơi lội\phụ kiện\6.jfif" />
+    <Content Include="Images\bơi lội\quần áo\1.jpeg" />
+    <Content Include="Images\bơi lội\quần áo\2.jpg" />
+    <Content Include="Images\bơi lội\quần áo\3.jpeg" />
+    <Content Include="Images\bơi lội\quần áo\4.jfif" />
+    <Content Include="Images\bơi lội\quần áo\5.jpeg" />
+    <Content Include="Images\chạy bộ\giày\1.png" />
+    <Content Include="Images\chạy bộ\giày\10.jpg" />
+    <Content Include="Images\chạy bộ\giày\2.png" />
+    <Content Include="Images\chạy bộ\giày\3.jpg" />
+    <Content Include="Images\chạy bộ\giày\4.jpg" />
+    <Content Include="Images\chạy bộ\giày\5.jpg" />
+    <Content Include="Images\chạy bộ\giày\6.jpg" />
+    <Content Include="Images\chạy bộ\giày\7.png" />
+    <Content Include="Images\chạy bộ\giày\8.jpg" />
+    <Content Include="Images\chạy bộ\giày\9.jpg" />
+    <Content Include="Images\chạy bộ\phụ kiện\1.png" />
+    <Content Include="Images\chạy bộ\phụ kiện\2.jpg" />
+    <Content Include="Images\chạy bộ\phụ kiện\3.png" />
+    <Content Include="Images\chạy bộ\phụ kiện\4.png" />
+    <Content Include="Images\chạy bộ\phụ kiện\5.jpg" />
+    <Content Include="Images\chạy bộ\phụ kiện\6.png" />
+    <Content Include="Images\chạy bộ\phụ kiện\7.jpg" />
+    <Content Include="Images\chạy bộ\phụ kiện\8.png" />
+    <Content Include="Images\chạy bộ\phụ kiện\9.png" />
+    <Content Include="Images\chạy bộ\quần áo\1.jpg" />
+    <Content Include="Images\chạy bộ\quần áo\10.jpg" />
+    <Content Include="Images\chạy bộ\quần áo\11.jpg" />
+    <Content Include="Images\chạy bộ\quần áo\2.jpg" />
+    <Content Include="Images\chạy bộ\quần áo\3.jpg" />
+    <Content Include="Images\chạy bộ\quần áo\4.jpg" />
+    <Content Include="Images\chạy bộ\quần áo\5.jpg" />
+    <Content Include="Images\chạy bộ\quần áo\6.jpg" />
+    <Content Include="Images\chạy bộ\quần áo\7.jpg" />
+    <Content Include="Images\chạy bộ\quần áo\8.jpg" />
+    <Content Include="Images\chạy bộ\quần áo\8.png" />
+    <Content Include="Images\cầu lông\giày\1.png" />
+    <Content Include="Images\cầu lông\giày\2.png" />
+    <Content Include="Images\cầu lông\giày\3.jpg" />
+    <Content Include="Images\cầu lông\giày\4.jpg" />
+    <Content Include="Images\cầu lông\giày\5.jpg" />
+    <Content Include="Images\cầu lông\giày\6.jpg" />
+    <Content Include="Images\cầu lông\giày\7.jpg" />
+    <Content Include="Images\cầu lông\giày\8.jpg" />
+    <Content Include="Images\cầu lông\phụ kiện\1.jpg" />
+    <Content Include="Images\cầu lông\phụ kiện\2.jpg" />
+    <Content Include="Images\cầu lông\phụ kiện\3.jpg" />
+    <Content Include="Images\cầu lông\phụ kiện\4.jpg" />
+    <Content Include="Images\cầu lông\phụ kiện\5.jpg" />
+    <Content Include="Images\cầu lông\phụ kiện\6.jpg" />
+    <Content Include="Images\cầu lông\phụ kiện\7.jpg" />
+    <Content Include="Images\cầu lông\phụ kiện\8.jpg" />
+    <Content Include="Images\cầu lông\quần áo\1.jpg" />
+    <Content Include="Images\cầu lông\quần áo\2.jpg" />
+    <Content Include="Images\cầu lông\quần áo\3.jpg" />
+    <Content Include="Images\cầu lông\quần áo\4.jpg" />
+    <Content Include="Images\cầu lông\quần áo\5.jpg" />
+    <Content Include="Images\cầu lông\quần áo\6.jpg" />
+    <Content Include="Images\cầu lông\quần áo\7.jpg" />
+    <Content Include="Images\cầu lông\vợt\1.png" />
+    <Content Include="Images\cầu lông\vợt\2.png" />
+    <Content Include="Images\cầu lông\vợt\3.png" />
+    <Content Include="Images\cầu lông\vợt\4.jpg" />
+    <Content Include="Images\cầu lông\vợt\5.png" />
+    <Content Include="Images\cầu lông\vợt\6.jpg" />
+    <Content Include="Images\cầu lông\vợt\7.jpg" />
+    <Content Include="Images\cầu lông\vợt\8.jpg" />
+    <Content Include="Images\icon\iconchaybo.jpg" />
+    <Content Include="Images\icon\iconduoinuoc.jpg" />
+    <Content Include="Images\icon\iconphukien.jpg" />
+    <Content Include="Images\icon\iconthehinh.jpg" />
+    <Content Include="Images\icon\iconthethaodongdoi.jpg" />
+    <Content Include="Images\icon\iconthethaongoaitroi.jpg" />
+    <Content Include="Images\logo.png" />
+    <Content Include="Images\pickleball\giày\1.jpg" />
+    <Content Include="Images\pickleball\giày\2.jpg" />
+    <Content Include="Images\pickleball\giày\3.jpg" />
+    <Content Include="Images\pickleball\giày\4.jpg" />
+    <Content Include="Images\pickleball\giày\5.jpg" />
+    <Content Include="Images\pickleball\giày\6.jpg" />
+    <Content Include="Images\pickleball\giày\7.jpg" />
+    <Content Include="Images\pickleball\giày\8.jpg" />
+    <Content Include="Images\pickleball\phụ kiện\1.jpg" />
+    <Content Include="Images\pickleball\phụ kiện\2.jpg" />
+    <Content Include="Images\pickleball\phụ kiện\3.jpg" />
+    <Content Include="Images\pickleball\quần áo\1.jpg" />
+    <Content Include="Images\pickleball\quần áo\10.jpg" />
+    <Content Include="Images\pickleball\quần áo\11.jpg" />
+    <Content Include="Images\pickleball\quần áo\12.jpg" />
+    <Content Include="Images\pickleball\quần áo\13.jpg" />
+    <Content Include="Images\pickleball\quần áo\2.jpg" />
+    <Content Include="Images\pickleball\quần áo\3.jpg" />
+    <Content Include="Images\pickleball\quần áo\4.jpg" />
+    <Content Include="Images\pickleball\quần áo\5.jpg" />
+    <Content Include="Images\pickleball\quần áo\6.jpg" />
+    <Content Include="Images\pickleball\quần áo\8.jpg" />
+    <Content Include="Images\pickleball\vợt\10.png" />
+    <Content Include="Images\pickleball\vợt\2.png" />
+    <Content Include="Images\pickleball\vợt\3.png" />
+    <Content Include="Images\pickleball\vợt\4.jpg" />
+    <Content Include="Images\pickleball\vợt\5.png" />
+    <Content Include="Images\pickleball\vợt\6.jpg" />
+    <Content Include="Images\pickleball\vợt\7.jpg" />
+    <Content Include="Images\pickleball\vợt\8.jpg" />
+    <Content Include="Images\pickleball\vợt\9.jpg" />
+    <Content Include="Models\db.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>db.edmx</DependentUpon>
+      <LastGenOutput>db.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\db.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>db.edmx</DependentUpon>
+      <LastGenOutput>db.cs</LastGenOutput>
+    </Content>
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <EntityDeploy Include="Models\db.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>db.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\db.edmx.diagram">
+      <DependentUpon>db.edmx</DependentUpon>
+    </Content>
+    <None Include="Scripts\jquery-3.7.0.intellisense.js" />
+    <Content Include="Scripts\jquery-3.7.0.js" />
+    <Content Include="Scripts\jquery-3.7.0.min.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\DoAn_Shop\Index.cshtml" />
+    <Content Include="Views\DoAn_Shop\NavPartial.cshtml" />
+    <Content Include="Views\Shared\LayoutDoAn.cshtml" />
+    <Content Include="Views\DoAn_Shop\FooterPartial.cshtml" />
+    <Content Include="Views\DoAn_Shop\SliderPartial.cshtml" />
+    <Content Include="Views\DoAn_Shop\DanhMucPartial.cshtml" />
+    <Content Include="Views\DoAn_Shop\SanPhamHotPartial.cshtml" />
+    <Content Include="Views\DoAn_Shop\DichVuDacBiet.cshtml" />
+    <Content Include="Views\DoAn_User\Register.cshtml" />
+    <Content Include="Views\Shared\_LayouUser.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.0.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>64466</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44381/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>
